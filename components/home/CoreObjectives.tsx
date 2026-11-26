@@ -174,17 +174,17 @@ export default function CoreObjectives() {
               </span>
             </h2>
 
-            <p className="mt-6 max-w-[760px] text-[15px] leading-7 text-[#5D6067]">
+            <p className="mt-6 hidden max-w-[760px] text-[15px] leading-7 text-[#5D6067] md:block">
               {data.description}
             </p>
           </motion.div>
 
           {/* NAVIGATION ARROWS */}
-          <div className="flex shrink-0 items-center gap-3">
+          <div className="hidden shrink-0 items-center gap-3 md:flex">
             <button
               type="button"
               onClick={() => goToSlide(activeIndex - 1)}
-              aria-label="Previous objectives"
+              aria-label={data.labels.previous}
               className="flex h-11 w-11 items-center justify-center rounded-full border border-[#F1E8E2] bg-white text-[#202025] shadow-sm transition-all duration-300 hover:border-[#D23C4D] hover:text-[#D23C4D]"
             >
               <ChevronLeft size={22} />
@@ -193,7 +193,7 @@ export default function CoreObjectives() {
             <button
               type="button"
               onClick={() => goToSlide(activeIndex + 1)}
-              aria-label="Next objectives"
+              aria-label={data.labels.next}
               className="flex h-11 w-11 items-center justify-center rounded-full bg-[#D23C4D] text-white shadow-sm transition-all duration-300 hover:bg-[#B72D3E]"
             >
               <ChevronRight size={22} />
@@ -246,7 +246,7 @@ export default function CoreObjectives() {
               Math.min(closest.index, maxIndex)
             );
           }}
-          aria-label="Foundation core objectives carousel"
+          aria-label={data.labels.carousel}
           aria-roledescription="carousel"
           className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-1 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
@@ -261,6 +261,27 @@ export default function CoreObjectives() {
           ))}
         </div>
 
+        {/* MOBILE NAVIGATION ARROWS */}
+        <div className="mt-2 flex items-center justify-center gap-3 md:hidden">
+          <button
+            type="button"
+            onClick={() => goToSlide(activeIndex - 1)}
+            aria-label={data.labels.previous}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F1E8E2] bg-white text-[#202025] shadow-sm transition-colors hover:border-[#D23C4D] hover:text-[#D23C4D]"
+          >
+            <ChevronLeft size={18} />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => goToSlide(activeIndex + 1)}
+            aria-label={data.labels.next}
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#D23C4D] text-white shadow-sm transition-colors hover:bg-[#B72D3E]"
+          >
+            <ChevronRight size={18} />
+          </button>
+        </div>
+
         {/* PAGINATION DOTS */}
         <div className="mt-5 flex items-center justify-center gap-2">
           {Array.from(
@@ -270,7 +291,7 @@ export default function CoreObjectives() {
                 key={index}
                 type="button"
                 onClick={() => goToSlide(index)}
-                aria-label={`Go to objectives slide ${index + 1}`}
+                aria-label={`${data.labels.slide} ${index + 1}`}
                 aria-current={
                   activeIndex === index ? "true" : undefined
                 }

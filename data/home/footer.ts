@@ -2,6 +2,8 @@
 export const getInvolvedData = {
   heading: "Get Involved",
   tagline: "Small Actions. Big Impact.",
+  mobileDescription:
+    "Join us through music, art, or compassion. Let's work together.",
   description:
     "We welcome you to join us in any capacity you can, whether it’s through music, art, or compassion. Explore our campaigns, and reach out to us. Let’s find a way to work together.",
 

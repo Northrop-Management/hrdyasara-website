@@ -23,8 +23,8 @@ const positions = [0, 120, 240];
 export default function ApproachOrbit() {
   return (
     <div
-      className="relative mx-auto flex aspect-square w-full max-w-[470px] items-center justify-center"
-      aria-label="HrdyaSara values: Accept, Empathise and Engage"
+      className="relative mx-auto flex aspect-square w-full max-w-[360px] items-center justify-center sm:max-w-[470px]"
+      aria-label={ourApproachData.ariaLabel}
     >
       {/* Background glow */}
       <div className="pointer-events-none absolute h-[78%] w-[78%] rounded-full bg-[#FFF0E7]/70 blur-2xl" />
@@ -62,13 +62,10 @@ export default function ApproachOrbit() {
               }}
             >
               <div
-                className="absolute"
-                style={{
-                  transform: "translateY(-170px)",
-                }}
+                className="absolute -translate-y-[clamp(92px,29vw,113px)] sm:-translate-y-[145px] lg:-translate-y-[170px]"
               >
                 <div
-                  className="approach-counter-orbit flex h-[100px] w-[100px] flex-col items-center justify-center rounded-full border-2 border-[#F4C58F] bg-white text-center shadow-[0_7px_22px_rgba(0,0,0,0.1)] sm:h-[112px] sm:w-[112px]"
+                  className="approach-counter-orbit flex h-[88px] w-[88px] flex-col items-center justify-center rounded-full border-2 border-[#F4C58F] bg-white text-center shadow-[0_7px_22px_rgba(0,0,0,0.1)] sm:h-[96px] sm:w-[96px] lg:h-[112px] lg:w-[112px]"
                   style={{
                     ["--orbit-offset" as string]:
                       `${-positions[index]}deg`,

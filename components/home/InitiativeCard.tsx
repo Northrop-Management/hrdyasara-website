@@ -12,7 +12,10 @@ import {
   ImageIcon,
 } from "lucide-react";
 
-import type { Initiative } from "@/data/home/ourInitiatives";
+import {
+  ourInitiativesData,
+  type Initiative,
+} from "@/data/home/ourInitiatives";
 
 const iconMap = {
   users: UsersRound,
@@ -35,10 +38,10 @@ export default function InitiativeCard({
         bg-white p-2
         shadow-[0_7px_25px_rgba(80,40,30,0.06)]
         transition-all duration-300
-        hover:-translate-y-1
-        hover:border-[#F0900B]
-        hover:shadow-[0_15px_35px_rgba(240,144,11,0.13)]
-        focus-within:border-[#F0900B]
+        md:hover:-translate-y-1
+        md:hover:border-[#F0900B]
+        md:hover:shadow-[0_15px_35px_rgba(240,144,11,0.13)]
+        md:focus-within:border-[#F0900B]
       "
     >
       {/* Header */}
@@ -63,13 +66,15 @@ export default function InitiativeCard({
             alt={initiative.imageAlt}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.07] group-focus-within:scale-[1.07]"
+            className="object-cover transition-transform duration-700 ease-out md:group-hover:scale-[1.07] md:group-focus-within:scale-[1.07]"
             onError={() => setImageError(true)}
           />
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-2 text-[#C78D73]">
             <ImageIcon size={32} strokeWidth={1.4} />
-            <span className="text-xs">Initiative image coming soon</span>
+            <span className="text-xs">
+              {ourInitiativesData.imageFallback}
+            </span>
           </div>
         )}
 
@@ -77,30 +82,35 @@ export default function InitiativeCard({
         <div
           aria-hidden="true"
           className="
-            absolute inset-0 origin-top
-            scale-y-100 bg-gradient-to-b
+            absolute inset-0 hidden origin-top
+            bg-gradient-to-b
             from-[#351A1C]/80 via-[#5B2528]/75
             to-[#9C3A32]/80
             transition-transform duration-500 ease-in-out
-            motion-safe:md:scale-y-0
-            motion-safe:md:group-hover:scale-y-100
-            motion-safe:md:group-focus-within:scale-y-100
+            md:block md:scale-y-0
+            md:group-hover:scale-y-100
+            md:group-focus-within:scale-y-100
           "
+        />
+
+        <Link
+          href={initiative.href}
+          aria-label={`Explore ${initiative.title}`}
+          className="absolute inset-0 z-10 md:hidden"
         />
 
         {/* CTA */}
         <div
           className="
-            absolute inset-0 flex flex-col
+            absolute inset-0 hidden flex-col
             items-center justify-center px-5
             text-center text-white
-            opacity-100 transition-all duration-500
+            opacity-100 transition-all duration-500 md:flex md:opacity-0
             motion-safe:md:translate-y-4
-            motion-safe:md:opacity-0
             motion-safe:md:group-hover:translate-y-0
-            motion-safe:md:group-hover:opacity-100
+            md:group-hover:opacity-100
             motion-safe:md:group-focus-within:translate-y-0
-            motion-safe:md:group-focus-within:opacity-100
+            md:group-focus-within:opacity-100
           "
         >
           <p className="mb-5 max-w-[260px] text-[13px] leading-5 text-white/95">
@@ -121,7 +131,7 @@ export default function InitiativeCard({
               focus-visible:outline-white
             "
           >
-            Explore Initiative
+            {ourInitiativesData.actionLabel}
             <ArrowUpRight size={17} />
           </Link>
         </div>

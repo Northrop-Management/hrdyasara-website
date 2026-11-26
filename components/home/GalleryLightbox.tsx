@@ -10,7 +10,10 @@ import {
   ImageIcon,
 } from "lucide-react";
 
-import type { GalleryImage } from "@/data/home/gallery";
+import {
+  galleryData,
+  type GalleryImage,
+} from "@/data/home/gallery";
 
 type Props = {
   images: GalleryImage[];
@@ -29,6 +32,7 @@ export default function GalleryLightbox({
   const [failedImages, setFailedImages] = useState<string[]>([]);
 
   const isOpen = activeIndex !== null;
+  const labels = galleryData.labels.lightbox;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -103,7 +107,7 @@ export default function GalleryLightbox({
       className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md sm:p-8"
       role="dialog"
       aria-modal="true"
-      aria-label="Gallery image viewer"
+      aria-label={labels.dialog}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -115,7 +119,7 @@ export default function GalleryLightbox({
         ref={closeRef}
         type="button"
         onClick={onClose}
-        aria-label="Close gallery"
+        aria-label={labels.close}
         className="absolute right-5 top-5 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-[#D23C4D]"
       >
         <X size={24} />
@@ -129,7 +133,7 @@ export default function GalleryLightbox({
             (activeIndex - 1 + images.length) % images.length
           )
         }
-        aria-label="Previous image"
+        aria-label={labels.previous}
         className="absolute left-3 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#D23C4D] shadow-lg transition hover:scale-105 sm:left-8"
       >
         <ChevronLeft size={24} />
@@ -157,7 +161,7 @@ export default function GalleryLightbox({
           ) : (
             <div className="flex h-full flex-col items-center justify-center gap-3 text-white/70">
               <ImageIcon size={42} />
-              <p>Image coming soon</p>
+              <p>{labels.imageFallback}</p>
             </div>
           )}
         </div>
@@ -168,7 +172,9 @@ export default function GalleryLightbox({
           </p>
 
           <p className="mt-2 text-sm text-white/60">
-            {activeIndex + 1} / {images.length}
+            {activeIndex + 1}
+            {labels.counterSeparator}
+            {images.length}
           </p>
         </div>
       </div>
@@ -179,7 +185,7 @@ export default function GalleryLightbox({
         onClick={() =>
           onChange((activeIndex + 1) % images.length)
         }
-        aria-label="Next image"
+        aria-label={labels.next}
         className="absolute right-3 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#D23C4D] shadow-lg transition hover:scale-105 sm:right-8"
       >
         <ChevronRight size={24} />

@@ -76,7 +76,7 @@ export default function ObjectiveCard({
           isRed ? "text-[#D23C4D]" : "text-[#F0900B]"
         }`}
       >
-        PILLAR {objective.number}
+        {coreObjectivesData.labels.pillar} {objective.number}
       </p>
 
       {/* Title */}
@@ -98,7 +98,7 @@ export default function ObjectiveCard({
             : "border-[#F0900B] text-[#F0900B] hover:bg-[#F0900B] focus-visible:outline-[#F0900B]"
         }`}
       >
-        Learn More
+        {coreObjectivesData.labels.learnMore}
 
         <ArrowRight
           size={17}

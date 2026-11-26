@@ -1,7 +1,7 @@
 
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, CirclePlay, Heart } from "lucide-react";
@@ -12,6 +12,13 @@ import LegacyDecorations from "./LegacyDecorations";
 export default function SarasLegacy() {
   const data = sarasLegacyData;
   const reduceMotion = useReducedMotion();
+  const { props: mobileBackgroundImage } = getImageProps({
+    src: data.mobileBackgroundImage,
+    alt: data.imageAlt,
+    width: 941,
+    height: 1672,
+    sizes: "100vw",
+  });
 
   return (
     <section
@@ -20,19 +27,26 @@ export default function SarasLegacy() {
     >
       {/* FULL WIDTH BACKGROUND IMAGE */}
       <div className="absolute inset-0 -z-20">
-        <Image
-          src={data.backgroundImage}
-          alt={data.imageAlt}
-          fill
-          sizes="100vw"
-          className="object-cover object-[65%_center]"
-        />
+        <picture>
+          <source
+            media="(max-width: 767px)"
+            srcSet={mobileBackgroundImage.srcSet}
+            sizes={mobileBackgroundImage.sizes}
+          />
+          <Image
+            src={data.backgroundImage}
+            alt={data.imageAlt}
+            fill
+            sizes="100vw"
+            className="object-cover object-center md:object-[65%_center]"
+          />
+        </picture>
       </div>
 
       {/* CINEMATIC GRADIENT OVERLAY */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-[#301712]/95 via-[#49231D]/85 via-40% to-[#301712]/10 lg:to-transparent"
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-[#301712]/90 via-[#301712]/60 to-[#301712]/50 md:bg-gradient-to-r md:from-[#301712]/95 md:via-[#49231D]/85 md:via-40% md:to-[#301712]/10 lg:to-transparent"
       />
 
       {/* Bottom gradient */}

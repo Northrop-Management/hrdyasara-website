@@ -22,6 +22,9 @@ export const ourInitiativesData = {
   description:
     "Programs that nurture talent, inclusion, and independence.",
 
+  imageFallback: "Initiative image coming soon",
+  actionLabel: "Explore Initiative",
+
   initiatives: [
     {
       id: "pehchaan",

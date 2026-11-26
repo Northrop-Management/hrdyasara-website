@@ -54,7 +54,7 @@ function GalleryPhoto({
       ) : (
         <div className="flex h-full flex-col items-center justify-center gap-2 text-[#BC8066]">
           <ImageIcon size={36} strokeWidth={1.5} />
-          <span className="text-xs">Image coming soon</span>
+          <span className="text-xs">{galleryData.labels.imageFallback}</span>
         </div>
       )}
     </div>
@@ -136,7 +136,7 @@ export default function GalleryCarousel() {
           }
         }}
         aria-roledescription="carousel"
-        aria-label="HrdyaSara photo gallery"
+        aria-label={galleryData.labels.carousel}
       >
         {/* Carousel viewport */}
         <div className="relative h-[270px] overflow-hidden sm:h-[340px] lg:h-[400px]">
@@ -153,7 +153,10 @@ export default function GalleryCarousel() {
                 <motion.button
                   key={item.id}
                   type="button"
-                  aria-label={`Open ${item.caption} in full screen`}
+                  aria-label={galleryData.labels.openImage.replace(
+                    "{caption}",
+                    item.caption,
+                  )}
                   onClick={() => {
                     if (isCenter) {
                       setLightboxIndex(index);
@@ -210,7 +213,7 @@ export default function GalleryCarousel() {
         <button
           type="button"
           onClick={() => goToSlide(activeIndex - 1)}
-          aria-label="Previous gallery image"
+          aria-label={galleryData.labels.previousImage}
           className="absolute left-0 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#D23C4D] shadow-lg transition-all duration-300 hover:scale-110 hover:bg-[#FFF0E7] sm:left-2"
         >
           <ChevronLeft size={23} />
@@ -219,7 +222,7 @@ export default function GalleryCarousel() {
         <button
           type="button"
           onClick={() => goToSlide(activeIndex + 1)}
-          aria-label="Next gallery image"
+          aria-label={galleryData.labels.nextImage}
           className="absolute right-0 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#D23C4D] shadow-lg transition-all duration-300 hover:scale-110 hover:bg-[#FFF0E7] sm:right-2"
         >
           <ChevronRight size={23} />
@@ -232,7 +235,10 @@ export default function GalleryCarousel() {
               key={item.id}
               type="button"
               onClick={() => goToSlide(index)}
-              aria-label={`Go to gallery image ${index + 1}`}
+              aria-label={galleryData.labels.goToImage.replace(
+                "{index}",
+                String(index + 1),
+              )}
               aria-current={
                 index === activeIndex ? "true" : undefined
               }

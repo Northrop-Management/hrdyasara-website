@@ -11,28 +11,45 @@ export const galleryData = {
 
   description: "Moments of love, care, and togetherness.",
 
+  labels: {
+    carousel: "HrdyaSara photo gallery",
+    imageFallback: "Image coming soon",
+    openImage: "Open {caption} in full screen",
+    previousImage: "Previous gallery image",
+    nextImage: "Next gallery image",
+    goToImage: "Go to gallery image {index}",
+    lightbox: {
+      dialog: "Gallery image viewer",
+      close: "Close gallery",
+      previous: "Previous image",
+      next: "Next image",
+      imageFallback: "Image coming soon",
+      counterSeparator: " / ",
+    },
+  },
+
   images: [
     {
       id: 1,
-      src: "/hero/Inclusive Art Workshop Joy.png",
+      src: "/hero/IMG_1273.JPG",
       alt: "HrdyaSara Foundation community activity",
       caption: "Moments of Togetherness",
     },
     {
       id: 2,
-      src: "/hero/Focused Builder at Play.png",
+      src: "/hero/IMG_1258.JPG",
       alt: "HrdyaSara self-help group event",
       caption: "Empowering Communities",
     },
     {
       id: 3,
-      src: "/hero/Hopeful Smile Against Colorful Stripes.png",
+      src: "/hero/IMG_1116 (1).JPG",
       alt: "Children celebrating at HrdyaSara",
       caption: "Celebrating Happiness",
     },
     {
       id: 4,
-      src: "/hero/Joyful Family Art Activity.png",
+      src: "/hero/IMG_1231.JPG",
       alt: "Children participating in creative activities",
       caption: "Learning Through Creativity",
     },

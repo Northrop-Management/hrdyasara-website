@@ -85,7 +85,7 @@ export default function OurInitiatives() {
             </span>
           </h2>
 
-          <p className="mx-auto mt-3 max-w-[650px] text-[15px] leading-7 text-[#5D6067]">
+          <p className="mx-auto mt-3 hidden max-w-[650px] text-[15px] leading-7 text-[#5D6067] md:block">
             {data.description}
           </p>
         </motion.div>

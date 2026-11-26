@@ -3,14 +3,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
-import { homepageContent } from "@/data/homepage";
+import { homepageContent } from "@/data/home/homepage";
 
 function AnimatedCounter({
   value,
   suffix = "",
+  unavailableLabel,
 }: {
   value: number | null;
   suffix?: string;
+  unavailableLabel: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
@@ -51,7 +53,7 @@ function AnimatedCounter({
   return (
     <span ref={ref} className="tabular-nums">
       {value === null
-        ? "—"
+        ? unavailableLabel
         : reduceMotion
           ? value.toLocaleString("en-IN")
           : count.toLocaleString("en-IN")}
@@ -72,6 +74,7 @@ export default function ImpactCounters() {
             <AnimatedCounter
               value={item.value}
               suffix={item.suffix}
+              unavailableLabel={homepageContent.about.counterFallback}
             />
           </div>
 

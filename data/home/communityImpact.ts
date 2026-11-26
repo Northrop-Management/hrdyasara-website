@@ -6,6 +6,8 @@ export type CommunityCard = {
 };
 
 export const communityImpactData = {
+  ariaLabel: "How you can make a difference",
+
   image: "/hero/Celebratory Certificate Presentation on Stage.png",
 
   imageAlt:

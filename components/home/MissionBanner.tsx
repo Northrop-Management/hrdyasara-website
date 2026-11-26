@@ -9,7 +9,7 @@ export default function MissionBanner() {
 
   return (
     <section
-      aria-label="HrdyaSara Foundation Mission"
+      aria-label={missionBannerData.ariaLabel}
       className="relative overflow-hidden bg-white px-5 py-12 sm:px-8 lg:px-12 lg:py-14"
     >
       <motion.div
@@ -40,10 +40,10 @@ export default function MissionBanner() {
           overflow-hidden
           rounded-[24px]
           bg-[#D23C4D]
-          px-7 py-10
+          px-4 py-7
           text-center text-white
           shadow-[0_12px_35px_rgba(210,60,77,0.13)]
-          sm:px-12
+          sm:px-12 sm:py-10
           lg:min-h-[185px]
           lg:px-20
         "
@@ -80,48 +80,53 @@ export default function MissionBanner() {
         />
 
         {/* Quote content */}
-        <div className="relative z-10 w-full max-w-[1050px]">
+        <div className="relative z-10 flex w-full max-w-[1050px] items-center gap-3 text-left sm:block sm:text-center">
           {/* Quote icon */}
           <span
             aria-hidden="true"
             className="
-              mb-2 block
-              font-serif text-[65px]
+              shrink-0
+              font-serif text-[54px]
               leading-[0.75]
               text-white/85
-              sm:text-[75px]
+              sm:mb-2 sm:block sm:text-[75px]
             "
           >
             “
           </span>
 
-          {/* Mission quote */}
-          <blockquote>
-            <p
-              className="
-                text-balance
-                font-sans
-                text-[clamp(1.25rem,2.5vw,2rem)]
-                font-semibold
-                leading-[1.4]
-                tracking-[-0.02em]
-                text-white
-              "
-            >
-              {missionBannerData.quote}
-            </p>
-          </blockquote>
+          <div className="min-w-0 flex-1">
+            {/* Mission quote */}
+            <blockquote>
+              <p
+                className="
+                  text-balance
+                  font-sans
+                  text-[clamp(1.15rem,4.7vw,1.45rem)]
+                  font-semibold
+                  leading-[1.35]
+                  tracking-[-0.02em]
+                  text-white
+                  sm:text-[clamp(1.25rem,2.5vw,2rem)]
+                  sm:leading-[1.4]
+                "
+              >
+                {missionBannerData.quote}
+              </p>
+            </blockquote>
 
-          {/* Small accent */}
-          <div
-            aria-hidden="true"
-            className="
-              mx-auto mt-5
-              h-[3px] w-12
-              rounded-full
-              bg-[#F5B06B]
-            "
-          />
+            {/* Small accent */}
+            <div
+              aria-hidden="true"
+              className="
+                mx-auto mt-4
+                h-[3px] w-12
+                rounded-full
+                bg-[#F5B06B]
+                sm:mt-5
+              "
+            />
+          </div>
         </div>
       </motion.div>
     </section>

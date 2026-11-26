@@ -90,6 +90,56 @@ function ValueItem({
   );
 }
 
+function MobileValueItem({
+  item,
+  index,
+  reduceMotion,
+}: {
+  item: Value;
+  index: number;
+  reduceMotion: boolean | null;
+}) {
+  const Icon = icons[item.icon as ValueIcon] ?? Heart;
+
+  return (
+    <motion.article
+      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{
+        duration: reduceMotion ? 0 : 0.5,
+        delay: reduceMotion ? 0 : index * 0.08,
+      }}
+      className="flex items-center gap-3 rounded-[22px] border border-[#F1E3D8] bg-white/90 px-4 py-3 shadow-[0_8px_24px_rgba(90,50,35,0.06)] sm:gap-4 sm:px-5 sm:py-4"
+    >
+      <div
+        aria-hidden="true"
+        className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#FCF1ED] text-[#D23C4D]"
+      >
+        <Icon size={34} strokeWidth={1.7} />
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="h-14 w-px shrink-0 bg-[#F0D8CB]"
+      />
+
+      <div className="min-w-0 flex-1 text-left">
+        <h3
+          className={`mb-1 text-[19px] font-bold leading-tight ${
+            item.id % 2 === 0 ? "text-[#C56A36]" : "text-[#B94B47]"
+          }`}
+        >
+          {item.title}
+        </h3>
+        <p className="text-[14px] leading-[1.45] text-[#4B4B4B]">
+          {item.description}
+        </p>
+      </div>
+    </motion.article>
+  );
+}
+
 export default function OurValues() {
   const reduceMotion = useReducedMotion();
 
@@ -100,11 +150,17 @@ export default function OurValues() {
   const rightValues = ourValuesData.values.filter(
     (item) => item.position.startsWith("right")
   );
+  const mobileValues = [
+    ...leftValues.slice(0, 1),
+    ...rightValues.slice(0, 1),
+    ...leftValues.slice(1),
+    ...rightValues.slice(1),
+  ];
 
   return (
     <section
       aria-labelledby="our-values-heading"
-      className="relative isolate overflow-hidden bg-[#FFFCF9] py-14 sm:py-16 lg:py-20"
+      className="relative isolate overflow-hidden bg-[#FFFCF9] py-10 sm:py-16 lg:py-20"
     >
       {/* Background glow */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[550px] w-[550px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D23C4D]/[0.035] blur-[100px]" />
@@ -121,10 +177,15 @@ export default function OurValues() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: reduceMotion ? 0 : 0.7 }}
-          className="mb-12 text-center lg:mb-16"
+          className="mb-6 text-center sm:mb-12 lg:mb-16"
         >
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-[#F7E9DE] px-4 py-1.5 text-[11px] font-bold tracking-[0.18em] text-[#A44440] sm:hidden">
+            <Heart size={14} fill="currentColor" />
+            OUR VALUES
+          </div>
+
           {/* Heart decoration */}
-          <div className="mb-5 flex items-center justify-center gap-5">
+          <div className="mb-5 hidden items-center justify-center gap-5 sm:flex">
             <span className="h-[2px] w-20 bg-gradient-to-r from-transparent to-[#D23C4D]" />
 
             <Heart
@@ -138,7 +199,7 @@ export default function OurValues() {
 
           <h2
             id="our-values-heading"
-            className="text-[clamp(2.6rem,5vw,4.5rem)] font-bold leading-tight tracking-tight text-[#202124]"
+            className="font-serif text-[clamp(2.6rem,12vw,3.25rem)] font-bold leading-[1.02] tracking-tight text-[#202124] sm:font-sans sm:text-[clamp(2.6rem,5vw,4.5rem)] sm:leading-tight"
           >
             Our{" "}
             <span className="text-[#D23C4D]">
@@ -146,16 +207,16 @@ export default function OurValues() {
             </span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-[650px] text-[15px] leading-7 text-[#555] sm:text-[17px]">
+          <p className="mx-auto mt-2 max-w-[650px] text-[15px] leading-6 text-[#555] sm:mt-4 sm:text-[17px] sm:leading-7">
             {ourValuesData.subtitle}
           </p>
         </motion.div>
 
         {/* Desktop values composition */}
-        <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_1.1fr_1fr] lg:gap-5">
+        <div className="relative grid items-center gap-6 lg:grid-cols-[1fr_1.1fr_1fr] lg:gap-5">
 
           {/* LEFT VALUES */}
-          <div className="order-2 grid gap-9 sm:grid-cols-2 lg:order-1 lg:grid-cols-1 lg:gap-20">
+          <div className="hidden lg:order-1 lg:grid lg:grid-cols-1 lg:gap-20">
             {leftValues.map((item, index) => (
               <ValueItem
                 key={item.id}
@@ -183,7 +244,7 @@ export default function OurValues() {
               duration: reduceMotion ? 0 : 1,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="relative order-1 mx-auto flex w-full max-w-[390px] items-center justify-center lg:order-2"
+            className="relative order-1 mx-auto flex w-full max-w-[240px] items-center justify-center sm:max-w-[390px] lg:order-2"
           >
             {/* Outer circular ring */}
             <motion.div
@@ -218,8 +279,20 @@ export default function OurValues() {
             </div>
           </motion.div>
 
+          {/* MOBILE VALUES */}
+          <div className="order-2 mx-auto grid w-full max-w-[430px] gap-3 lg:hidden">
+            {mobileValues.map((item, index) => (
+              <MobileValueItem
+                key={item.id}
+                item={item}
+                index={index}
+                reduceMotion={reduceMotion}
+              />
+            ))}
+          </div>
+
           {/* RIGHT VALUES */}
-          <div className="order-3 grid gap-9 sm:grid-cols-2 lg:grid-cols-1 lg:gap-20">
+          <div className="hidden lg:order-3 lg:grid lg:grid-cols-1 lg:gap-20">
             {rightValues.map((item, index) => (
               <ValueItem
                 key={item.id}

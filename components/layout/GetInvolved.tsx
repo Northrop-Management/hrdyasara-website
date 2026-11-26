@@ -3,6 +3,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
@@ -17,11 +18,13 @@ const icons = [HandHeart, UsersRound, Mail];
 
 export default function GetInvolved() {
   const reduceMotion = useReducedMotion();
+  const pathname = usePathname();
+  const homeMobileOffset = pathname === "/" ? "-mt-20 sm:mt-0" : "";
 
   return (
     <section
       aria-labelledby="get-involved-heading"
-      className="relative z-10 bg-[#FFFCF9] px-4 pt-10 sm:px-6 lg:px-10 lg:pt-12"
+      className={`relative z-10 ${homeMobileOffset} bg-[#ffffff] px-4 pt-10 sm:px-6 lg:px-10 lg:pt-12`}
     >
       <motion.div
         initial={
@@ -65,30 +68,34 @@ export default function GetInvolved() {
           className="absolute bottom-12 left-[45%] h-2 w-2 rounded-full bg-[#D23C4D]/30"
         />
 
-        <div className="relative grid min-h-[230px] items-center lg:grid-cols-[1.45fr_0.55fr]">
+        <div className="relative grid min-h-[230px] grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] items-center sm:grid-cols-1 lg:grid-cols-[1.45fr_0.55fr]">
           {/* LEFT CONTENT */}
-          <div className="relative z-20 px-6 pb-8 pt-10 sm:px-10 sm:pt-11 lg:px-12 lg:pb-9 lg:pt-12">
-            <div className="mb-3 h-[4px] w-12 rounded-full bg-[#F0900B]" />
+          <div className="relative z-20 px-4 py-5 sm:px-10 sm:pb-8 sm:pt-11 lg:px-12 lg:pb-9 lg:pt-12">
+            <div className="mb-2 h-[3px] w-9 rounded-full bg-[#F0900B] sm:mb-3 sm:h-[4px] sm:w-12" />
 
             <h2
               id="get-involved-heading"
-              className="text-[clamp(2rem,3.3vw,3.3rem)] font-bold leading-[1.1] tracking-tight"
+              className="text-[clamp(1.5rem,6vw,1.8rem)] font-bold leading-[1.1] tracking-tight sm:text-[clamp(2rem,3.3vw,3.3rem)]"
             >
               <span className="bg-gradient-to-r from-[#D23C4D] to-[#F0900B] bg-clip-text text-transparent">
                 {getInvolvedData.heading}
               </span>
             </h2>
 
-            <p className="mt-2 text-base font-semibold text-[#B94B47] sm:text-lg">
+            <p className="mt-1 text-[12px] font-semibold text-[#B94B47] sm:mt-2 sm:text-lg">
               {getInvolvedData.tagline}
             </p>
 
-            <p className="mt-3 max-w-[700px] text-[13px] leading-6 text-[#55515A] sm:text-[15px] sm:leading-7">
+            <p className="mt-2 line-clamp-2 max-w-[700px] text-[10px] leading-[1.35] text-[#55515A] sm:hidden">
+              {getInvolvedData.mobileDescription}
+            </p>
+
+            <p className="mt-3 hidden max-w-[700px] text-[13px] leading-6 text-[#55515A] sm:block sm:text-[15px] sm:leading-7">
               {getInvolvedData.description}
             </p>
 
             {/* CTA Buttons */}
-            <div className="mt-5 flex flex-wrap gap-2.5">
+            <div className="mt-3 flex flex-wrap gap-2 sm:mt-5 sm:gap-2.5">
               {getInvolvedData.buttons.map(
                 (button, index) => {
                   const Icon = icons[index] ?? Heart;
@@ -98,16 +105,17 @@ export default function GetInvolved() {
                       key={button.href}
                       href={button.href}
                       className={`
-                        group inline-flex min-h-10
+                        group ${button.href === "/connect/contact-us" ? "inline-flex" : "hidden sm:inline-flex"}
+                        min-h-8
                         items-center justify-center gap-2
-                        rounded-full border px-5 py-3
-                        text-[13px] font-semibold
+                        rounded-full border px-3 py-1.5
+                        text-[11px] font-semibold
                         transition-all duration-300
                         hover:-translate-y-1
                         focus-visible:outline-2
                         focus-visible:outline-offset-4
                         focus-visible:outline-[#D23C4D]
-                        sm:text-sm
+                        sm:min-h-10 sm:px-5 sm:py-3 sm:text-sm
                         ${
                           button.primary
                             ? "border-[#D23C4D] bg-[#D23C4D] text-white shadow-[0_8px_20px_rgba(210,60,77,0.22)] hover:border-[#B52D40] hover:bg-[#B52D40] hover:shadow-lg"
@@ -115,11 +123,11 @@ export default function GetInvolved() {
                         }
                       `}
                     >
-                      <Icon size={18} />
+                      <Icon size={18} className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
                       <span>{button.label}</span>
                       <ArrowUpRight
                         size={16}
-                        className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:h-4 sm:w-4"
                       />
                     </Link>
                   );
@@ -129,7 +137,7 @@ export default function GetInvolved() {
           </div>
 
           {/* RIGHT IMAGE */}
-          <div className="relative mx-auto h-[220px] w-full max-w-[380px] overflow-hidden lg:h-full lg:max-w-none">
+          <div className="relative mx-auto h-full min-h-[230px] w-full max-w-none overflow-hidden sm:h-[220px] sm:min-h-0 sm:max-w-[380px] lg:h-full lg:max-w-none">
           
             {/* Child image */}
             <motion.div
@@ -151,7 +159,7 @@ export default function GetInvolved() {
                 alt="Child featured in HrdyaSara Foundation's Get Involved campaign"
                 fill
                 sizes="(max-width: 1024px) 100vw, 35vw"
-                className="object-contain object-bottom"
+                className="object-contain object-center sm:object-bottom"
               />
             </motion.div>
           </div>

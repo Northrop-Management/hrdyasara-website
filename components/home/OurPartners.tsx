@@ -5,7 +5,7 @@ import { ourPartnersData } from "@/data/home/ourPartners";
 export default function OurPartners() {
   return (
     <section
-      aria-label="Our Partners"
+      aria-label={ourPartnersData.ariaLabel}
       className="relative overflow-hidden bg-white py-5 sm:py-7 lg:py-8"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">

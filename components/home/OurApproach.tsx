@@ -19,7 +19,7 @@ export default function OurApproach() {
     <section
       id="our-approach"
       aria-labelledby="our-approach-heading"
-      className="relative isolate overflow-hidden bg-[#FFFCF9] py-14 sm:py-16 lg:py-20"
+      className="relative isolate overflow-hidden bg-[#FFFCF9] py-10 sm:py-16 lg:py-20"
     >
       {/* Subtle corner gradients */}
       <div
@@ -42,7 +42,7 @@ export default function OurApproach() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.65 }}
-          className="mb-8 text-center"
+          className="mb-5 text-center md:mb-8"
         >
           <div className="mb-3 flex items-center justify-center gap-3">
             <span className="h-px w-10 bg-[#F0900B]" />
@@ -64,13 +64,13 @@ export default function OurApproach() {
             </span>
           </h2>
 
-          <p className="mx-auto mt-3 max-w-[650px] text-[15px] leading-7 text-[#5D6067]">
+          <p className="mx-auto mt-3 hidden max-w-[650px] text-[15px] leading-7 text-[#5D6067] md:block">
             {data.description}
           </p>
         </motion.div>
 
         {/* TWO COLUMN CONTENT */}
-        <div className="grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
+        <div className="grid items-center gap-4 sm:gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
 
           {/* LEFT ORBIT */}
           <motion.div
@@ -106,7 +106,7 @@ export default function OurApproach() {
 
         {/* Bottom caption */}
         <p className="mt-5 text-center text-xs italic text-[#8A7770]">
-          Three connected values, one shared mission.
+          {data.bottomCaption}
         </p>
       </div>
     </section>

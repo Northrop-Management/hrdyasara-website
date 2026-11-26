@@ -17,6 +17,10 @@ export default function HomePage() {
       <WhoWeAre />
       <SarasLegacy />
       <CoreObjectives />
+      <div
+        aria-hidden="true"
+        className="mx-auto h-px w-[calc(100%-2.5rem)] max-w-[1344px] bg-[#E8DAD2]"
+      />
       <OurApproach />
       <OurProjects />
       <OurInitiatives />

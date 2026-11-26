@@ -67,7 +67,7 @@ function ImpactCard({
           rounded-[28px]
           border border-[#E89A45]/15
           bg-[#FFF8F0]
-          px-6 py-9 text-center
+          px-3 py-5 text-center
           shadow-[0_14px_40px_rgba(95,57,31,0.11)]
           transition-[transform,border-color,box-shadow]
           duration-300
@@ -80,14 +80,14 @@ function ImpactCard({
         {/* Orange accent line */}
         <div
           aria-hidden="true"
-          className="mb-5 h-[3px] w-12 rounded-full bg-[#E89A45]"
+          className="mb-3 h-[2px] w-9 rounded-full bg-[#E89A45] sm:mb-5 sm:h-[3px] sm:w-12"
         />
 
         {/* Heading */}
         <h3
           className="
             font-serif
-            text-[clamp(1.7rem,2.5vw,2.6rem)]
+            text-[clamp(1.05rem,4.2vw,1.3rem)] sm:text-[clamp(1.7rem,2.5vw,2.6rem)]
             font-bold leading-tight
             tracking-tight text-[#E89A45]
           "
@@ -98,10 +98,10 @@ function ImpactCard({
         {/* Description */}
         <p
           className="
-            mt-5 max-w-[520px]
-            text-[14px] leading-[1.9]
+            mt-4 max-w-[520px]
+            text-[11px] leading-[1.6]
             text-[#666666]
-            sm:text-[15px]
+            sm:mt-5 sm:text-[15px] sm:leading-[1.9]
             lg:text-[16px]
           "
         >
@@ -130,7 +130,7 @@ export default function CommunityImpact() {
   return (
     <section
       ref={sectionRef}
-      aria-label="How you can make a difference"
+      aria-label={communityImpactData.ariaLabel}
       className="
         relative isolate overflow-x-clip
         bg-[#FFFAF7]
@@ -213,8 +213,8 @@ export default function CommunityImpact() {
           className="
             relative z-10 mx-auto
             -mt-12 grid max-w-[1320px]
-            grid-cols-1 items-stretch
-            gap-5 px-3
+            grid-cols-2 items-stretch
+            gap-2 px-0
             sm:px-6
             md:-mt-20 md:grid-cols-2 md:gap-6
             lg:-mt-28 lg:px-8

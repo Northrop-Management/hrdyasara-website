@@ -33,16 +33,16 @@ function FooterLinks({
 }) {
   return (
     <div>
-      <h3 className="mb-6 text-[15px] font-bold uppercase tracking-wide text-white">
+      <h3 className="mb-4 text-[13px] font-bold uppercase tracking-wide text-white sm:mb-6 sm:text-[15px]">
         {title}
       </h3>
 
-      <ul className="space-y-4">
+      <ul className="space-y-3 sm:space-y-4">
         {links.map((link) => (
           <li key={`${link.href}-${link.label}`}>
             <Link
               href={link.href}
-              className="group inline-flex items-center gap-1 text-[14px] leading-6 text-white/70 transition-colors duration-300 hover:text-[#F0900B]"
+              className="group inline-flex items-center gap-1 text-[12px] leading-5 text-white/70 transition-colors duration-300 hover:text-[#F0900B] sm:text-[14px] sm:leading-6"
             >
               <span className="underline-offset-4 group-hover:underline">
                 {link.label}
@@ -90,7 +90,7 @@ export default function Footer() {
       <div className="mx-auto max-w-[1500px] px-5 pb-8 pt-28 sm:px-8 lg:px-12 lg:pt-50">
 
         {/* Main footer grid */}
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_0.9fr_1.2fr] lg:gap-10">
+        <div className="grid gap-8 md:grid-cols-2 md:gap-12 lg:grid-cols-[1.35fr_0.8fr_0.9fr_1.2fr] lg:gap-10">
 
           {/* Column 1: Foundation */}
           <div>
@@ -108,38 +108,39 @@ export default function Footer() {
               />
             </Link>
 
-            <p className="mt-5 max-w-[350px] text-[14px] leading-7 text-white/75">
+            <p className="mt-4 max-w-[350px] text-[13px] leading-6 text-white/75 sm:mt-5 sm:text-[14px] sm:leading-7">
               {footerData.description}
             </p>
 
             <Link
               href="/connect/contact-us"
-              className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#E29B50] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#F0900B] hover:shadow-lg"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#E29B50] px-5 py-2.5 text-[13px] font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#F0900B] hover:shadow-lg sm:mt-7 sm:px-6 sm:py-3 sm:text-sm"
             >
               Contact Us
               <Heart size={15} fill="currentColor" />
             </Link>
           </div>
 
-          {/* Column 2 */}
-          <FooterLinks
-            title="Our Initiatives"
-            links={footerData.initiatives}
-          />
+          {/* Columns 2 and 3 */}
+          <div className="grid grid-cols-2 gap-4 md:contents">
+            <FooterLinks
+              title="Our Initiatives"
+              links={footerData.initiatives}
+            />
 
-          {/* Column 3 */}
-          <FooterLinks
-            title="RASA"
-            links={footerData.rasa}
-          />
+            <FooterLinks
+              title="RASA"
+              links={footerData.rasa}
+            />
+          </div>
 
           {/* Column 4: Contact */}
           <div>
-            <h3 className="mb-6 text-[15px] font-bold uppercase tracking-wide">
+            <h3 className="mb-4 text-[13px] font-bold uppercase tracking-wide sm:mb-6 sm:text-[15px]">
               Contact
             </h3>
 
-            <div className="space-y-5 text-[14px] leading-7">
+            <div className="space-y-4 text-[12px] leading-6 sm:space-y-5 sm:text-[14px] sm:leading-7">
               <div className="flex items-start gap-3">
                 <MapPin
                   size={19}
@@ -204,7 +205,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom divider */}
-        <div className="mt-14 border-t border-white/15 pt-6">
+        <div className="mt-10 border-t border-white/15 pt-6 sm:mt-14">
           <div className="flex flex-col items-center justify-between gap-5 text-center md:flex-row md:text-left">
             <p className="text-xs leading-6 text-white/60 sm:text-sm">
               © {year} HrdyaSara Foundation. All Rights Reserved.

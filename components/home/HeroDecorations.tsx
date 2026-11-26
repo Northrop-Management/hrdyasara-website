@@ -3,7 +3,7 @@ export default function HeroDecorations() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-y-0 -top-12 left-1/2 w-screen -translate-x-1/2 overflow-hidden lg:-top-16"
+      className="hero-decorations pointer-events-none absolute inset-y-0 -top-12 left-1/2 w-screen -translate-x-1/2 overflow-hidden lg:-top-16"
     >
       <svg
         className="hero-wave-drift absolute -bottom-5 right-0 h-[140px] w-[300px] max-w-[80vw]"

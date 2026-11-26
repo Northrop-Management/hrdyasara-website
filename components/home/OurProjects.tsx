@@ -124,14 +124,20 @@ export default function OurProjects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.65 }}
-          className="mb-9 text-center"
+          className="mb-6 text-center md:mb-9"
         >
+          <div className="mb-2 flex items-center justify-center gap-3 text-xs font-bold tracking-[0.12em] text-[#D23C4D] md:hidden">
+            <span className="h-px w-8 bg-[#D23C4D]" />
+            <span>{data.eyebrow}</span>
+            <span className="h-px w-8 bg-[#D23C4D]" />
+          </div>
+
           <div className="flex items-center justify-center gap-4">
-            <span className="h-px w-9 bg-[#D23C4D]" />
+            <span className="hidden h-px w-9 bg-[#D23C4D] md:block" />
 
             <h2
               id="our-projects-heading"
-              className="font-serif text-[clamp(2.5rem,4vw,4rem)] font-bold leading-tight text-[#252525]"
+              className="text-center font-serif text-[clamp(2.5rem,4vw,4rem)] font-bold leading-tight text-[#252525]"
             >
               {data.heading.normal}{" "}
               <span className="text-[#D23C4D]">
@@ -139,10 +145,10 @@ export default function OurProjects() {
               </span>
             </h2>
 
-            <span className="h-px w-9 bg-[#F0900B]" />
+            <span className="hidden h-px w-9 bg-[#D23C4D] md:block" />
           </div>
 
-          <p className="mx-auto mt-3 max-w-[700px] text-[15px] leading-7 text-[#5D6067]">
+          <p className="mx-auto mt-3 hidden max-w-[700px] text-[15px] leading-7 text-[#5D6067] md:block">
             {data.description}
           </p>
         </motion.div>
@@ -166,7 +172,7 @@ export default function OurProjects() {
           {/* Main wide card */}
           <div
             aria-roledescription="carousel"
-            aria-label="HrdyaSara foundation projects"
+            aria-label={data.labels.carousel}
             className="relative h-[470px] overflow-hidden rounded-[26px] shadow-[0_16px_45px_rgba(70,30,30,0.13)] sm:h-[490px] lg:h-[520px] 2xl:h-[540px]"
           >
             {data.projects.map((project, index) => (
@@ -182,8 +188,8 @@ export default function OurProjects() {
             <button
               type="button"
               onClick={() => goToSlide(activeIndex - 1)}
-              aria-label="Previous project"
-              className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#343434] shadow-lg transition-all duration-300 hover:scale-110 hover:text-[#D23C4D] sm:left-5 sm:h-12 sm:w-12"
+              aria-label={data.labels.previous}
+              className="absolute left-3 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#343434] shadow-lg transition-all duration-300 hover:scale-110 hover:text-[#D23C4D] sm:left-5 sm:flex sm:h-12 sm:w-12"
             >
               <ChevronLeft size={23} />
             </button>
@@ -192,28 +198,49 @@ export default function OurProjects() {
             <button
               type="button"
               onClick={() => goToSlide(activeIndex + 1)}
-              aria-label="Next project"
-              className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#343434] shadow-lg transition-all duration-300 hover:scale-110 hover:text-[#D23C4D] sm:right-5 sm:h-12 sm:w-12"
+              aria-label={data.labels.next}
+              className="absolute right-3 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#343434] shadow-lg transition-all duration-300 hover:scale-110 hover:text-[#D23C4D] sm:right-5 sm:flex sm:h-12 sm:w-12"
             >
               <ChevronRight size={23} />
             </button>
           </div>
 
+          {/* Mobile carousel controls */}
+          <div className="mt-6 flex items-center justify-center gap-8 sm:hidden">
+            <button
+              type="button"
+              onClick={() => goToSlide(activeIndex - 1)}
+              aria-label={data.labels.previous}
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#343434] shadow-[0_8px_22px_rgba(70,30,30,0.12)]"
+            >
+              <ChevronLeft size={20} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => goToSlide(activeIndex + 1)}
+              aria-label={data.labels.next}
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#343434] shadow-[0_8px_22px_rgba(70,30,30,0.12)]"
+            >
+              <ChevronRight size={20} />
+            </button>
+          </div>
+
           {/* Pagination dots */}
-          <div className="mt-6 flex items-center justify-center gap-2.5">
+          <div className="mt-5 flex items-center justify-center gap-2 sm:mt-6 sm:gap-2.5">
             {data.projects.map((project, index) => (
               <button
                 key={project.id}
                 type="button"
                 onClick={() => goToSlide(index)}
-                aria-label={`Go to ${project.title}`}
+                aria-label={`${data.labels.goToProject} ${project.title}`}
                 aria-current={
                   index === activeIndex ? "true" : undefined
                 }
-                className={`h-2.5 rounded-full transition-all duration-300 ${
+                className={`h-2 w-2 rounded-full transition-all duration-300 sm:h-2.5 sm:w-2.5 ${
                   index === activeIndex
-                    ? "w-7 bg-[#D23C4D]"
-                    : "w-2.5 bg-[#E9CFC2] hover:bg-[#F0900B]"
+                    ? "w-6 bg-[#D23C4D] sm:w-7"
+                    : "bg-[#E9CFC2] hover:bg-[#F0900B]"
                 }`}
               />
             ))}

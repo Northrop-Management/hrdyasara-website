@@ -6,17 +6,19 @@ export const aboutJourneyData = {
 
     quote:
       "We know their pain, we know their strength, we know their love, and we want to support them in every way possible. That's what we did for Sara, and that's what we will do for every child in need because we see a glimpse of Sara in all of them.",
+    mobileQuote:
+      "We know their pain, strength, and love. We want to support every child in need, just as we did for Sara.",
 
     name: "Jayashree S. Godwin",
   },
 
   images: [
     {
-      src: "/hero/Focused Builder at Play.png",
+      src: "/hero/ChatGPT Image Nov 26, 2026, 04_25_57 PM-1.png",
       alt: "Child smiling during a HrdyaSara activity",
     },
     {
-      src: "/hero/Hopeful Smile Against Colorful Stripes.png",
+      src: "/hero/ChatGPT Image Nov 26, 2026, 04_25_58 PM-2.png",
       alt: "Child participating in a creative learning activity",
     },
   ],

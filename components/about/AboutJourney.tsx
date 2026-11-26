@@ -64,12 +64,22 @@ export default function AboutJourney() {
 
         <motion.div
           {...reveal()}
-          className="relative mx-auto max-w-[1160px] overflow-hidden rounded-[28px] bg-gradient-to-r from-[#B93643] via-[#D23C4D] to-[#AD3940] px-6 py-7 text-white shadow-[0_15px_35px_rgba(150,40,50,0.18)] sm:px-9 lg:px-12"
+          className="relative mx-auto min-h-[min(58vw,280px)] max-w-[1160px] overflow-hidden rounded-[32px] bg-gradient-to-r from-[#B93643] via-[#D23C4D] to-[#AD3940] px-6 py-6 text-white shadow-[0_15px_35px_rgba(150,40,50,0.18)] sm:rounded-[28px] sm:px-9 md:min-h-0 md:py-7 lg:px-12"
         >
           {/* Decorative Glow */}
           <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-[#F0900B]/20 blur-3xl" />
 
-          <div className="relative z-10 flex flex-col items-center gap-6 md:flex-row-reverse md:gap-10">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-24 -top-44 h-80 w-80 rounded-full border border-white/10"
+          />
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-52 -right-28 h-96 w-96 rounded-full border border-white/10"
+          />
+
+          <div className="relative z-10 flex w-full flex-col items-stretch gap-6 md:flex-row-reverse md:items-center md:gap-10">
 
             {/* Founder Image */}
             <motion.div
@@ -86,7 +96,7 @@ export default function AboutJourney() {
               transition={{
                 duration: reduceMotion ? 0 : 0.8,
               }}
-              className="relative h-[125px] w-[125px] shrink-0 overflow-hidden rounded-full border-[5px] border-white shadow-lg sm:h-[145px] sm:w-[145px]"
+              className="relative mx-auto hidden h-[125px] w-[125px] shrink-0 overflow-hidden rounded-full border-[5px] border-white shadow-lg md:block md:h-[145px] md:w-[145px]"
             >
               <Image
                 src={founder.image}
@@ -98,18 +108,27 @@ export default function AboutJourney() {
             </motion.div>
 
             {/* Founder Quote */}
-            <div className="flex-1 text-center md:text-left">
+            <div className="w-full flex-1 text-left">
+              <div
+                aria-hidden="true"
+                className="mb-3 h-[4px] w-16 rounded-full bg-[#F5B06B] md:hidden"
+              />
+
               <Quote
                 size={35}
                 fill="currentColor"
-                className="mx-auto mb-2 text-white/90 md:mx-0"
+                className="mb-2 hidden text-white/90 md:block"
               />
 
-              <blockquote className="max-w-[850px] text-[15px] font-medium leading-[1.85] sm:text-[17px]">
+              <blockquote className="max-w-[850px] text-[clamp(1.1rem,4.8vw,1.45rem)] font-semibold leading-[1.4] md:hidden">
+                {founder.mobileQuote}
+              </blockquote>
+
+              <blockquote className="hidden max-w-[850px] text-[15px] font-medium leading-[1.85] sm:text-[17px] md:block">
                 “{founder.quote}”
               </blockquote>
 
-              <div className="mt-5 inline-flex items-center rounded-full bg-white px-5 py-2 text-sm font-semibold text-[#B93643] shadow-sm">
+              <div className="mt-4 inline-flex items-center rounded-full bg-white px-5 py-2 text-sm font-semibold text-[#B93643] shadow-sm md:mt-5">
                 — {founder.name}
               </div>
             </div>

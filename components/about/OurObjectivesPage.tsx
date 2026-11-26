@@ -108,7 +108,9 @@ export default function OurObjectivesPage() {
                 duration: reduceMotion ? 0 : 0.7,
                 ease,
               }}
-              className="mx-auto max-w-[440px]"
+              className={`mx-auto max-w-[440px] ${
+                imageOnRight ? "lg:order-1" : "lg:order-2"
+              }`}
             >
               <div className="mb-4 flex items-center gap-3">
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FFF0EF] text-[10px] font-bold text-[#D23C4D]">
@@ -145,7 +147,9 @@ export default function OurObjectivesPage() {
                 duration: reduceMotion ? 0 : 0.9,
                 ease,
               }}
-              className="relative mx-auto flex w-full max-w-[480px] items-center justify-center py-4"
+              className={`relative mx-auto flex w-full max-w-[480px] items-center justify-center py-4 ${
+                imageOnRight ? "lg:order-2" : "lg:order-1"
+              }`}
             >
               <motion.div
                 aria-hidden="true"
@@ -235,17 +239,8 @@ export default function OurObjectivesPage() {
                     : "lg:grid-cols-[1fr_0.875fr]"
                 }`}
               >
-                {imageOnRight ? (
-                  <>
-                    {objectiveText}
-                    {objectiveVisual}
-                  </>
-                ) : (
-                  <>
-                    {objectiveVisual}
-                    {objectiveText}
-                  </>
-                )}
+                {objectiveText}
+                {objectiveVisual}
               </div>
             </section>
           );

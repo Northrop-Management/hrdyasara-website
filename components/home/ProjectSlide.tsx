@@ -15,7 +15,10 @@ import {
   HeartPulse,
 } from "lucide-react";
 
-import type { Project } from "@/data/home/ourProjects";
+import {
+  ourProjectsData,
+  type Project,
+} from "@/data/home/ourProjects";
 
 const iconMap = {
   utensils: Utensils,
@@ -69,7 +72,7 @@ export default function ProjectSlide({
       {/* Red-orange cinematic overlay */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#611F2B]/90 via-[#7A332F]/55 to-[#241416]/35 lg:bg-gradient-to-r lg:from-[#4E1E29]/95 lg:via-[#782F33]/65 lg:to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-[#611F2B]/75 via-[#7A332F]/35 to-[#241416]/15 md:from-[#611F2B]/90 md:via-[#7A332F]/55 md:to-[#241416]/35 lg:bg-gradient-to-r lg:from-[#4E1E29]/95 lg:via-[#782F33]/65 lg:to-transparent"
       />
 
       {/* Soft orange glow */}
@@ -79,13 +82,13 @@ export default function ProjectSlide({
       />
 
       {/* Center content */}
-      <div className="relative z-10 flex h-full flex-col items-center justify-center px-8 py-12 text-center text-white sm:px-16 lg:items-start lg:px-[8%] lg:text-left">
+      <div className="relative z-10 flex h-full flex-col items-start justify-end px-6 pb-6 pt-16 text-left text-white sm:items-center sm:justify-center sm:px-16 sm:py-12 sm:text-center lg:items-start lg:px-[8%] lg:text-left">
         <div
           key={`${project.id}-${active}`}
           className={
             active
-              ? "project-content-reveal flex max-w-[580px] flex-col items-center lg:items-start"
-              : "flex max-w-[580px] flex-col items-center lg:items-start"
+              ? "project-content-reveal flex max-w-[580px] flex-col items-start sm:items-center lg:items-start"
+              : "flex max-w-[580px] flex-col items-start sm:items-center lg:items-start"
           }
         >
           
@@ -99,7 +102,7 @@ export default function ProjectSlide({
           <div className="mt-4 h-[3px] w-20 rounded-full bg-[#F0900B]" />
 
           {/* Description */}
-          <p className="mt-5 max-w-[580px] text-sm leading-7 text-white/95 sm:text-[16px]">
+          <p className="mt-5 hidden max-w-[580px] text-sm leading-7 text-white/95 md:block sm:text-[16px]">
             {project.description}
           </p>
 
@@ -109,7 +112,7 @@ export default function ProjectSlide({
             tabIndex={active ? 0 : -1}
             className="group mt-7 inline-flex h-[46px] items-center gap-3 rounded-full bg-white px-6 text-sm font-semibold text-[#B52F40] shadow-md transition-all duration-300 hover:-translate-y-1 hover:bg-[#FFF1E4] hover:shadow-xl"
           >
-            Explore Project
+            {ourProjectsData.labels.action}
             <ArrowRight
               size={17}
               className="transition-transform duration-300 group-hover:translate-x-1"

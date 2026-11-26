@@ -4,7 +4,7 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { HeartHandshake } from "lucide-react";
-import { homepageContent } from "@/data/homepage";
+import { homepageContent } from "@/data/home/homepage";
 
 export default function AboutImageGrid() {
   const { images, highlight } = homepageContent.about.imageGrid;

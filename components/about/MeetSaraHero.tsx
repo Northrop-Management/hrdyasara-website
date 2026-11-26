@@ -156,7 +156,7 @@ export default function MeetSaraHero() {
             {/* Curved orange underline */}
             <svg
               viewBox="0 0 290 35"
-              className="mx-auto mt-2 h-[25px] w-[190px] text-[#F6A23C] sm:w-[245px]"
+              className="mx-auto mt-2 hidden h-[25px] w-[190px] text-[#F6A23C] md:block md:w-[245px]"
               fill="none"
               aria-hidden="true"
             >
@@ -182,6 +182,7 @@ export default function MeetSaraHero() {
             fill="none"
             stroke="#F4A4AC"
             strokeWidth="15"
+            className="hidden md:block"
           />
           <path
             d="M0 55 C260 -25 430 110 760 102 C1070 120 1230 95 1440 40 L1440 110 L0 110 Z"
@@ -195,7 +196,7 @@ export default function MeetSaraHero() {
 
         <motion.div
           {...reveal(60)}
-          className="relative isolate overflow-hidden rounded-[28px] border border-[#F5D9C8] bg-[#FFF8F2] px-6 py-12 shadow-[0_15px_45px_rgba(160,75,50,0.08)] sm:px-10 sm:py-14 lg:px-16 lg:py-[60px]"
+          className="relative isolate overflow-hidden rounded-[28px] border border-[#F5D9C8] bg-[#FFF8F2] px-5 py-8 shadow-[0_15px_45px_rgba(160,75,50,0.08)] sm:px-10 sm:py-14 lg:px-16 lg:py-[60px]"
         >
 
           {/* Left decorative heart */}
@@ -217,11 +218,11 @@ export default function MeetSaraHero() {
             {/* Quote */}
             <motion.div
               {...reveal(20, 0.1)}
-              className="mb-7 flex items-center justify-center gap-3 sm:gap-5"
+              className="mb-4 flex items-center justify-center gap-3 sm:mb-7 sm:gap-5"
             >
               <span className="hidden h-px w-10 shrink-0 bg-[#F0900B] sm:block" />
 
-              <p className="text-[10px] font-semibold uppercase leading-6 tracking-[0.17em] text-[#333333] sm:text-[12px] lg:text-[13px]">
+              <p className="text-[9px] font-semibold uppercase leading-5 tracking-[0.14em] text-[#333333] sm:text-[12px] sm:leading-6 sm:tracking-[0.17em] lg:text-[13px]">
                 {introduction.quote}
               </p>
 
@@ -230,12 +231,12 @@ export default function MeetSaraHero() {
 
             {/* Heading */}
             <motion.div {...reveal(30, 0.25)}>
-              <h2 className="font-serif text-[clamp(1.9rem,3.6vw,3.4rem)] font-semibold leading-[1.2] tracking-[-0.025em] text-[#252525]">
+              <h2 className="font-serif text-[clamp(1.55rem,6.8vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.025em] text-[#252525] sm:text-[clamp(1.9rem,3.6vw,3.4rem)] sm:leading-[1.2]">
                 <span className="block">
                   {introduction.heading}
                 </span>
 
-                <span className="mt-1 block">
+                <span className="mt-0.5 block sm:mt-1">
                   {introduction.subheading}{" "}
                   <span className="text-[#D23C4D]">
                     {introduction.highlightedName}
@@ -244,7 +245,7 @@ export default function MeetSaraHero() {
               </h2>
 
               {/* Orange accent underline */}
-              <div className="mx-auto mt-7 h-[4px] w-[90px] rounded-full bg-[#F0900B]" />
+              <div className="mx-auto mt-4 hidden h-[4px] w-[90px] rounded-full bg-[#F0900B] sm:mt-7 sm:block" />
             </motion.div>
 
           </div>

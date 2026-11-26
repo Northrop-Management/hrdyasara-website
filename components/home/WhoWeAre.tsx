@@ -7,7 +7,7 @@ import { ArrowUpRight, Sparkles } from "lucide-react";
 
 import AboutImageGrid from "./AboutImageGrid";
 import ImpactCounters from "./ImpactCounters";
-import { homepageContent } from "@/data/homepage";
+import { homepageContent } from "@/data/home/homepage";
 
 export default function WhoWeAre() {
   const { about } = homepageContent;
@@ -32,7 +32,7 @@ export default function WhoWeAre() {
       <motion.svg
         aria-hidden="true"
         viewBox="0 0 64 64"
-        className="pointer-events-none absolute right-[7%] top-15 hidden h-14 w-14 text-[#f0900b]/70 lg:block"
+        className="pointer-events-none absolute right-[7%] top-24 h-12 w-12 text-[#f0900b]/70 sm:top-15 sm:h-14 sm:w-14"
         animate={{ rotate: [0, 8, 0], scale: [1, 1.06, 1] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
       >
@@ -48,10 +48,32 @@ export default function WhoWeAre() {
       </motion.svg>
 
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+        <div className="grid items-center gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:gap-x-16 lg:gap-y-0">
+          {/* Section heading */}
+          <motion.div
+            className="lg:col-start-2 lg:row-start-1"
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+          >
+            <div className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#f0900b]">
+              <Sparkles size={15} />
+              {about.eyebrow}
+            </div>
+
+            <h2
+              id="who-we-are-heading"
+              className="font-serif text-[clamp(2.5rem,4vw,4rem)] leading-tight tracking-tight text-[#252020]"
+            >
+              {about.heading}
+            </h2>
+
+            <div className="mt-4 h-[3px] w-16 rounded-full bg-[#E19B50]" />
+          </motion.div>
 
           {/* LEFT IMAGE GRID */}
-          <div className="relative">
+          <div className="relative lg:col-start-1 lg:row-span-2 lg:row-start-1">
             <motion.svg
               aria-hidden="true"
               viewBox="0 0 48 48"
@@ -107,30 +129,14 @@ export default function WhoWeAre() {
 
           {/* RIGHT CONTENT */}
           <motion.div
+            className="lg:col-start-2 lg:row-start-2"
             initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7, delay: 0.15 }}
           >
-            {/* Section label */}
-            <div className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#f0900b]">
-              <Sparkles size={15} />
-              {about.eyebrow}
-            </div>
-
-            {/* Heading */}
-            <h2
-              id="who-we-are-heading"
-              className="font-serif text-[clamp(2.5rem,4vw,4rem)] leading-tight tracking-tight text-[#252020]"
-            >
-              {about.heading}
-            </h2>
-
-            {/* Decorative underline */}
-            <div className="mt-4 h-[3px] w-16 rounded-full bg-[#E19B50]" />
-
             {/* Tagline */}
-            <h3 className="mt-6 text-lg font-medium text-[#f0900b] sm:text-xl">
+            <h3 className="hidden text-lg font-medium text-[#f0900b] sm:text-xl lg:mt-6 lg:block">
               {about.tagline}
             </h3>
 

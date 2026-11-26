@@ -7,6 +7,8 @@ export type Partner = {
 };
 
 export const ourPartnersData = {
+  ariaLabel: "Our Partners",
+
   partners: [
     {
       id: "evergreen",
