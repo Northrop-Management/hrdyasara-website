@@ -79,17 +79,17 @@ export const homepageContent = {
     impactCounters: [
       {
         label: "Years of Service",
-        value: 4,
+        value: 6,
         suffix: "+",
       },
       {
         label: "Lives Touchedd",
-        value: 100000,
+        value: 200000,
         suffix: "+",
       },
       {
         label: "Successful Programs",
-        value: 1152,
+        value: 1652,
         suffix: "",
       },
     ],

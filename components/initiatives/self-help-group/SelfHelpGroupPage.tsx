@@ -3,7 +3,7 @@ import { Heart, MessageCircle, Sprout, UsersRound } from "lucide-react";
 import { selfHelpGroupData } from "@/data/initiatives/self-help-group/page";
 
 export default function SelfHelpGroupPage() {
-  const { hero, story, order } = selfHelpGroupData;
+  const { hero, story, order, groups } = selfHelpGroupData;
 
   return (
     <>
@@ -245,6 +245,26 @@ export default function SelfHelpGroupPage() {
             <MessageCircle aria-hidden="true" size={17} />
             {order.buttonLabel}
           </a>
+        </div>
+
+        <div className="mt-8 grid items-center gap-4 sm:mt-10 sm:gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6">
+          <div className="relative aspect-[1.35] min-h-[220px] overflow-hidden rounded-[20px] border-[5px] border-white shadow-[0_12px_28px_rgba(106,45,24,0.13)] sm:min-h-[280px]">
+            <Image
+              src={groups.image}
+              alt={groups.imageAlt}
+              fill
+              sizes="(max-width: 1023px) 100vw, 55vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="rounded-[20px] border border-white bg-white/75 p-5 shadow-[0_12px_28px_rgba(106,45,24,0.08)] sm:p-6">
+            <h2 className="font-sans text-xl font-bold tracking-tight text-[#A9151B] sm:text-2xl">
+              {groups.title}
+            </h2>
+            <p className="mt-3 border-l-[3px] border-[#F07835] pl-4 text-[13px] leading-[1.65] text-[#49413E] sm:text-sm sm:leading-[1.7]">
+              {groups.description}
+            </p>
+          </div>
         </div>
       </div>
 

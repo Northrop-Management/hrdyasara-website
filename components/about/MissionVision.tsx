@@ -85,20 +85,22 @@ export default function MissionVision() {
               }}
               className="group relative flex h-full flex-col overflow-hidden rounded-[26px] border border-[#F0E5DC] bg-white shadow-[0_10px_30px_rgba(70,40,25,0.06)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-2 hover:border-[#F0900B] hover:shadow-[0_22px_45px_rgba(180,85,40,0.13)]"
             >
-              {/* FULL WIDTH IMAGE */}
-              <div className="relative h-[240px] w-full overflow-hidden bg-[#F5E8DB] sm:h-[280px] lg:h-[320px]">
+              <div
+                className="relative w-full overflow-hidden bg-[#F5E8DB]"
+                style={{ aspectRatio: "1280 / 853" }}
+              >
                 <Image
                   src={item.image}
                   alt={item.imageAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className={
+                    item.imageFit === "cover-bottom"
+                      ? "object-cover object-bottom"
+                      : "object-contain"
+                  }
                 />
 
-                {/* Subtle image overlay */}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
-
-                {/* Image label */}
                 <div className="absolute bottom-4 left-5 rounded-full border border-white/30 bg-white/90 px-4 py-2 text-[11px] font-semibold tracking-wide text-[#B94A3F] shadow-sm backdrop-blur-md">
                   {item.keywords.join(" • ")}
                 </div>

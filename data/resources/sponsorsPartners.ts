@@ -29,6 +29,28 @@ export const sponsorsPartnersData = {
       "A heartfelt acknowledgement to the organizations that stand with us in creating a more inclusive and compassionate world.",
   },
   partners: [
+     {
+      id: "osttra",
+      category: "A MEANINGFUL COLLABORATION",
+      name: "OSTTRA",
+      description:
+        "This partnership isn’t merely symbolic; it’s a commitment—a commitment to empower, nurture, and support the aspirations of our special children. Today, we’re proud to announce the signing of an MOU with OSTTRA, formalizing our joint mission to propel our cause forward. We’re overjoyed to announce our monumental partnership with OSTTRA, a corporation that has not only recognized the potential of our special children but has embraced their talent and spirit wholeheartedly. OSTTRA holds a special place in our journey as they were the pioneers, extending their hand to invite our children to perform at their annual day celebration—an event that marked the beginning of a beautiful relationship. This partnership isn’t merely symbolic; it’s a commitment—a commitment to empower, nurture, and support the aspirations of our special children. Today, we’re proud to announce the signing of an MOU with OSTTRA, formalizing our joint mission to propel our cause forward.",
+      image: "/resources/1.jpg",
+      imageAlt: "HrdyaSara Foundation members and supporters at a gathering",
+      icon: "collaboration",
+      imageSide: "left",
+    },
+    {
+      id: "osttra-dedication",
+      category: "MEANINGFUL COLLABORATION",
+      name: "OSTTRA’s dedication",
+      description:
+        "OSTTRA’s dedication to inclusivity, their unwavering support for our children’s performances, and now their commitment through this MOU, speaks volumes about their ethos and their belief in making a tangible difference in our society. This is not just a one-time collaboration; it’s the inception of a long-term relationship. We foresee a future filled with shared successes, innovative initiatives, and a collective impact on the lives of our special children. Thank you, OSTTRA, for standing beside us, for believing in our mission, and for being instrumental in the journey of empowering these incredible young talents. Together, we’ll create a world where inclusivity and empowerment reign supreme! Here’s to a future filled with possibilities, achievements, and most importantly, a future where every child, regardless of their abilities, shines brightly!",
+      image: "/resources/osstra.jpg",
+      imageAlt: "OSTTRA employees gathered at an event",
+      icon: "collaboration",
+      imageSide: "right",
+    },
     {
       id: "sant-nirankari-charitable-foundation",
       category: "A PARTNERSHIP OF TRUST",
@@ -52,28 +74,7 @@ export const sponsorsPartnersData = {
       icon: "school",
       imageSide: "right",
     },
-    {
-      id: "osttra",
-      category: "A MEANINGFUL COLLABORATION",
-      name: "OSTTRA",
-      description:
-        "This partnership isn’t merely symbolic; it’s a commitment—a commitment to empower, nurture, and support the aspirations of our special children. Today, we’re proud to announce the signing of an MOU with OSTTRA, formalizing our joint mission to propel our cause forward. We’re overjoyed to announce our monumental partnership with OSTTRA, a corporation that has not only recognized the potential of our special children but has embraced their talent and spirit wholeheartedly. OSTTRA holds a special place in our journey as they were the pioneers, extending their hand to invite our children to perform at their annual day celebration—an event that marked the beginning of a beautiful relationship. This partnership isn’t merely symbolic; it’s a commitment—a commitment to empower, nurture, and support the aspirations of our special children. Today, we’re proud to announce the signing of an MOU with OSTTRA, formalizing our joint mission to propel our cause forward.",
-      image: "/resources/1.jpg",
-      imageAlt: "HrdyaSara Foundation members and supporters at a gathering",
-      icon: "collaboration",
-      imageSide: "left",
-    },
-    {
-      id: "osttra-dedication",
-      category: "MEANINGFUL COLLABORATION",
-      name: "OSTTRA’s dedication",
-      description:
-        "OSTTRA’s dedication to inclusivity, their unwavering support for our children’s performances, and now their commitment through this MOU, speaks volumes about their ethos and their belief in making a tangible difference in our society. This is not just a one-time collaboration; it’s the inception of a long-term relationship. We foresee a future filled with shared successes, innovative initiatives, and a collective impact on the lives of our special children. Thank you, OSTTRA, for standing beside us, for believing in our mission, and for being instrumental in the journey of empowering these incredible young talents. Together, we’ll create a world where inclusivity and empowerment reign supreme! Here’s to a future filled with possibilities, achievements, and most importantly, a future where every child, regardless of their abilities, shines brightly!",
-      image: "/resources/osstra.jpg",
-      imageAlt: "OSTTRA employees gathered at an event",
-      icon: "collaboration",
-      imageSide: "right",
-    },
+   
     {
       id: "evergreen-shipping-agency",
       category: "TOWARDS A GREENER TOMORROW",

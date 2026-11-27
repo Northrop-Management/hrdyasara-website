@@ -4,7 +4,7 @@ export const founderProfileData = {
 
   heading: "Sara’s Mother and Founder of HrdyaSara",
 
-  image: "/about/annual-day-2022-7.jpg",
+  image: "/about/IMG_0973 (1).JPG",
 
   imageAlt:
     "Jayashree S. Godwin speaking at a HrdyaSara Foundation event",

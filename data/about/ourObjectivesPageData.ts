@@ -85,29 +85,6 @@ export const ourObjectivesPageData = {
       image: "/about/12.jpg",
       imageAlt: "Children taking part in an inclusive art activity",
     },
-    {
-      id: "corporate-social-responsibility",
-      number: "07",
-      title: "Corporate Social Responsibility (CSR)",
-      description:
-        "Collaborate closely with corporates and other organizations on CSR activities to support and enhance the foundation’s initiatives and reach.",
-      icon: "handshake",
-      color: "red",
-      href: "/about/our-objectives",
-      image: "/about/OSTTRA-SP-1.jpg",
-      imageAlt: "A child receiving recognition at an event",
-    },
-    {
-      id: "self-help-groups",
-      number: "08",
-      title: "Self-Help Groups",
-      description:
-        "Form self-help groups for mothers of special children in the Delhi/NCR region to provide mutual support, share resources, and empower them to address common challenges.",
-      icon: "users",
-      color: "orange",
-      href: "/initiatives/self-help-group",
-      image: "/about/selp-help-group-10-3.jpg",
-      imageAlt: "Members of HrdyaSara's self-help group",
-    },
+    
   ],
 } as const;

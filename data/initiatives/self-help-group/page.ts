@@ -72,4 +72,11 @@ export const selfHelpGroupData = {
     href: "https://wa.me/919873204215?text=Hello%2C%20I%27d%20like%20to%20enquire%20about%20Sara%27s%20Masala",
     buttonLabel: "Enquire on WhatsApp",
   },
+  groups: {
+    title: "Self-Help Groups",
+    description:
+      "Form self-help groups for mothers of children with special needs across the Delhi/NCR region, creating a supportive and inclusive community where they can connect, share experiences, exchange valuable resources, and learn from one another. These groups aim to empower mothers by providing emotional support, practical guidance, and opportunities to develop new skills. Through regular meetings, awareness programmes, workshops, and collaborative activities, mothers can gain confidence and collectively address the challenges they face in their everyday lives. By encouraging meaningful connections, mutual understanding, and collective growth, we strive to promote independence, strengthen families, and create a more inclusive society where every mother feels supported, heard, and empowered, and every child has the opportunity to thrive.",
+    image: "/about/selp-help-group-10-3.jpg",
+    imageAlt: "Members of HrdyaSara's self-help group",
+  },
 } as const;

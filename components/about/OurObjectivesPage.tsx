@@ -1,11 +1,117 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import { Quote } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { ourObjectivesPageData } from "@/data/about/ourObjectivesPageData";
 
 const ease = [0.22, 1, 0.36, 1] as const;
+
+type ObjectivePhoto = {
+  image: string;
+  imageAlt: string;
+};
+
+function ObjectiveGallery({
+  image,
+  previews,
+  imageOnRight,
+  imageFromLeft,
+  index,
+  reduceMotion,
+}: {
+  image: ObjectivePhoto;
+  previews: ObjectivePhoto[];
+  imageOnRight: boolean;
+  imageFromLeft: boolean;
+  index: number;
+  reduceMotion: boolean;
+}) {
+  const [main, setMain] = useState(image);
+  const [thumbs, setThumbs] = useState(previews);
+
+  function showInCircle(previewIndex: number) {
+    const nextMain = thumbs[previewIndex];
+    setThumbs((current) =>
+      current.map((item, itemIndex) =>
+        itemIndex === previewIndex ? main : item,
+      ),
+    );
+    setMain(nextMain);
+  }
+
+  return (
+    <motion.div
+      initial={
+        reduceMotion
+          ? false
+          : { opacity: 0, x: imageFromLeft ? -75 : 75, scale: 0.94 }
+      }
+      whileInView={{ opacity: 1, x: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{
+        duration: reduceMotion ? 0 : 0.9,
+        ease,
+      }}
+      className={`relative mx-auto flex w-full max-w-[480px] items-center justify-center py-4 ${
+        imageOnRight ? "lg:order-2" : "lg:order-1"
+      }`}
+    >
+      <motion.div
+        aria-hidden="true"
+        animate={
+          reduceMotion
+            ? undefined
+            : {
+                scale: [1, 1.04, 1],
+                rotate: [0, 2, 0],
+              }
+        }
+        transition={{
+          duration: 8,
+          repeat: Infinity,
+          ease: "easeInOut",
+          delay: index * 0.2,
+        }}
+        className="absolute left-[8%] top-1/2 aspect-square w-[68%] -translate-y-1/2 rounded-[46%_54%_51%_49%] bg-[#F8E5E4]"
+      />
+
+      <div className="relative flex w-full items-center justify-center gap-3 sm:gap-4">
+        <div className="relative aspect-square w-[min(60vw,250px)] shrink-0 overflow-hidden rounded-full border-[6px] border-white bg-[#F5E9E2] shadow-[0_16px_38px_rgba(91,50,42,0.16)] sm:w-[min(54vw,285px)] sm:border-[7px]">
+          <Image
+            key={main.image}
+            src={main.image}
+            alt={main.imageAlt}
+            fill
+            sizes="(max-width: 640px) 60vw, 285px"
+            className="object-contain"
+          />
+        </div>
+
+        <div className="flex shrink-0 flex-col gap-2.5 sm:gap-3">
+          {thumbs.map((preview, previewIndex) => (
+            <button
+              key={`${preview.image}-${previewIndex}`}
+              type="button"
+              aria-label={`Show ${preview.imageAlt} in the large photo`}
+              onClick={() => showInCircle(previewIndex)}
+              className="relative h-12 w-12 overflow-hidden rounded-full border-[3px] border-white bg-white shadow-[0_5px_14px_rgba(91,50,42,0.13)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D23C4D] sm:h-[58px] sm:w-[58px]"
+            >
+              <Image
+                src={preview.image}
+                alt=""
+                fill
+                sizes="58px"
+                className="object-contain"
+              />
+            </button>
+          ))}
+        </div>
+      </div>
+    </motion.div>
+  );
+}
 
 export default function OurObjectivesPage() {
   const reduceMotion = useReducedMotion();
@@ -135,73 +241,14 @@ export default function OurObjectivesPage() {
           );
 
           const objectiveVisual = (
-            <motion.div
-              initial={
-                reduceMotion
-                  ? false
-                  : { opacity: 0, x: imageFromLeft ? -75 : 75, scale: 0.94 }
-              }
-              whileInView={{ opacity: 1, x: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{
-                duration: reduceMotion ? 0 : 0.9,
-                ease,
-              }}
-              className={`relative mx-auto flex w-full max-w-[480px] items-center justify-center py-4 ${
-                imageOnRight ? "lg:order-2" : "lg:order-1"
-              }`}
-            >
-              <motion.div
-                aria-hidden="true"
-                animate={
-                  reduceMotion
-                    ? undefined
-                    : {
-                        scale: [1, 1.04, 1],
-                        rotate: [0, 2, 0],
-                      }
-                }
-                transition={{
-                  duration: 8,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: index * 0.2,
-                }}
-                className="absolute left-[8%] top-1/2 aspect-square w-[68%] -translate-y-1/2 rounded-[46%_54%_51%_49%] bg-[#F8E5E4]"
-              />
-
-              <div className="relative flex w-full items-center justify-center gap-3 sm:gap-4">
-                <div className="relative aspect-square w-[min(60vw,250px)] shrink-0 overflow-hidden rounded-full border-[6px] border-white bg-[#F5E9E2] shadow-[0_16px_38px_rgba(91,50,42,0.16)] sm:w-[min(54vw,285px)] sm:border-[7px]">
-                  <Image
-                    src={image.image}
-                    alt={image.imageAlt}
-                    fill
-                    sizes="(max-width: 640px) 60vw, 285px"
-                    className="object-contain"
-                  />
-                </div>
-
-                <div
-                  aria-hidden="true"
-                  className="flex shrink-0 flex-col gap-2.5 sm:gap-3"
-                >
-                  {previews.map((preview) => (
-                    <div
-                      key={preview.image}
-                      className="relative h-12 w-12 overflow-hidden rounded-full border-[3px] border-white bg-white shadow-[0_5px_14px_rgba(91,50,42,0.13)] sm:h-[58px] sm:w-[58px]"
-                    >
-                      <Image
-                        src={preview.image}
-                        alt=""
-                        fill
-                        sizes="58px"
-                        className="object-contain"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
+            <ObjectiveGallery
+              image={image}
+              previews={previews}
+              imageOnRight={imageOnRight}
+              imageFromLeft={imageFromLeft}
+              index={index}
+              reduceMotion={Boolean(reduceMotion)}
+            />
           );
 
           return (
