@@ -80,7 +80,7 @@ export default function MobileNav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="xl:hidden">
+    <div className="md:hidden">
       <button
         type="button"
         aria-label={open ? "Close menu" : "Open menu"}

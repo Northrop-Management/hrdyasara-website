@@ -111,7 +111,7 @@ export default function SelfHelpGroupPage() {
 
     <section
       aria-labelledby="self-help-story-heading"
-      className="relative isolate overflow-hidden bg-[#FFF8F0] px-4 pb-12 pt-8 sm:px-7 sm:pb-14 sm:pt-10 lg:px-10 lg:pb-16"
+      className="relative isolate overflow-hidden bg-white px-4 pb-12 pt-8 sm:px-7 sm:pb-14 sm:pt-10 lg:px-10 lg:pb-16"
     >
       <Sprout
         aria-hidden="true"
@@ -170,41 +170,33 @@ export default function SelfHelpGroupPage() {
           <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#F3A26A]/70 to-[#F3A26A]/30" />
         </div>
 
-        <div className="grid auto-rows-[118px] grid-cols-2 gap-3 sm:auto-rows-[136px] sm:grid-cols-3 sm:gap-4 lg:auto-rows-[150px]">
-          <figure className="relative col-span-2 min-h-[245px] overflow-hidden rounded-[18px] border-[4px] border-white shadow-[0_8px_22px_rgba(106,45,24,0.12)] sm:col-span-1 sm:col-start-1 sm:row-span-2 sm:row-start-1 sm:min-h-0">
-            <Image
-              src={story.banner.image}
-              alt={story.banner.galleryAlt}
-              fill
-              sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw"
-              className="object-cover object-[center_58%] transition-transform duration-500 hover:scale-[1.03]"
-            />
-          </figure>
+        <div className="mx-auto max-w-[1080px] rounded-[26px] border border-[#F1EAE5] bg-[#FAF7F4] p-3 shadow-[0_10px_28px_rgba(106,45,24,0.07)] sm:p-4 lg:p-5">
+          <div className="grid auto-rows-[128px] grid-cols-2 gap-3 sm:auto-rows-[160px] sm:gap-4 lg:auto-rows-[210px] lg:grid-cols-3">
+            {story.journeyPhotos.map((photo) => (
+              <figure
+                key={photo.src}
+                className={`group relative min-h-0 overflow-hidden rounded-[16px] shadow-[0_5px_16px_rgba(106,45,24,0.1)] ${photo.placement}`}
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes="(max-width: 639px) 48vw, (max-width: 1023px) 32vw, 31vw"
+                  className={`${photo.position} object-cover transition-transform duration-500 group-hover:scale-[1.03]`}
+                />
+              </figure>
+            ))}
 
-          {story.journeyPhotos.map((photo) => (
-            <figure
-              key={photo.src}
-              className={`relative min-h-[118px] overflow-hidden rounded-[18px] border-[4px] border-white shadow-[0_8px_22px_rgba(106,45,24,0.12)] sm:min-h-0 ${photo.placement}`}
-            >
+            <figure className="relative col-start-2 row-start-2 flex min-h-0 items-center justify-center overflow-hidden rounded-[16px] bg-white p-2 shadow-[0_5px_16px_rgba(106,45,24,0.1)] lg:col-start-2 lg:row-start-2">
               <Image
-                src={photo.src}
-                alt={photo.alt}
+                src="/initiatives/Sara_s.png"
+                alt={story.logoAlt}
                 fill
-                sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw"
-                className={`${photo.position} object-cover transition-transform duration-500 hover:scale-[1.03]`}
+                sizes="(max-width: 639px) 96vw, (max-width: 1023px) 64vw, 31vw"
+                className="object-contain p-3 sm:p-5"
               />
             </figure>
-          ))}
-
-          <figure className="relative flex min-h-[118px] items-center justify-center overflow-hidden rounded-[18px] border-[4px] border-white bg-white p-3 shadow-[0_8px_22px_rgba(106,45,24,0.12)] sm:col-start-2 sm:row-start-2 sm:min-h-0">
-            <Image
-              src="/initiatives/Sara_s.png"
-              alt={story.logoAlt}
-              fill
-              sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw"
-              className="object-contain p-3"
-            />
-          </figure>
+          </div>
         </div>
 
         <div

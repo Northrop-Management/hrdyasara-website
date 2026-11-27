@@ -18,7 +18,7 @@ export default function NestedDropdown({
   const pathname = usePathname();
 
   return (
-    <div className="invisible absolute left-full top-0 z-50 ml-1 w-[250px] translate-y-2 rounded-xl border border-gray-100 bg-white p-3 opacity-0 shadow-xl transition-all duration-300 group-hover/nested:visible group-hover/nested:translate-y-0 group-hover/nested:opacity-100 group-focus-within/nested:visible group-focus-within/nested:translate-y-0 group-focus-within/nested:opacity-100">
+    <div className="absolute right-full top-0 z-50 mr-1 hidden w-[250px] rounded-xl border border-gray-100 bg-white p-3 shadow-xl group-hover/nested:block group-focus-within/nested:block">
       {items.map((item) => (
         <Link
           key={item.label}

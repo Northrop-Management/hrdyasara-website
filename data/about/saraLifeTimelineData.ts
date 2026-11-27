@@ -14,7 +14,7 @@ export const saraLifeTimelineData = {
       description:
         "I knew from the beginning that your time with us might be short, like the life of a butterfly. But no medical uncertainty could ever define our bond. We were mother and daughter, and you will always be my beginning, Sara — the beginning of love, hope, and faith.",
       image:
-        "/about/Tender Hospital Embrace.png",
+        "/about/story-images-16-1 (2).jpg",
       alt: "Sara's early childhood with her mother",
       icon: "baby",
     },
@@ -115,7 +115,7 @@ export const saraLifeTimelineData = {
       description:
         "God was kind enough to prolong your life so that we could enjoy and cherish every moment with you. Soon, you became a teenager and we cherished it along with you!",
       image:
-        "/about/story-images-6-enhanced.png",
+        "/about/story-images-15-enhanced.png",
       alt: "Sara as a teenager",
       icon: "graduation",
     },
@@ -165,7 +165,7 @@ export const saraLifeTimelineData = {
       description:
         "Sara breathes through Hrdya Sara! In August 2019, Sara’s doctor told us, we had very little time to spend with her. I was of course sad, hurt, and devastated. I couldn’t let you go! So, I decided to start a trust in your name and keep you alive till eternity. Soon, we registered “HrdyaSara” in September 2020 to personify your name forever. Through Hrdya Sara. I see, love, and support every child around me, especially those who need more help, support, and compassion! In return? Every child reminds me of you, and their smiles reverb your presence!",
       image:
-        "/about/story-images-6-enhanced.png",
+        "/about/WhatsApp Image 2026-11-26 at 8.46.32 PM.jpeg",
       alt: "A loving tribute in memory of Sara",
       icon: "flower",
     },

@@ -15,63 +15,93 @@ import { useEffect, useRef, useState } from "react";
 
 const childrenImages = [
   {
-    src: "/hero/Vibrant Indian Family Group Portrait (1).png",
-    alt: "Children and families from the HrdyaSara community together",
-    layout: "col-span-2 sm:col-span-3 lg:col-span-4",
-  },
-  {
-    src: "/hero/Inclusive Art Workshop Joy.png",
-    alt: "Children enjoying an inclusive art activity together",
-    layout: "col-span-1 sm:col-span-3 lg:col-span-3",
-  },
-  {
-    src: "/hero/Caring Teacher and Smiling Child.png",
-    alt: "A teacher sharing a happy moment with a child",
-    layout: "col-span-1 sm:col-span-2 lg:col-span-2",
-  },
-  {
-    src: "/about/ChatGPT Image Nov 21, 2026, 03_31_22 PM-1.png",
-    alt: "Two children smiling during their activities",
-    layout: "col-span-2 sm:col-span-2 lg:col-span-3",
-  },
-  {
-    src: "/hero/Focused Builder at Play.png",
-    alt: "A child concentrating on a building activity",
+    src: "/about/children-gallery/children-01.webp",
+    alt: "Vicky in a portrait photograph",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
   {
-    src: "/hero/Family Learning Together with Tablet.png",
-    alt: "A child learning alongside a caregiver",
-    layout: "col-span-1 sm:col-span-3 lg:col-span-2",
-  },
-  {
-    src: "/hero/Joyful Family Art Activity.png",
-    alt: "Children and caregivers creating art together",
-    layout: "col-span-2 sm:col-span-3 lg:col-span-3",
-  },
-  {
-    src: "/hero/Hopeful Smile Against Colorful Stripes.png",
-    alt: "A child smiling against a colorful background",
-    layout: "col-span-1 sm:col-span-2 lg:col-span-2",
-  },
-  {
-    src: "/hero/Celebratory Certificate Presentation on Stage.png",
-    alt: "A child celebrating an achievement on stage",
-    layout: "col-span-1 sm:col-span-2 lg:col-span-2",
-  },
-  {
-    src: "/hero/Young Artist Painting Floral Cloth.png",
-    alt: "A young artist painting a colorful design",
-    layout: "col-span-2 sm:col-span-2 lg:col-span-6",
-  },
-  {
-    src: "/hero/Joyful Mother-Daughter Laughter.png",
-    alt: "A mother sharing a joyful moment with her daughter",
+    src: "/about/children-gallery/children-02.webp",
+    alt: "Adhyaan smiling at home beside a birthday cake",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
   {
-    src: "/hero/Community Foundation Gathering in the Garden.png",
-    alt: "Children and supporters at a HrdyaSara community gathering",
+    src: "/about/children-gallery/children-03.webp",
+    alt: "Shreyan performing at a keyboard",
+    layout: "col-span-1 sm:col-span-2 lg:col-span-3",
+  },
+  {
+    src: "/about/children-gallery/children-04.webp",
+    alt: "A HrdyaSara community member seated on a sofa",
+    layout: "col-span-1 sm:col-span-2 lg:col-span-3",
+  },
+  {
+    src: "/about/children-gallery/children-05.webp",
+    alt: "A community member showing her artwork",
+    layout: "col-span-1 sm:col-span-2 lg:col-span-3",
+  },
+  {
+    src: "/about/children-gallery/children-06.webp",
+    alt: "A HrdyaSara community member outdoors",
+    layout: "col-span-1 sm:col-span-2 lg:col-span-3",
+  },
+  {
+    src: "/about/children-gallery/children-07.webp",
+    alt: "A child learning to prepare food with support",
+    layout: "col-span-1 sm:col-span-2 lg:col-span-3",
+  },
+  {
+    src: "/about/children-gallery/children-08.webp",
+    alt: "A HrdyaSara community member smiling indoors",
+    layout: "col-span-1 sm:col-span-2 lg:col-span-3",
+  },
+  {
+    src: "/about/children-gallery/children-09.webp",
+    alt: "A child seated at a table during an activity",
+    layout: "col-span-1 sm:col-span-2 lg:col-span-3",
+  },
+  {
+    src: "/about/children-gallery/children-10.webp",
+    alt: "A HrdyaSara community member resting at home",
+    layout: "col-span-1 sm:col-span-2 lg:col-span-3",
+  },
+  {
+    src: "/about/children-gallery/children-11.webp",
+    alt: "A child performing on stage at Annual Day",
+    layout: "col-span-1 sm:col-span-2 lg:col-span-3",
+  },
+  {
+    src: "/about/children-gallery/children-12.webp",
+    alt: "A child speaking at an Annual Day event",
+    layout: "col-span-1 sm:col-span-2 lg:col-span-3",
+  },
+  {
+    src: "/about/children-gallery/children-14.webp",
+    alt: "A participant speaking on stage at Annual Day 2025–26",
+    layout: "col-span-1 sm:col-span-2 lg:col-span-3",
+  },
+  {
+    src: "/about/children-gallery/children-16.webp",
+    alt: "A child performing in costume at Annual Day 2025–26",
+    layout: "col-span-1 sm:col-span-2 lg:col-span-3",
+  },
+  {
+    src: "/about/children-gallery/children-17.webp",
+    alt: "A child drawing at home",
+    layout: "col-span-1 sm:col-span-2 lg:col-span-3",
+  },
+  {
+    src: "/about/children-gallery/children-18.webp",
+    alt: "A child standing in a garden",
+    layout: "col-span-1 sm:col-span-2 lg:col-span-3",
+  },
+  {
+    src: "/about/children-gallery/children-19.webp",
+    alt: "A young community member seated in an auditorium",
+    layout: "col-span-1 sm:col-span-2 lg:col-span-3",
+  },
+  {
+    src: "/about/children-gallery/children-20.webp",
+    alt: "Community members performing at an Annual Day event",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
 ];
@@ -205,7 +235,7 @@ export default function OurChildrenGallery() {
   return (
     <section
       aria-labelledby="children-gallery-heading"
-      className="bg-[#FFFAF6] px-4 pb-12 pt-5 sm:px-6 sm:pb-16"
+      className="bg-white px-4 pb-12 pt-5 sm:px-6 sm:pb-16"
     >
       <h2 id="children-gallery-heading" className="sr-only">
         Moments with our children

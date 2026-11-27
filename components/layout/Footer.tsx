@@ -146,9 +146,15 @@ export default function Footer() {
                   size={19}
                   className="mt-1 shrink-0 text-[#F0900B]"
                 />
-                <span className="text-white/75">
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                    footerData.contact.address,
+                  )}`}
+                  aria-label="Open foundation address in Google Maps"
+                  className="text-white/75 transition-colors hover:text-[#F0900B] hover:underline"
+                >
                   {footerData.contact.address}
-                </span>
+                </a>
               </div>
 
               <div className="flex items-start gap-3">
@@ -193,8 +199,6 @@ export default function Footer() {
                     key={name}
                     href={href}
                     aria-label={name}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#F0900B]"
                   >
                     <Icon size={16} />
@@ -211,17 +215,19 @@ export default function Footer() {
               © {year} HrdyaSara Foundation. All Rights Reserved.
             </p>
 
-            <div className="flex flex-wrap justify-center gap-x-6 gap-y-3">
-              {footerData.bottomLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-xs text-white/65 transition-colors hover:text-[#F0900B] hover:underline sm:text-sm"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
+            {footerData.bottomLinks.length > 0 && (
+              <div className="flex flex-wrap justify-center gap-x-6 gap-y-3">
+                {footerData.bottomLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="text-xs text-white/65 transition-colors hover:text-[#F0900B] hover:underline sm:text-sm"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>

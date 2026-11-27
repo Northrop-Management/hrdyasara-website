@@ -45,7 +45,7 @@ export default function NavDropdown({ item }: Props) {
         onKeyDown={(event) => {
           if (event.key === "Escape") closeMenu();
         }}
-        className={`relative flex h-[84px] items-center gap-1.5 whitespace-nowrap text-[15px] font-medium transition-colors duration-300 ${
+        className={`relative flex h-[84px] items-center gap-1 whitespace-nowrap text-[13px] font-medium transition-colors duration-300 lg:gap-1.5 lg:text-[14px] xl:text-[15px] ${
           isActive
             ? "text-[#f0900b]"
             : "text-[#171717] hover:text-[#f0900b]"
@@ -70,10 +70,8 @@ export default function NavDropdown({ item }: Props) {
       </button>
 
       <div
-        className={`absolute left-0 top-full z-50 w-[260px] rounded-xl border border-gray-100 bg-white p-3 shadow-xl transition-all duration-300 ${
-          open
-            ? "visible translate-y-0 opacity-100"
-            : "invisible -translate-y-2 opacity-0"
+        className={`absolute left-0 top-full z-50 w-[260px] rounded-xl border border-gray-100 bg-white p-3 shadow-xl ${
+          open ? "block" : "hidden"
         }`}
       >
         {item.children?.map((child) => (

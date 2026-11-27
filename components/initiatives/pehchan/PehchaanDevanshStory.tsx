@@ -14,9 +14,9 @@ export default function PehchaanDevanshStory() {
   return (
     <section
       aria-labelledby="devansh-story-heading"
-      className="relative isolate overflow-hidden bg-[#FFFCF9] px-5 py-12 sm:px-8 sm:py-14 lg:px-14 lg:py-16"
+      className="relative isolate overflow-hidden bg-white px-4 py-8 sm:px-8 sm:py-14 lg:px-14 lg:py-16"
     >
-      <div className="relative mx-auto grid w-full max-w-[1180px] items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] xl:gap-12">
+      <div className="relative mx-auto grid w-full max-w-[1180px] items-center gap-6 sm:gap-10 lg:grid-cols-[1.1fr_0.9fr] xl:gap-12">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, x: -32 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -31,7 +31,7 @@ export default function PehchaanDevanshStory() {
           </div>
           <h2
             id="devansh-story-heading"
-            className="max-w-[640px] font-serif text-[clamp(2rem,3.8vw,3.5rem)] font-semibold leading-[1.04] tracking-tight text-[#8F2B25]"
+            className="max-w-[640px] font-serif text-[1.65rem] font-semibold leading-[1.04] tracking-tight text-[#8F2B25] sm:text-[clamp(2rem,3.8vw,3.5rem)]"
           >
             {story.title}
           </h2>
@@ -48,18 +48,18 @@ export default function PehchaanDevanshStory() {
               strokeWidth="5"
             />
           </svg>
-          <p className="mt-4 max-w-[650px] text-sm leading-6 text-[#393635] sm:text-[15px] sm:leading-6">
+          <p className="mt-3 max-w-[650px] text-[13px] leading-5 text-[#393635] sm:mt-4 sm:text-[15px] sm:leading-6">
             {story.paragraphs[0]}
           </p>
 
-          <blockquote className="mt-5 flex max-w-[650px] items-center gap-3 rounded-full bg-[#F8EAE5] px-4 py-2.5 text-[#8F2B25] sm:gap-4 sm:px-5">
+          <blockquote className="mt-4 flex max-w-[650px] items-center gap-3 rounded-full bg-[#F8EAE5] px-4 py-2 text-[#8F2B25] sm:mt-5 sm:gap-4 sm:px-5 sm:py-2.5">
             <span
               aria-hidden="true"
               className="font-serif text-4xl font-bold leading-none text-[#B53836]"
             >
               “
             </span>
-            <p className="font-serif text-sm font-semibold italic leading-5 sm:text-base">
+            <p className="font-serif text-[13px] font-semibold italic leading-5 sm:text-base">
               {story.quote}
             </p>
           </blockquote>
@@ -68,7 +68,7 @@ export default function PehchaanDevanshStory() {
             href={pehchaanData.media.defaultVideoHref}
             target="_blank"
             rel="noreferrer"
-            className="mt-6 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#B52E32] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_20px_rgba(143,43,37,0.22)] transition hover:bg-[#98262A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D23C4D] sm:px-7"
+            className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full bg-[#B52E32] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_10px_20px_rgba(143,43,37,0.22)] transition hover:bg-[#98262A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D23C4D] sm:mt-6 sm:min-h-12 sm:gap-3 sm:px-7 sm:py-3 sm:text-sm"
           >
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#B52E32]">
               <Play aria-hidden="true" size={14} fill="currentColor" />
@@ -87,7 +87,7 @@ export default function PehchaanDevanshStory() {
             delay: reduceMotion ? 0 : 0.08,
             ease,
           }}
-          className="relative mx-auto w-full max-w-[440px] px-3 pb-4 pt-3 sm:px-5 sm:pb-5 sm:pt-4"
+          className="relative mx-auto w-full max-w-[340px] px-2 pb-3 pt-2 sm:max-w-[440px] sm:px-5 sm:pb-5 sm:pt-4"
         >
           <div
             aria-hidden="true"
@@ -101,7 +101,7 @@ export default function PehchaanDevanshStory() {
             aria-hidden="true"
             className="absolute left-0 top-[35%] h-[28%] w-[13%] -translate-x-2 rounded-full bg-[#EFA34D]"
           />
-          <div className="group relative aspect-[0.9] overflow-hidden rounded-[38px_30px_46px_34px] border-[5px] border-white bg-[#F3E6DC] shadow-[0_18px_44px_rgba(74,42,32,0.15)]">
+          <div className="group relative aspect-[1.05] overflow-hidden rounded-[38px_30px_46px_34px] border-[5px] border-white bg-[#F3E6DC] shadow-[0_18px_44px_rgba(74,42,32,0.15)] sm:aspect-[0.9]">
             <Image
               src={story.image.src}
               alt={story.image.alt}

@@ -29,7 +29,7 @@ export default function PehchaanPage() {
     <>
       <section
         aria-labelledby="pehchaan-heading"
-        className="relative isolate flex min-h-[calc(100svh-6rem)] items-center overflow-hidden bg-[#FFFCF9] px-5 pb-20 pt-12 sm:min-h-[calc(100svh-7rem)] sm:px-8 sm:pb-24 lg:min-h-[calc(100svh-8rem)] lg:px-14 lg:pb-20 lg:pt-10"
+        className="relative isolate flex min-h-0 items-center overflow-hidden bg-white px-4 pb-12 pt-8 sm:min-h-[calc(100svh-7rem)] sm:px-8 sm:pb-24 sm:pt-12 lg:min-h-[calc(100svh-8rem)] lg:px-14 lg:pb-20 lg:pt-10"
       >
       <div
         aria-hidden="true"
@@ -40,9 +40,9 @@ export default function PehchaanPage() {
         className="pointer-events-none absolute -left-28 bottom-20 h-72 w-72 rounded-full bg-[#F0900B]/[0.08] blur-[90px]"
       />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-[1320px] items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 xl:gap-16">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1320px] items-center gap-7 sm:gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 xl:gap-16">
         <div className="relative z-10">
-          <div className="mb-5 flex items-center gap-4 text-xs font-bold tracking-[0.3em] text-[#A93636] sm:text-sm">
+          <div className="mb-4 flex items-center gap-4 text-xs font-bold tracking-[0.3em] text-[#A93636] sm:mb-5 sm:text-sm">
             <span className="h-px w-14 bg-[#D23C4D]" />
             {hero.eyebrow}
           </div>
@@ -50,7 +50,7 @@ export default function PehchaanPage() {
           <div className="relative mb-7 w-fit">
             <h1
               id="pehchaan-heading"
-              className="font-serif text-[clamp(4rem,8vw,7.25rem)] font-semibold leading-[0.92] tracking-[-0.055em] text-[#D23C4D]"
+              className="font-serif text-[clamp(3rem,8vw,7.25rem)] font-semibold leading-[0.92] tracking-[-0.055em] text-[#D23C4D] sm:text-[clamp(4rem,8vw,7.25rem)]"
             >
               {hero.title}
             </h1>
@@ -82,12 +82,12 @@ export default function PehchaanPage() {
             </svg>
           </div>
 
-          <p className="max-w-[700px] text-[15px] leading-7 text-[#393635] sm:text-base sm:leading-7">
+          <p className="max-w-[700px] text-[13px] leading-5 text-[#393635] sm:text-base sm:leading-7">
             {hero.introduction}
           </p>
 
-          <div className="mt-6 max-w-[680px] rounded-r-[24px] border-l-4 border-[#D23C4D] bg-[#F9EFEB] px-5 py-3">
-            <p className="text-[15px] leading-6 text-[#393635] sm:text-base sm:leading-7">
+          <div className="mt-4 max-w-[680px] rounded-r-[24px] border-l-4 border-[#D23C4D] bg-[#F9EFEB] px-4 py-2 sm:mt-6 sm:px-5 sm:py-3">
+            <p className="text-[13px] leading-5 text-[#393635] sm:text-base sm:leading-7">
               <span className="font-bold text-[#B53836]">
                 {hero.calloutLead}
               </span>{" "}
@@ -95,23 +95,28 @@ export default function PehchaanPage() {
             </p>
           </div>
 
-          <div className="mt-8 grid max-w-[720px] grid-cols-1 divide-y divide-[#D23C4D]/50 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="mt-6 grid max-w-[720px] grid-cols-3 divide-x divide-[#D23C4D]/50 sm:mt-8">
             {hero.highlights.map(({ title, subtitle, icon }) => {
               const Icon = highlightIcons[icon];
 
               return (
                 <div
                   key={title}
-                  className="flex items-center gap-3 py-3 sm:px-4 sm:first:pl-0 sm:last:pr-0"
+                  className="flex min-w-0 flex-col items-center gap-2 px-1 py-3 text-center sm:flex-row sm:justify-center sm:gap-3 sm:px-4 sm:text-left sm:first:pl-0 sm:last:pr-0"
                 >
-                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#F8EAE5] text-[#D23C4D]">
-                    <Icon aria-hidden="true" size={34} strokeWidth={1.7} />
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#F8EAE5] text-[#D23C4D] sm:h-14 sm:w-14">
+                    <Icon
+                      aria-hidden="true"
+                      size={24}
+                      className="sm:h-[34px] sm:w-[34px]"
+                      strokeWidth={1.7}
+                    />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-sm font-bold text-[#A93636] sm:text-base">
+                    <span className="block text-xs font-bold leading-tight text-[#A93636] sm:text-base sm:leading-normal">
                       {title}
                     </span>
-                    <span className="block text-xs text-[#514944] sm:text-sm">
+                    <span className="block text-[10px] leading-tight text-[#514944] sm:text-sm sm:leading-normal">
                       {subtitle}
                     </span>
                   </span>
@@ -121,12 +126,12 @@ export default function PehchaanPage() {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[520px] pb-5 pt-4 sm:pb-7">
+        <div className="relative mx-auto w-full max-w-[360px] pb-3 pt-2 sm:max-w-[520px] sm:pb-7 sm:pt-4">
           <div
             aria-hidden="true"
             className="absolute -right-10 -top-12 h-52 w-52 rounded-full bg-[#D23C4D]/[0.09]"
           />
-          <div className="relative mx-auto aspect-[0.82] w-[min(100%,480px)] overflow-hidden rounded-t-[50%] border-[5px] border-[#F6DDB6] bg-[radial-gradient(ellipse_at_50%_25%,#fffdf9_0%,#f7eee3_68%,#f1e2d0_100%)] shadow-[0_24px_70px_rgba(114,72,43,0.16)]">
+          <div className="relative mx-auto aspect-[0.95] w-[min(100%,360px)] overflow-hidden rounded-t-[50%] border-[5px] border-[#F6DDB6] bg-[radial-gradient(ellipse_at_50%_25%,#fffdf9_0%,#f7eee3_68%,#f1e2d0_100%)] shadow-[0_24px_70px_rgba(114,72,43,0.16)] sm:aspect-[0.82] sm:w-[min(100%,480px)]">
             <div className="absolute inset-x-7 top-5 bottom-[34%]">
               <Image
                 src={hero.image}
@@ -139,17 +144,17 @@ export default function PehchaanPage() {
             </div>
 
             <div className="absolute inset-x-0 bottom-[13%] z-10 text-center">
-              <p className="font-serif text-4xl leading-none tracking-tight text-[#171717] sm:text-5xl">
+              <p               className="font-serif text-3xl leading-none tracking-tight text-[#171717] sm:text-5xl">
                 {hero.logo.title}
               </p>
-              <span className="mx-auto mt-1 block h-1 w-36 -rotate-1 rounded-full bg-[#4299E8]" />
+              <span               className="mx-auto mt-1 block h-1 w-28 -rotate-1 rounded-full bg-[#4299E8] sm:w-36" />
               <p className="mt-1 text-sm font-medium text-[#252525] sm:text-base">
                 {hero.logo.subtitle}
               </p>
-              <p className="mt-5 text-xs text-[#393635] sm:text-sm">
+              <p className="mt-4 text-[11px] text-[#393635] sm:mt-5 sm:text-sm">
                 {hero.logo.initiativeLabel}
               </p>
-              <p className="mx-auto mt-1 w-fit bg-[#171717] px-2 py-1 text-xl font-black tracking-[0.08em] text-white sm:text-2xl">
+              <p className="mx-auto mt-1 w-fit bg-[#171717] px-2 py-1 text-lg font-black tracking-[0.08em] text-white sm:text-2xl">
                 {hero.logo.foundationName}
                 <span className="text-[#D23C4D]">♥</span>
                 {hero.logo.foundationSuffix}

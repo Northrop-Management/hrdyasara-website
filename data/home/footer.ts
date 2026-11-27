@@ -28,6 +28,13 @@ export const getInvolvedData = {
   ],
 };
 
+const bottomLinks: { label: string; href: string }[] = [
+  {
+    label: "Privacy Policy",
+    href: "/privacy-policy",
+  },
+];
+
 export const footerData = {
   logo: "/logo/HRDYA SARA Heart Logo.png",
 
@@ -49,11 +56,11 @@ export const footerData = {
     },
     {
       label: "Annual Report 2022–23",
-      href: "/resources/annual-reports",
+      href: "/resources/annual-reports/2022-23",
     },
     {
       label: "Annual Report 2023–24",
-      href: "/resources/annual-reports",
+      href: "/resources/annual-reports/2023-24",
     },
   ],
 
@@ -64,19 +71,19 @@ export const footerData = {
     },
     {
       label: "Privacy Policy RaSa",
-      href: "/rasa/privacy-policy",
+      href: "/privacy-policy",
     },
     {
-      label: "Refund & Exchange Policy",
-      href: "/rasa/refund-policy",
+      label: "Refund & Exchange Policy Rasa",
+      href: "/initiatives/rasa/refund-exchange-policy",
     },
     {
       label: "Shipping Policy",
-      href: "/rasa/shipping-policy",
+      href: "/initiatives/rasa/shipping-policy",
     },
     {
-      label: "Terms & Conditions",
-      href: "/rasa/terms-and-conditions",
+      label: "Terms And Condition",
+      href: "/terms-and-conditions",
     },
   ],
 
@@ -93,20 +100,11 @@ export const footerData = {
   },
 
   socialLinks: {
-    facebook: "",
-    instagram: "",
-    linkedin: "",
-    twitter: "",
+    facebook: "https://www.facebook.com/hrdyasarango",
+    instagram: "https://www.instagram.com/hrdyasara/",
+    linkedin: "https://www.linkedin.com/in/hrdya-sara-foundation-aa4637207/",
+    twitter: "https://x.com/hrdyasara",
   },
 
-  bottomLinks: [
-    {
-      label: "Privacy Policy",
-      href: "/privacy-policy",
-    },
-    {
-      label: "Terms & Conditions",
-      href: "/terms-and-conditions",
-    },
-  ],
+  bottomLinks,
 };

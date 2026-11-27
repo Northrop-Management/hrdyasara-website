@@ -3,8 +3,8 @@ export const meetSaraHeroData = {
   hero: {
     title: "Meet",
     highlightedTitle: "Sara",
-    image: "/about/Joyful Girl in a Red Knit Sweater.png",
-    imageAlt: "Sara J. Godwin",
+    image: "/about/sara-baby-portrait.webp",
+    imageAlt: "Sara J. Godwin as a baby resting on a pillow",
   },
 
   introduction: {

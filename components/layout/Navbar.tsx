@@ -9,7 +9,7 @@ import HeaderActions from "./HeaderActions";
 export default function Navbar() {
   return (
     <div className="relative w-full bg-white">
-      <div className="mx-auto flex h-[84px] max-w-[1920px] items-center justify-between gap-4 px-5 lg:px-7 2xl:px-10">
+      <div className="mx-auto flex h-[84px] max-w-[1920px] items-center justify-between gap-3 px-4 sm:px-5 lg:gap-4 lg:px-7 2xl:px-10">
 
         {/* Original HrdyaSara Logo */}
         <Link
@@ -23,12 +23,12 @@ export default function Navbar() {
             width={2000}
             height={500}
             priority
-            className="h-auto w-[190px] object-contain sm:w-[240px] xl:w-[290px] 2xl:w-[370px]"
+            className="h-auto w-[clamp(128px,42vw,168px)] object-contain md:w-[132px] lg:w-[176px] xl:w-[250px] 2xl:w-[330px]"
           />
         </Link>
 
-        {/* Desktop Navigation */}
-        <div className="flex min-w-0 flex-1 justify-center">
+        {/* Tablet and desktop navigation */}
+        <div className="hidden min-w-0 flex-1 justify-center md:flex">
           <DesktopNav />
         </div>
 

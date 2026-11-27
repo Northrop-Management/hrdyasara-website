@@ -40,7 +40,7 @@ export default function PehchaanShibaniAchievements() {
   return (
     <section
       aria-labelledby="shibani-achievements-heading"
-      className="relative isolate overflow-hidden bg-[#FFFCF9] px-5 py-12 sm:px-8 sm:py-14 lg:px-14 lg:py-16"
+      className="relative isolate overflow-hidden bg-white px-4 py-8 sm:px-8 sm:py-14 lg:px-14 lg:py-16"
     >
       <svg
         aria-hidden="true"
@@ -73,7 +73,7 @@ export default function PehchaanShibaniAchievements() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: reduceMotion ? 0 : 0.65, ease }}
-          className="relative mx-auto mb-8 flex max-w-[760px] flex-col items-center text-center sm:mb-10"
+          className="relative mx-auto mb-6 flex max-w-[760px] flex-col items-center text-center sm:mb-10"
         >
           <div className="mb-3 flex items-center gap-5 text-xs font-medium tracking-[0.38em] text-[#514944] sm:text-sm">
             <span className="h-px w-8 bg-[#D23C4D]" />
@@ -84,7 +84,7 @@ export default function PehchaanShibaniAchievements() {
             <LaurelBranch className="absolute -left-10 top-0 hidden h-[72px] w-12 text-[#EFA34D] sm:block md:-left-[74px] md:h-20 md:w-14" />
             <h2
               id="shibani-achievements-heading"
-              className="font-serif text-[clamp(2rem,4.2vw,3.5rem)] font-medium leading-[1.05] tracking-tight text-[#30211F]"
+              className="font-serif text-[1.65rem] font-medium leading-[1.05] tracking-tight text-[#30211F] sm:text-[clamp(2rem,4.2vw,3.5rem)]"
             >
               {story.headingLead}{" "}
               <span className="italic text-[#D23C4D]">
@@ -120,13 +120,13 @@ export default function PehchaanShibaniAchievements() {
             delay: reduceMotion ? 0 : 0.08,
             ease,
           }}
-          className="mx-auto grid max-w-[960px] items-center gap-5 rounded-[28px] border border-[#EFA34D]/40 bg-white/70 px-5 py-6 shadow-[0_14px_36px_rgba(115,82,38,0.07)] sm:grid-cols-[88px_1px_1fr] sm:gap-6 sm:px-8 sm:py-8"
+          className="mx-auto grid max-w-[960px] items-center gap-4 rounded-[28px] border border-[#EFA34D]/40 bg-white/70 px-4 py-5 shadow-[0_14px_36px_rgba(115,82,38,0.07)] sm:grid-cols-[88px_1px_1fr] sm:gap-6 sm:px-8 sm:py-8"
         >
-          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#F8EAE5] text-[#D23C4D] sm:h-[72px] sm:w-[72px]">
-            <Music2 aria-hidden="true" size={43} strokeWidth={1.5} />
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F8EAE5] text-[#D23C4D] sm:h-[72px] sm:w-[72px]">
+            <Music2 aria-hidden="true" size={36} strokeWidth={1.5} />
           </span>
           <span className="hidden h-[104px] w-px bg-[#EFA34D]/70 sm:block" />
-          <p className="text-sm leading-6 text-[#514944] sm:text-[15px] sm:leading-6">
+          <p className="text-[13px] leading-5 text-[#514944] sm:text-[15px] sm:leading-6">
             {story.paragraph}
           </p>
         </motion.div>
@@ -140,20 +140,20 @@ export default function PehchaanShibaniAchievements() {
             delay: reduceMotion ? 0 : 0.12,
             ease,
           }}
-          className="mx-auto mt-6 flex w-full max-w-[650px] items-center justify-center gap-3 rounded-full border border-[#EFA34D]/40 bg-[#F8EAE5]/90 px-4 py-3 text-center sm:mt-7 sm:gap-5 sm:px-6"
+          className="mx-auto mt-5 flex w-full max-w-[650px] items-center justify-center gap-2 rounded-full border border-[#EFA34D]/40 bg-[#F8EAE5]/90 px-3 py-2 text-center sm:mt-7 sm:gap-5 sm:px-6 sm:py-3"
         >
           <Heart
             aria-hidden="true"
-            className="h-7 w-7 shrink-0 text-[#D23C4D]"
+            className="h-6 w-6 shrink-0 text-[#D23C4D] sm:h-7 sm:w-7"
             strokeWidth={1.8}
           />
           <span className="hidden h-8 w-px bg-[#EFA34D] sm:block" />
-          <p className="font-serif text-sm font-medium italic text-[#4A3526] sm:text-xl">
+          <p className="font-serif text-[13px] font-medium italic text-[#4A3526] sm:text-xl">
             {story.wish}
           </p>
           <Heart
             aria-hidden="true"
-            className="h-6 w-6 shrink-0 fill-[#D23C4D] text-[#D23C4D]"
+            className="h-5 w-5 shrink-0 fill-[#D23C4D] text-[#D23C4D] sm:h-6 sm:w-6"
             strokeWidth={1.8}
           />
         </motion.div>
@@ -163,7 +163,7 @@ export default function PehchaanShibaniAchievements() {
             href={pehchaanData.media.defaultVideoHref}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-12 items-center gap-3 rounded-full bg-gradient-to-r from-[#8F2425] via-[#D23C4D] to-[#EFA34D] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_24px_rgba(143,43,37,0.2)] transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D23C4D] sm:min-h-14 sm:px-8 sm:text-base"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full bg-gradient-to-r from-[#8F2425] via-[#D23C4D] to-[#EFA34D] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_12px_24px_rgba(143,43,37,0.2)] transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D23C4D] sm:min-h-14 sm:gap-3 sm:px-8 sm:py-3 sm:text-base"
           >
             <span className="flex h-7 w-8 items-center justify-center rounded-md bg-white text-[#D23C4D]">
               <Play aria-hidden="true" size={15} fill="currentColor" />

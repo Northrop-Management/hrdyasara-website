@@ -22,7 +22,7 @@ export const ourObjectivesPageData = {
       icon: "heart-pulse",
       color: "red",
       href: "/about/our-objectives",
-      image: "/about/Tender Hospital Embrace.png",
+      image: "/about/medical-support.jpeg",
       imageAlt: "A mother caring for her newborn at a hospital",
     },
     {
@@ -34,7 +34,7 @@ export const ourObjectivesPageData = {
       icon: "apple",
       color: "orange",
       href: "/about/our-objectives",
-      image: "/hero/Community Volunteers Preparing Meals Together.png",
+      image: "/about/Nutritional-Support-1.jpg",
       imageAlt: "Community volunteers preparing food together",
     },
     {
@@ -46,7 +46,7 @@ export const ourObjectivesPageData = {
       icon: "graduation-cap",
       color: "red",
       href: "/about/our-objectives",
-      image: "/hero/Family Learning Together with Tablet.png",
+      image: "/about/Educational-Support-2.jpg",
       imageAlt: "A child learning with a caregiver",
     },
     {
@@ -58,7 +58,7 @@ export const ourObjectivesPageData = {
       icon: "leaf",
       color: "orange",
       href: "/about/our-objectives",
-      image: "/hero/Community Foundation Gathering in the Garden.png",
+      image: "/about/2-1-qug49oa7s58cpanjy7jfh1dmcz5cfx7tv7kk61hqiw.jpg",
       imageAlt: "HrdyaSara community members gathered outdoors",
     },
     {
@@ -70,7 +70,7 @@ export const ourObjectivesPageData = {
       icon: "hand-heart",
       color: "red",
       href: "/about/our-objectives",
-      image: "/hero/Caring Teacher and Smiling Child.png",
+      image: "/about/Therapeutic-Services-e1726818010680.jpeg",
       imageAlt: "A teacher supporting a child",
     },
     {
@@ -82,7 +82,7 @@ export const ourObjectivesPageData = {
       icon: "palette",
       color: "orange",
       href: "/about/our-objectives",
-      image: "/hero/Inclusive Art Workshop Joy.png",
+      image: "/about/12.jpg",
       imageAlt: "Children taking part in an inclusive art activity",
     },
     {
@@ -94,7 +94,7 @@ export const ourObjectivesPageData = {
       icon: "handshake",
       color: "red",
       href: "/about/our-objectives",
-      image: "/hero/Celebratory Certificate Presentation on Stage.png",
+      image: "/about/OSTTRA-SP-1.jpg",
       imageAlt: "A child receiving recognition at an event",
     },
     {
@@ -106,7 +106,7 @@ export const ourObjectivesPageData = {
       icon: "users",
       color: "orange",
       href: "/initiatives/self-help-group",
-      image: "/hero/Women’s Self Help Group Banner.png",
+      image: "/about/selp-help-group-10-3.jpg",
       imageAlt: "Members of HrdyaSara's self-help group",
     },
   ],

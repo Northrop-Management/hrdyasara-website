@@ -72,26 +72,26 @@ export default function SponsorsPartnersPage() {
           />
           <path
             d="M0 91C148 18 287 30 431 77c150 49 273 35 405-7 144-46 266-42 385 6 94 38 155 32 219 9v45H0Z"
-            fill="#FFF8F2"
+            fill="#FFFFFF"
           />
         </svg>
       </section>
 
       <section
         aria-label="Our sponsors and partners"
-        className="bg-[#FFF8F2] px-4 py-8 sm:px-7 sm:py-12 lg:px-10 lg:py-14"
+        className="bg-white px-4 py-8 sm:px-7 sm:py-12 lg:px-10 lg:py-14"
       >
         <div className="mx-auto max-w-[1180px] space-y-4 sm:space-y-5">
-          {sponsorsPartnersData.partners.map((partner, index) => {
+          {sponsorsPartnersData.partners.map((partner) => {
             const Icon = partnerIcons[partner.icon];
             const image = (
-              <div className="relative min-h-[210px] overflow-hidden rounded-[24px] border-[5px] border-white shadow-[0_12px_28px_rgba(89,35,27,0.12)] sm:min-h-[250px] lg:min-h-[220px]">
+              <div className="relative min-h-[280px] overflow-hidden rounded-[24px] border-[5px] border-white bg-white shadow-[0_12px_28px_rgba(89,35,27,0.12)] sm:min-h-[320px] lg:min-h-[360px]">
                 <Image
                   src={partner.image}
                   alt={partner.imageAlt}
                   fill
                   sizes="(max-width: 1023px) 100vw, 48vw"
-                  className="object-cover"
+                  className="object-contain"
                 />
               </div>
             );
@@ -127,11 +127,7 @@ export default function SponsorsPartnersPage() {
               <article
                 key={partner.id}
                 aria-labelledby={`partner-${partner.id}`}
-                className={`grid items-center gap-4 rounded-[28px] p-3 sm:gap-6 sm:p-5 lg:grid-cols-2 lg:gap-7 ${
-                  index % 2 === 1
-                    ? "border border-[#F4E4DB] bg-[#FFF1EA]"
-                    : "border border-transparent bg-white/35"
-                }`}
+                className="grid items-center gap-4 rounded-[28px] border border-[#F4E4DB] bg-white p-3 sm:gap-6 sm:p-5 lg:grid-cols-2 lg:gap-7"
               >
                 {partner.imageSide === "left" ? image : details}
                 {partner.imageSide === "left" ? details : image}
@@ -140,7 +136,7 @@ export default function SponsorsPartnersPage() {
           })}
         </div>
 
-        <div className="mx-auto mt-6 grid max-w-[1180px] overflow-hidden rounded-[24px] border border-[#F2DDD0] bg-white/70 shadow-[0_10px_26px_rgba(89,35,27,0.08)] sm:mt-8 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="mx-auto mt-6 grid max-w-[1180px] overflow-hidden rounded-[24px] border border-[#F2DDD0] bg-white shadow-[0_10px_26px_rgba(89,35,27,0.08)] sm:mt-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="flex items-center gap-4 px-5 py-5 sm:px-7 sm:py-6">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF0E8] text-[#BD202C]">
               <MapPin aria-hidden="true" size={28} fill="currentColor" />

@@ -45,7 +45,7 @@ export default function MeetSaraHero() {
   });
 
   return (
-    <section className="w-full overflow-hidden bg-[#FFFCF9]">
+    <section className="w-full overflow-hidden bg-white">
 
       {/* ================= HERO ================= */}
       <div className="relative isolate h-[290px] overflow-hidden bg-[#D23C4D] sm:h-[320px] lg:h-[340px]">
@@ -186,7 +186,7 @@ export default function MeetSaraHero() {
           />
           <path
             d="M0 55 C260 -25 430 110 760 102 C1070 120 1230 95 1440 40 L1440 110 L0 110 Z"
-            fill="#FFFCF9"
+            fill="#ffffff"
           />
         </svg>
       </div>
@@ -196,7 +196,7 @@ export default function MeetSaraHero() {
 
         <motion.div
           {...reveal(60)}
-          className="relative isolate overflow-hidden rounded-[28px] border border-[#F5D9C8] bg-[#FFF8F2] px-5 py-8 shadow-[0_15px_45px_rgba(160,75,50,0.08)] sm:px-10 sm:py-14 lg:px-16 lg:py-[60px]"
+          className="relative isolate overflow-hidden rounded-[28px] border border-[#F5D9C8] bg-white px-5 py-8 shadow-[0_15px_45px_rgba(160,75,50,0.08)] sm:px-10 sm:py-14 lg:px-16 lg:py-[60px]"
         >
 
           {/* Left decorative heart */}

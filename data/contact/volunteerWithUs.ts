@@ -103,8 +103,34 @@ export const volunteerWithUsData = {
     submitLabel: "Submit",
     submitNote: "Submitting opens your email app so you can send your message.",
   },
-  image: {
-    src: "/hero/Joyful Family Art Activity.png",
-    alt: "Children and family members sharing an art activity together",
-  },
+  images: [
+    {
+      src: "/contact/volunteer/01.png",
+      alt: "A volunteer sitting on a sofa",
+    },
+    {
+      src: "/contact/volunteer/02.png",
+      alt: "A volunteer wearing a pink ribbon",
+    },
+    {
+      src: "/contact/volunteer/03.png",
+      alt: "A volunteer smiling in a red top",
+    },
+    {
+      src: "/contact/volunteer/04.png",
+      alt: "A volunteer outdoors in sunglasses",
+    },
+    {
+      src: "/contact/volunteer/05.png",
+      alt: "A volunteer in a suit",
+    },
+    {
+      src: "/contact/volunteer/06.png",
+      alt: "A volunteer standing against a wooden wall",
+    },
+    {
+      src: "/contact/volunteer/07.png",
+      alt: "Two volunteers working together on laptops",
+    },
+  ],
 };

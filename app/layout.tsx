@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import GetInvolved from "@/components/layout/GetInvolved";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/layout/BackToTop";
+import { RasaCartProvider } from "@/components/initiatives/rasa/cart/RasaCartContext";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -46,26 +47,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body className="min-h-screen bg-white antialiased">
-
-        {/* Header - Visible on every page */}
-        <Header />
-
-        {/* Dynamic page content */}
-        <main id="main-content" className="min-h-screen">
-          {children}
-        </main>
-
-        {/* Get Involved Banner */}
-        <GetInvolved />
-
-        {/* Main Footer */}
-        <Footer />
-
-        {/* Back to Top Button */}
-        <BackToTop />
-
+        <RasaCartProvider>
+          <Header />
+          <main id="main-content" className="min-h-screen">
+            {children}
+          </main>
+          <GetInvolved />
+          <Footer />
+          <BackToTop />
+        </RasaCartProvider>
       </body>
     </html>
   );

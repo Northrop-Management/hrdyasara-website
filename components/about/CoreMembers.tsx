@@ -86,7 +86,7 @@ export default function CoreMembers() {
                     : (index % 3) * 0.1,
                   ease,
                 }}
-                className="group relative min-w-0 overflow-hidden rounded-[20px] border border-[#F1E5D9] bg-[#FFF9F3] shadow-[0_8px_24px_rgba(70,40,25,0.08)] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-2 hover:border-[#F0900B] hover:shadow-[0_18px_38px_rgba(190,105,55,0.17)]"
+                className="group relative min-w-0 overflow-hidden rounded-[20px] border border-[#F1E5D9] bg-[#FFF9F3] shadow-[0_8px_24px_rgba(70,40,25,0.08)] transition-[transform,translate,box-shadow,border-color] duration-300 ease-out hover:-translate-y-2 hover:border-[#F0900B] hover:shadow-[0_18px_38px_rgba(190,105,55,0.17)]"
               >
 
                 {/* IMAGE AREA */}
@@ -97,7 +97,7 @@ export default function CoreMembers() {
                     alt={member.alt}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover object-top grayscale-0 scale-100 transition-[transform,filter] duration-700 ease-out group-hover:scale-[1.12] group-hover:grayscale motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    className="object-cover object-top grayscale-0 scale-100 transition-[transform,scale,filter] duration-700 ease-out group-hover:scale-[1.12] group-hover:grayscale motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
 
                   {/* Bottom gradient on hover */}

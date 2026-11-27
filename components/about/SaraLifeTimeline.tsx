@@ -245,7 +245,7 @@ export default function SaraLifeTimeline() {
   return (
     <section
       aria-labelledby="sara-timeline-heading"
-      className="relative overflow-x-clip bg-[#FFFCF9] py-16 sm:py-20 lg:py-24"
+      className="relative overflow-x-clip bg-white py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
 

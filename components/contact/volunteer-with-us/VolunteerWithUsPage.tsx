@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import {
   ArrowRight,
   Award,
@@ -45,6 +45,19 @@ const interestIcons: Record<VolunteerInterestIcon, LucideIcon> = {
 
 export default function VolunteerWithUsPage() {
   const [formStatus, setFormStatus] = useState("");
+  const [activeImage, setActiveImage] = useState(0);
+  const images = volunteerWithUsData.images;
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (media.matches || images.length < 2) return;
+
+    const interval = window.setInterval(() => {
+      setActiveImage((current) => (current + 1) % images.length);
+    }, 4000);
+
+    return () => window.clearInterval(interval);
+  }, [images.length]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -235,19 +248,47 @@ export default function VolunteerWithUsPage() {
               </div>
             </form>
 
-            <div className="relative flex min-h-[320px] items-center justify-center px-2 py-3 sm:min-h-[380px] sm:px-4 lg:min-h-0">
+            <div className="relative flex min-h-[320px] flex-col items-center justify-center px-2 py-3 sm:min-h-[380px] sm:px-4 lg:min-h-0">
               <div
                 aria-hidden="true"
                 className="absolute inset-x-3 inset-y-4 rotate-[-5deg] rounded-[30px] bg-[#F9A16C] sm:inset-x-5 sm:inset-y-6"
               />
               <div className="relative h-full min-h-[310px] w-full overflow-hidden rounded-[24px] border-[6px] border-white bg-[#F2E8E1] shadow-[0_12px_24px_rgba(89,35,27,0.16)] sm:min-h-[360px]">
-                <Image
-                  src={volunteerWithUsData.image.src}
-                  alt={volunteerWithUsData.image.alt}
-                  fill
-                  sizes="(max-width: 1023px) 100vw, 40vw"
-                  className="object-cover object-center"
-                />
+                {images.map((image, index) => (
+                  <Image
+                    key={image.src}
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    sizes="(max-width: 1023px) 100vw, 40vw"
+                    className={`object-cover object-center transition-opacity duration-700 ${
+                      index === activeImage
+                        ? "opacity-100"
+                        : "pointer-events-none opacity-0"
+                    }`}
+                  />
+                ))}
+              </div>
+              <div
+                className="relative z-10 mt-3 flex items-center justify-center gap-2"
+                role="tablist"
+                aria-label="Volunteer photos"
+              >
+                {images.map((image, index) => (
+                  <button
+                    key={image.src}
+                    type="button"
+                    role="tab"
+                    aria-selected={index === activeImage}
+                    aria-label={`Show photo ${index + 1}`}
+                    onClick={() => setActiveImage(index)}
+                    className={`h-2.5 rounded-full transition-all ${
+                      index === activeImage
+                        ? "w-6 bg-[#E24B38]"
+                        : "w-2.5 bg-[#E7C3B4] hover:bg-[#F58232]"
+                    }`}
+                  />
+                ))}
               </div>
             </div>
           </div>

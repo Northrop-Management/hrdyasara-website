@@ -21,7 +21,7 @@ const highlights = [
 
 export default function OurChildrenHero() {
   return (
-    <section className="relative overflow-hidden bg-[#FFFAF6]">
+    <section className="relative overflow-hidden bg-white">
       <div className="relative isolate flex min-h-[320px] flex-col items-center overflow-hidden bg-[#D23C4D] px-5 pb-16 pt-28 text-center sm:min-h-[350px] sm:pt-32">
         <div
           aria-hidden="true"
@@ -58,7 +58,7 @@ export default function OurChildrenHero() {
         </p>
       </div>
 
-      <div className="relative z-10 mx-auto -mt-12 max-w-[1440px] rounded-t-[56px] bg-[#FFFAF6] px-5 pb-12 pt-10 sm:px-8 sm:pt-14 lg:-mt-14 lg:rounded-t-[76px] lg:px-12 lg:pb-16">
+      <div className="relative z-10 mx-auto -mt-12 max-w-[1440px] rounded-t-[56px] bg-white px-5 pb-12 pt-10 sm:px-8 sm:pt-14 lg:-mt-14 lg:rounded-t-[76px] lg:px-12 lg:pb-16">
         <div className="mx-auto grid max-w-[1240px] items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
           <div>
             <div className="border-l-[3px] border-[#9D3037] pl-5 text-[16px] leading-7 text-[#353130] sm:pl-7 sm:text-lg sm:leading-8">
@@ -115,7 +115,7 @@ export default function OurChildrenHero() {
             />
             <div className="relative aspect-[1.28] overflow-hidden rounded-[48%_45%_38%_22%] border-[5px] border-white shadow-[0_18px_40px_rgba(90,41,31,0.16)] sm:border-[7px]">
               <Image
-                src="/hero/Joyful%20Welcome%20Hug.png"
+                src="/hero/Vibrant Indian Family Group Portrait (1).png"
                 alt="A child sharing a joyful hug with a caregiver"
                 fill
                 priority

@@ -24,9 +24,9 @@ export default function PehchaanShreyanStory() {
   return (
     <section
       aria-labelledby="shreyan-story-heading"
-      className="relative isolate overflow-hidden bg-[#FFFCF9] px-5 py-12 sm:px-8 sm:py-14 lg:px-14 lg:py-16"
+      className="relative isolate overflow-hidden bg-white px-4 py-8 sm:px-8 sm:py-14 lg:px-14 lg:py-16"
     >
-      <div className="relative mx-auto grid w-full max-w-[1180px] items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] xl:gap-12">
+      <div className="relative mx-auto grid w-full max-w-[1180px] items-center gap-6 sm:gap-10 lg:grid-cols-[1.1fr_0.9fr] xl:gap-12">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, x: -32 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -41,7 +41,7 @@ export default function PehchaanShreyanStory() {
           </div>
           <h2
             id="shreyan-story-heading"
-            className="max-w-[640px] font-serif text-[clamp(2rem,3.8vw,3.5rem)] font-semibold italic leading-[1.04] tracking-tight text-[#8F2B25]"
+            className="max-w-[640px] font-serif text-[1.65rem] font-semibold italic leading-[1.04] tracking-tight text-[#8F2B25] sm:text-[clamp(2rem,3.8vw,3.5rem)]"
           >
             {story.title}
           </h2>
@@ -58,7 +58,7 @@ export default function PehchaanShreyanStory() {
               strokeWidth="5"
             />
           </svg>
-          <p className="mt-4 max-w-[650px] text-sm leading-6 text-[#393635] sm:text-[15px] sm:leading-6">
+          <p className="mt-3 max-w-[650px] text-[13px] leading-5 text-[#393635] sm:mt-4 sm:text-[15px] sm:leading-6">
             {story.introduction}{" "}
             <Heart
               aria-label={pehchaanData.media.heartLabel}
@@ -66,7 +66,7 @@ export default function PehchaanShreyanStory() {
             />{" "}
             {story.paragraphs[0]}
           </p>
-          <p className="mt-3 max-w-[650px] text-sm leading-6 text-[#393635] sm:text-[15px] sm:leading-6">
+          <p className="mt-2 max-w-[650px] text-[13px] leading-5 text-[#393635] sm:mt-3 sm:text-[15px] sm:leading-6">
             {story.paragraphs[1]}
           </p>
 
@@ -106,7 +106,7 @@ export default function PehchaanShreyanStory() {
             href={pehchaanData.media.defaultVideoHref}
             target="_blank"
             rel="noreferrer"
-            className="mt-6 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#B52E32] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_20px_rgba(143,43,37,0.22)] transition hover:bg-[#98262A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D23C4D] sm:px-7"
+            className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full bg-[#B52E32] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_10px_20px_rgba(143,43,37,0.22)] transition hover:bg-[#98262A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D23C4D] sm:mt-6 sm:min-h-12 sm:gap-3 sm:px-7 sm:py-3 sm:text-sm"
           >
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#B52E32]">
               <Play aria-hidden="true" size={14} fill="currentColor" />
@@ -125,7 +125,7 @@ export default function PehchaanShreyanStory() {
             delay: reduceMotion ? 0 : 0.08,
             ease,
           }}
-          className="relative mx-auto w-full max-w-[440px] px-3 pb-4 pt-3 sm:px-5 sm:pb-5 sm:pt-4"
+          className="relative mx-auto w-full max-w-[340px] px-2 pb-3 pt-2 sm:max-w-[440px] sm:px-5 sm:pb-5 sm:pt-4"
         >
           <div
             aria-hidden="true"
@@ -135,7 +135,7 @@ export default function PehchaanShreyanStory() {
             aria-hidden="true"
             className="absolute bottom-0 left-0 h-[34%] w-[65%] -translate-x-2 translate-y-1 rotate-[7deg] rounded-[30%_24%_22%_40%] bg-[#D86F32]"
           />
-          <div className="group relative aspect-[0.9] overflow-hidden rounded-[38px_30px_46px_34px] border-[5px] border-white bg-[#F3E6DC] shadow-[0_18px_44px_rgba(74,42,32,0.15)]">
+          <div className="group relative aspect-[1.05] overflow-hidden rounded-[38px_30px_46px_34px] border-[5px] border-white bg-[#F3E6DC] shadow-[0_18px_44px_rgba(74,42,32,0.15)] sm:aspect-[0.9]">
             <Image
               src={story.image.src}
               alt={story.image.alt}

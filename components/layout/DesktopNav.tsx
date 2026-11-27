@@ -12,7 +12,7 @@ export default function DesktopNav() {
   return (
     <nav
       aria-label="Main navigation"
-      className="hidden items-center gap-[26px] xl:flex"
+      className="flex items-center gap-2 lg:gap-4 xl:gap-[22px]"
     >
       {navigation.map((item) => {
         if (item.children) {
@@ -31,7 +31,7 @@ export default function DesktopNav() {
             key={item.label}
             href={item.href ?? "/"}
             aria-current={active ? "page" : undefined}
-            className={`group relative flex h-[84px] items-center whitespace-nowrap text-[15px] font-medium transition-colors duration-300 ${
+            className={`group relative flex h-[84px] items-center whitespace-nowrap text-[13px] font-medium transition-colors duration-300 lg:text-[14px] xl:text-[15px] ${
               active
                 ? "text-[#f0900b]"
                 : "text-[#171717] hover:text-[#f0900b]"

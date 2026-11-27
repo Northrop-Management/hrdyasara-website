@@ -85,7 +85,7 @@ export const coreObjectivesData = {
       number: "05",
       title: "Therapeutic Services",
       description:
-        "Provide a range of therapeutic services, including physiotherapy, speech therapy, augmentative and alternative communication (AAC) therapy, and occupational therapy to aid in the holistic development of special children. Implement music therapy programs by teaching music to special children and organizing performances to enhance their emotional and cognitive development.",
+        "Provide physiotherapy, speech, AAC, occupational, and music therapy to support the holistic, emotional, and cognitive development of children with special needs.",
       icon: "hand-heart",
       color: "red",
       href: "/about/our-objectives",

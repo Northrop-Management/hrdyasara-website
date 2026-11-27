@@ -1,3 +1,5 @@
+import { rasaProducts } from "@/data/initiatives/rasa/products";
+
 export const rasaPageData = {
   hero: {
     eyebrow: "A HRDYASARA INITIATIVE",
@@ -78,20 +80,18 @@ export const rasaPageData = {
     heading: "The RaSa Collection",
     flourish: "❧",
     description:
-      "Eight sample pieces celebrating hand-painted, block-printed, and digitally designed textiles.",
+      "Twelve sample pieces featuring sarees and kaftans from the RaSa collection.",
     notice:
-      "Preview only: product photos and prices are examples from the existing public image library.",
-    countLabel: "8 SAMPLE DESIGNS",
-    interactionHint: "Swipe or use the arrows to explore",
+      "Preview only: product photos and prices are illustrative placeholders.",
+    countLabel: "12 SAMPLE DESIGNS",
+    interactionHint: "Auto-advances every 5 seconds; swipe or use the arrows.",
     previousLabel: "Previous RaSa products",
     nextLabel: "Next RaSa products",
     regionLabel: "RaSa sample products",
+    pauseAutoplayLabel: "Pause automatic RaSa product carousel",
+    resumeAutoplayLabel: "Resume automatic RaSa product carousel",
+    products: rasaProducts,
     saleLabel: "Sale!",
     addToCartLabel: "ADD TO CART",
-    cartUnavailable:
-      "Cart purchases will be available when the RaSa shop is connected.",
-    wishlistLabel: "Add {product} to wishlist",
-    wishlistUnavailable:
-      "Wishlist will be available when the RaSa shop is connected.",
   },
 } as const;

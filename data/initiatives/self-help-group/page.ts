@@ -8,8 +8,6 @@ export const selfHelpGroupData = {
       image: "/hero/Women’s Self Help Group Banner.png",
       imageAlt:
         "Women from Sara’s Masala self-help group beside their group banner",
-      galleryAlt:
-        "Women from the self-help group beside their group banner",
     },
     logoAlt: "Sara’s Masala logo",
     introduction:
@@ -23,46 +21,47 @@ export const selfHelpGroupData = {
     },
     journeyPhotos: [
       {
-        src: "/hero/Community Volunteers Preparing Meals Together.png",
-        alt: "Community volunteers preparing food together",
+        src: "/initiatives/self-help-group/selp-help-group-9.jpg",
+        alt: "Women from Sara’s Masala opening their community shop",
         position: "object-center",
-        placement: "sm:col-start-2 sm:row-start-1",
+        placement: "col-start-1 row-start-1 row-span-2 lg:col-start-1",
       },
       {
-        src: "/hero/Hrdya Sara’s Foundation Group Portrait.png",
-        alt: "HrdyaSara Foundation community members gathered at an event",
+        src: "/initiatives/self-help-group/selp-help-group-14.jpg",
+        alt: "A heat-sealing machine used by the self-help group",
         position: "object-center",
-        placement: "sm:col-start-3 sm:row-start-1",
+        placement: "col-start-1 row-start-3",
       },
       {
-        src: "/hero/Four People in a Supply-Filled Room.png",
-        alt: "People in a room with household supplies",
+        src: "/initiatives/self-help-group/selp-help-group-10.jpg",
+        alt: "Members of Sara’s Masala presenting their products",
         position: "object-center",
-        placement: "sm:col-start-3 sm:row-start-2",
+        placement: "col-start-2 row-start-1",
       },
       {
-        src: "/about/annual-day-2022-7.jpg",
-        alt: "A HrdyaSara Foundation team member speaking at an event",
-        position: "object-[center_28%]",
-        placement: "sm:col-start-2 sm:row-start-3",
+        src: "/initiatives/self-help-group/selp-help-group-6-1-e1727073349338.jpg",
+        alt: "Women from the self-help group gathered at Sara’s Masala",
+        position: "object-center",
+        placement: "col-start-2 row-start-3",
       },
       {
-        src: "/hero/Community Foundation Gathering in the Garden.png",
-        alt: "HrdyaSara Foundation supporters gathered outdoors",
+        src: "/initiatives/self-help-group/selp-help-group-16.jpg",
+        alt: "Storage containers and weighing scale at the masala shop",
         position: "object-center",
-        placement: "sm:col-start-1 sm:row-start-3",
+        placement: "col-start-1 row-start-4 lg:col-start-3 lg:row-start-1",
       },
       {
-        src: "/hero/Celebratory Certificate Presentation on Stage.png",
-        alt: "A HrdyaSara Foundation program participant receiving recognition at an event",
+        src: "/initiatives/self-help-group/selp-help-group-2.jpg",
+        alt: "Masala processing equipment used by the self-help group",
         position: "object-center",
-        placement: "sm:col-start-3 sm:row-start-3",
+        placement:
+          "col-start-2 row-start-4 row-span-2 lg:col-start-3 lg:row-start-2",
       },
     ],
     milestone:
       "Building on last year’s success, we are proud to share that in 2024, we formed another self-help group, following the same model as Osttra. Together with our continuous guidance and support, both self-help groups achieved a significant milestone—they opened a shop to sell their homemade masalas. We were deeply touched when they named their shop after Sara, a gesture that made the inauguration an overwhelmingly emotional experience. We wish them abundant success and blessings for the future and are confident that this is just the beginning of many more accomplishments to come.",
     milestoneImage:
-      "/hero/Community Foundation Gathering in the Garden.png",
+      "/initiatives/selp-help-group-7-1.jpg",
     milestoneImageAlt:
       "HrdyaSara Foundation members and community supporters gathered outdoors",
   },

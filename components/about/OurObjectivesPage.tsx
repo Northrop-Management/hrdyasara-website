@@ -177,7 +177,7 @@ export default function OurObjectivesPage() {
                     alt={image.imageAlt}
                     fill
                     sizes="(max-width: 640px) 60vw, 285px"
-                    className="object-cover"
+                    className="object-contain"
                   />
                 </div>
 
@@ -195,7 +195,7 @@ export default function OurObjectivesPage() {
                         alt=""
                         fill
                         sizes="58px"
-                        className="object-cover"
+                        className="object-contain"
                       />
                     </div>
                   ))}

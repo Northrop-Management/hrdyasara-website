@@ -14,9 +14,9 @@ export default function PehchaanDhrovStory() {
   return (
     <section
       aria-labelledby="dhrov-story-heading"
-      className="relative isolate overflow-hidden bg-[#FFFCF9] px-5 py-12 sm:px-8 sm:py-14 lg:px-14 lg:py-16"
+      className="relative isolate overflow-hidden bg-white px-4 py-8 sm:px-8 sm:py-14 lg:px-14 lg:py-16"
     >
-      <div className="relative mx-auto grid w-full max-w-[1180px] items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] xl:gap-12">
+      <div className="relative mx-auto grid w-full max-w-[1180px] items-center gap-6 sm:gap-10 lg:grid-cols-[1.1fr_0.9fr] xl:gap-12">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, x: -32 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -32,7 +32,7 @@ export default function PehchaanDhrovStory() {
           <div className="relative">
             <h2
               id="dhrov-story-heading"
-              className="max-w-[660px] font-serif text-[clamp(2rem,3.8vw,3.5rem)] font-semibold leading-[1.04] tracking-tight text-[#30211F]"
+              className="max-w-[660px] font-serif text-[1.65rem] font-semibold leading-[1.04] tracking-tight text-[#30211F] sm:text-[clamp(2rem,3.8vw,3.5rem)]"
             >
               {story.titleLead}{" "}
               <span className="italic text-[#D23C4D]">
@@ -72,7 +72,7 @@ export default function PehchaanDhrovStory() {
                   <Icon aria-hidden="true" size={30} strokeWidth={1.7} />
                 </span>
                 <span className="hidden h-16 w-px shrink-0 bg-[#E8A24E]/70 sm:block" />
-                <p className="text-sm leading-6 text-[#514944] sm:text-[15px] sm:leading-6">
+                <p className="text-[13px] leading-5 text-[#514944] sm:text-[15px] sm:leading-6">
                   {text}
                   {index === 1 && (
                     <Heart
@@ -96,7 +96,7 @@ export default function PehchaanDhrovStory() {
             delay: reduceMotion ? 0 : 0.08,
             ease,
           }}
-          className="relative mx-auto w-full max-w-[440px] px-3 pb-4 pt-3 sm:px-5 sm:pb-5 sm:pt-4"
+          className="relative mx-auto w-full max-w-[340px] px-2 pb-3 pt-2 sm:max-w-[440px] sm:px-5 sm:pb-5 sm:pt-4"
         >
           <div
             aria-hidden="true"
@@ -106,7 +106,7 @@ export default function PehchaanDhrovStory() {
             aria-hidden="true"
             className="absolute bottom-0 left-0 h-[34%] w-[65%] -translate-x-2 translate-y-1 rotate-[7deg] rounded-[30%_24%_22%_40%] bg-[#EFA34D]"
           />
-          <div className="group relative aspect-[0.9] overflow-hidden rounded-[38px_30px_46px_34px] border-[5px] border-white bg-[#F3E6DC] shadow-[0_18px_44px_rgba(74,42,32,0.15)]">
+          <div className="group relative aspect-[1.05] overflow-hidden rounded-[38px_30px_46px_34px] border-[5px] border-white bg-[#F3E6DC] shadow-[0_18px_44px_rgba(74,42,32,0.15)] sm:aspect-[0.9]">
             <Image
               src={story.image.src}
               alt={story.image.alt}

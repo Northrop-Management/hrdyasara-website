@@ -111,19 +111,19 @@ export default function WorkingWithUsPage() {
           />
           <path
             d="M0 42C127 30 190 85 354 92c146 7 221-33 380-25 151 8 232 43 378 23 126-17 215-71 328-55v80H0Z"
-            fill="#FFF9F5"
+            fill="#ffffff"
           />
         </svg>
       </section>
 
       <section
         aria-label="Ways to work with HrdyaSara Foundation"
-        className="relative overflow-hidden bg-[#FFF9F5] px-4 pb-14 pt-4 sm:px-7 sm:pb-16 sm:pt-5 lg:px-10"
+        className="relative overflow-hidden bg-white px-4 pb-14 pt-4 sm:px-7 sm:pb-16 sm:pt-5 lg:px-10"
       >
         <div className="relative z-10 mx-auto max-w-[1180px]">
           <section
             aria-labelledby="why-join-heading"
-            className="relative overflow-hidden rounded-[20px] border border-white bg-[linear-gradient(115deg,#FFF7EF_0%,#FFFDF9_100%)] px-5 py-5 shadow-[0_8px_24px_rgba(89,35,27,0.06)] sm:px-7 sm:py-6"
+            className="relative overflow-hidden rounded-[20px] border border-[#F6E4D8] bg-white px-5 py-5 shadow-[0_8px_24px_rgba(89,35,27,0.06)] sm:px-7 sm:py-6"
           >
             <Leaf
               aria-hidden="true"

@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useMemo, useState, type FormEvent } from "react";
 import {
-  ChevronLeft,
   ChevronRight,
   Filter,
   Heart,
@@ -21,6 +21,8 @@ import {
   rasaShopProducts,
   type RasaProduct,
 } from "@/data/initiatives/rasa/shop";
+import type { RasaProductCategory } from "@/data/initiatives/rasa/products";
+import { useRasaCart } from "@/components/initiatives/rasa/cart/RasaCartContext";
 
 type QuickFilter = "new" | "sale" | "featured";
 type SortOption = "default" | "price-low" | "price-high" | "name";
@@ -39,33 +41,72 @@ const maximumCatalogPrice = Math.max(
 );
 
 function ProductCard({ product }: { product: RasaProduct }) {
+  const { addItem } = useRasaCart();
+
   return (
     <article className="flex min-w-0 flex-col overflow-hidden rounded-[18px] border border-[#F1E5DE] bg-white p-2 shadow-[0_6px_18px_rgba(80,40,28,0.07)] transition-shadow hover:shadow-[0_12px_26px_rgba(80,40,28,0.13)]">
-      <div className="relative aspect-[1.18] overflow-hidden rounded-[12px] bg-[#F3E9E1]">
-        <Image
-          src={product.image}
-          alt={product.imageAlt}
-          fill
-          sizes="(max-width: 639px) 90vw, (max-width: 1023px) 42vw, 25vw"
-          className="object-cover transition-transform duration-500 hover:scale-[1.04]"
-        />
+      <div className="group relative aspect-square overflow-hidden rounded-[12px] bg-[#F3E9E1]">
+        <Link
+          href={`/initiatives/rasa/shop/${product.slug}`}
+          aria-label={`View ${product.name} details`}
+          className="absolute inset-0"
+        >
+          <Image
+            src={product.image}
+            alt={product.imageAlt}
+            fill
+            sizes="(max-width: 639px) 90vw, (max-width: 1023px) 42vw, 25vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          />
+        </Link>
         {product.isSale && (
           <span className="absolute left-2 top-2 rounded-full bg-[#E95920] px-2.5 py-1 text-[10px] font-semibold italic text-white shadow-sm sm:text-xs">
             {rasaShopData.stockLabels.sale}
           </span>
         )}
         {!product.inStock && (
-          <span className="absolute inset-x-4 bottom-4 rounded-full bg-[#F9E4C4]/95 px-3 py-2 text-center text-[10px] font-semibold uppercase tracking-[0.08em] text-[#3D2D24] shadow-sm sm:text-xs">
+          <span className="absolute inset-x-4 bottom-[62px] rounded-full bg-[#F9E4C4]/95 px-3 py-2 text-center text-[10px] font-semibold uppercase tracking-[0.08em] text-[#3D2D24] shadow-sm sm:text-xs">
             {rasaShopData.stockLabels.soldOut}
           </span>
         )}
+        <button
+          type="button"
+          disabled={!product.inStock}
+          onClick={() =>
+            addItem({
+              id: `collection-${product.id}`,
+              name: product.name,
+              image: product.image,
+              imageAlt: product.imageAlt,
+              description: product.description,
+              price: product.price,
+            })
+          }
+          aria-label={`Add ${product.name} to cart`}
+          className="absolute inset-x-3 bottom-3 z-10 flex min-h-12 items-center justify-center rounded-full bg-[#E78631] pl-14 pr-4 text-[11px] font-bold uppercase tracking-[0.06em] text-white shadow-md transition-colors hover:bg-[#D97525] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:bg-[#D79A7B] sm:inset-x-4 sm:bottom-4 sm:min-h-14 sm:pl-16 sm:text-xs"
+        >
+          <span className="absolute left-1.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#32241F] shadow-sm sm:left-2 sm:h-11 sm:w-11">
+            <ShoppingBasket aria-hidden="true" size={19} />
+          </span>
+          {product.inStock
+            ? rasaShopData.stockLabels.addToCart
+            : rasaShopData.stockLabels.soldOut}
+        </button>
       </div>
 
-      <div className="flex flex-1 flex-col px-1.5 pb-1.5 pt-3 text-center">
+      <div className="flex flex-1 flex-col px-1.5 pb-1.5 pt-2.5 text-center">
         <h2 className="text-[13px] font-semibold leading-tight text-[#32241F] sm:text-sm">
-          {product.name} - {product.description}
+          <Link
+            href={`/initiatives/rasa/shop/${product.slug}`}
+            className="hover:text-[#A91A25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C51F2D]"
+          >
+            {product.name}
+          </Link>
         </h2>
-        <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+        <p className="mt-1 line-clamp-2 min-h-[2.25rem] text-[11px] leading-[1.45] text-[#625852] sm:text-xs">
+          {product.description}
+        </p>
+        <div className="mt-1.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
           {product.isSale && (
             <span className="text-[11px] text-[#988D88] line-through sm:text-xs">
               {formatRasaPrice(product.originalPrice)}
@@ -75,26 +116,21 @@ function ProductCard({ product }: { product: RasaProduct }) {
             {formatRasaPrice(product.price)}
           </span>
         </div>
-        <button
-          type="button"
-          disabled
-          title={rasaShopData.stockLabels.cartUnavailable}
-          className="mt-3 inline-flex min-h-9 items-center justify-center gap-2 rounded-full bg-[#E95620] px-3 text-[10px] font-bold uppercase tracking-[0.06em] text-white opacity-75 disabled:cursor-not-allowed sm:min-h-10 sm:text-[11px]"
-        >
-          <ShoppingBasket aria-hidden="true" size={15} />
-          {product.inStock
-            ? rasaShopData.stockLabels.addToCart
-            : rasaShopData.stockLabels.soldOut}
-        </button>
       </div>
     </article>
   );
 }
 
-export default function RasaShopPage() {
+export default function RasaShopPage({
+  initialCategory,
+}: {
+  initialCategory?: RasaProductCategory;
+}) {
   const [searchInput, setSearchInput] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const [selectedCategories, setSelectedCategories] = useState<string[]>(
+    initialCategory ? [initialCategory] : [],
+  );
   const [quickFilter, setQuickFilter] = useState<QuickFilter | null>(null);
   const [sortOption, setSortOption] = useState<SortOption>("default");
   const [draftPriceRange, setDraftPriceRange] = useState({
@@ -270,18 +306,18 @@ export default function RasaShopPage() {
         >
           <path
             d="M0 23c176 14 291-8 457 4 214 16 337-7 508-17 189-11 300 18 475 9v23H0Z"
-            fill="#FFF8F4"
+            fill="#FFFFFF"
           />
         </svg>
       </section>
 
       <section
         aria-label={rasaShopData.accessibility.productsRegion}
-        className="bg-[#FFF8F4] px-4 pb-8 pt-5 sm:px-7 sm:pb-10 sm:pt-7 lg:px-8"
+        className="bg-white px-4 pb-8 pt-5 sm:px-7 sm:pb-10 sm:pt-7 lg:px-8"
       >
         <div className="mx-auto max-w-[1320px]">
-          <div className="grid items-start gap-5 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-6">
-            <aside className="rounded-[18px] border border-[#F1E5DE] bg-white/80 p-4 shadow-[0_5px_18px_rgba(80,40,28,0.06)] sm:p-5">
+          <div className="grid items-start gap-5 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-6">
+            <aside className="self-start rounded-[18px] border border-[#F1E5DE] bg-white p-5 shadow-[0_5px_18px_rgba(80,40,28,0.06)] sm:p-6 lg:sticky lg:top-28">
               <section aria-labelledby="categories-heading">
                 <h2
                   id="categories-heading"
@@ -494,7 +530,7 @@ export default function RasaShopPage() {
 
               {visibleProducts.length ? (
                 <>
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                  <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                     {visibleProducts.map((product) => (
                       <ProductCard key={product.id} product={product} />
                     ))}
@@ -504,7 +540,7 @@ export default function RasaShopPage() {
                   </p>
                 </>
               ) : (
-                <div className="mt-4 flex min-h-64 flex-col items-center justify-center rounded-[18px] border border-dashed border-[#E9CFC0] bg-white/70 px-6 text-center">
+                <div className="mt-4 flex min-h-64 flex-col items-center justify-center rounded-[18px] border border-dashed border-[#E9CFC0] bg-white px-6 text-center">
                   <h2 className="text-lg font-semibold text-[#A91A25]">
                     {rasaShopData.emptyState.heading}
                   </h2>
@@ -524,17 +560,8 @@ export default function RasaShopPage() {
               {pageCount > 1 && (
                 <nav
                   aria-label={rasaShopData.accessibility.productPages}
-                  className="mt-5 flex items-center justify-center gap-2"
+                  className="mt-6 flex items-center justify-center gap-1.5 sm:gap-2"
                 >
-                  <button
-                    type="button"
-                    aria-label={rasaShopData.accessibility.previousPage}
-                    disabled={currentPage === 1}
-                    onClick={() => setCurrentPage((page) => page - 1)}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F0E3DC] bg-white text-[#493E39] transition-colors hover:bg-[#FFF0E6] disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    <ChevronLeft aria-hidden="true" size={17} />
-                  </button>
                   {Array.from({ length: pageCount }, (_, index) => index + 1).map(
                     (page) => (
                       <button
@@ -546,10 +573,10 @@ export default function RasaShopPage() {
                         )}
                         aria-current={currentPage === page ? "page" : undefined}
                         onClick={() => setCurrentPage(page)}
-                        className={`h-9 min-w-9 rounded-full px-2 text-xs font-semibold transition-colors ${
+                        className={`h-12 min-w-12 rounded-full px-2 text-sm font-semibold shadow-[0_2px_8px_rgba(70,50,45,0.05)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E95620] sm:h-14 sm:min-w-14 sm:text-base ${
                           currentPage === page
                             ? "bg-[#E95620] text-white"
-                            : "border border-[#F0E3DC] bg-white text-[#493E39] hover:bg-[#FFF0E6]"
+                            : "bg-white text-[#262626] hover:bg-[#FFF5F1]"
                         }`}
                       >
                         {page}
@@ -561,7 +588,7 @@ export default function RasaShopPage() {
                     aria-label={rasaShopData.accessibility.nextPage}
                     disabled={currentPage === pageCount}
                     onClick={() => setCurrentPage((page) => page + 1)}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F0E3DC] bg-white text-[#493E39] transition-colors hover:bg-[#FFF0E6] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#262626] shadow-[0_2px_8px_rgba(70,50,45,0.05)] transition-colors hover:bg-[#FFF5F1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E95620] disabled:cursor-not-allowed disabled:opacity-50 sm:h-14 sm:w-14"
                   >
                     <ChevronRight aria-hidden="true" size={17} />
                   </button>
@@ -570,7 +597,7 @@ export default function RasaShopPage() {
             </div>
           </div>
 
-          <aside className="relative mt-6 overflow-hidden rounded-[24px] bg-[linear-gradient(100deg,#FFF0E5_0%,#FFF8F3_55%,#FDE6D8_100%)] px-5 py-5 shadow-[0_6px_20px_rgba(80,40,28,0.05)] sm:px-8 sm:py-6">
+          <aside className="relative mt-6 overflow-hidden rounded-[24px] border border-[#F1E5DE] bg-white px-5 py-5 shadow-[0_6px_20px_rgba(80,40,28,0.05)] sm:px-8 sm:py-6">
             <svg
               aria-hidden="true"
               viewBox="0 0 1440 110"

@@ -16,7 +16,7 @@ export default function HeroInfoCards() {
               alt={card.alt}
               fill
               sizes="(max-width: 768px) 50vw, 25vw"
-              className="object-cover md:transition-transform md:duration-700 md:group-hover:scale-105"
+              className="object-cover object-[center_20%] md:transition-transform md:duration-700 md:group-hover:scale-105"
             />
           </div>
 

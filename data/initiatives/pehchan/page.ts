@@ -33,6 +33,8 @@ export const pehchaanData = {
   },
   missionQuote: {
     ariaLabel: "Pehchaan mission",
+    mobileText:
+      "Join us in empowering children and individuals with disabilities through empathy, not sympathy. Together, let's raise awareness, celebrate their abilities, and build a more inclusive society.",
     introduction:
       "Join us in encouraging, motivating, and supporting such talented children and individuals at every step of their path to success. In the process, let's not forget that we have to only",
     emphasis: "empathize with them and NOT sympathize!",

@@ -14,7 +14,7 @@ export default function PehchaanVijayStory() {
   return (
     <section
       aria-labelledby="vijay-story-heading"
-      className="relative isolate overflow-hidden bg-[#FFFCF9] px-5 py-12 sm:px-8 sm:py-14 lg:px-14 lg:py-16"
+      className="relative isolate overflow-hidden bg-white px-4 py-8 sm:px-8 sm:py-14 lg:px-14 lg:py-16"
     >
       <Music2
         aria-hidden="true"
@@ -26,13 +26,13 @@ export default function PehchaanVijayStory() {
         className="pointer-events-none absolute -left-24 bottom-20 h-72 w-72 rounded-full bg-[#D23C4D]/[0.035] blur-[90px]"
       />
 
-      <div className="relative mx-auto grid w-full max-w-[1180px] items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] xl:gap-12">
+      <div className="relative mx-auto grid w-full max-w-[1180px] items-center gap-6 sm:gap-10 lg:grid-cols-[0.9fr_1.1fr] xl:gap-12">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, x: -36 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: reduceMotion ? 0 : 0.7, ease }}
-          className="relative mx-auto w-full max-w-[440px] px-3 pb-4 pt-3 sm:px-5 sm:pb-5 sm:pt-4"
+          className="order-2 relative mx-auto w-full max-w-[340px] px-2 pb-3 pt-2 sm:max-w-[440px] sm:px-5 sm:pb-5 sm:pt-4 lg:order-1"
         >
           <div
             aria-hidden="true"
@@ -42,7 +42,7 @@ export default function PehchaanVijayStory() {
             aria-hidden="true"
             className="absolute bottom-0 right-0 h-[34%] w-[65%] translate-x-2 translate-y-1 rotate-[-7deg] rounded-[25%_30%_40%_22%] bg-[#D23C4D]"
           />
-          <div className="group relative aspect-[0.9] overflow-hidden rounded-[38px_30px_46px_34px] border-[5px] border-white bg-[#F3E6DC] shadow-[0_18px_44px_rgba(74,42,32,0.15)]">
+          <div className="group relative aspect-[1.05] overflow-hidden rounded-[38px_30px_46px_34px] border-[5px] border-white bg-[#F3E6DC] shadow-[0_18px_44px_rgba(74,42,32,0.15)] sm:aspect-[0.9]">
             <Image
               src={story.image.src}
               alt={story.image.alt}
@@ -52,11 +52,16 @@ export default function PehchaanVijayStory() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
           </div>
-          <div className="absolute bottom-9 left-0 z-10 inline-flex items-center gap-3 rounded-full border border-white/70 bg-[#FFFCF9] py-2 pl-2 pr-5 shadow-[0_8px_24px_rgba(62,34,28,0.12)] sm:bottom-12">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#D23C4D] text-white">
-              <Music2 aria-hidden="true" size={23} strokeWidth={1.8} />
+          <div className="absolute bottom-6 left-0 z-10 inline-flex items-center gap-2 rounded-full border border-white/70 bg-white py-1 pl-1 pr-4 shadow-[0_8px_24px_rgba(62,34,28,0.12)] sm:bottom-12 sm:gap-3 sm:py-2 sm:pl-2 sm:pr-5">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#D23C4D] text-white sm:h-12 sm:w-12">
+              <Music2
+                aria-hidden="true"
+                size={23}
+                className="h-5 w-5 sm:h-[23px] sm:w-[23px]"
+                strokeWidth={1.8}
+              />
             </span>
-            <span className="text-sm font-semibold text-[#393635] sm:text-base">
+            <span className="text-[13px] font-semibold text-[#393635] sm:text-base">
               {story.badge}
             </span>
           </div>
@@ -71,7 +76,7 @@ export default function PehchaanVijayStory() {
             delay: reduceMotion ? 0 : 0.08,
             ease,
           }}
-          className="relative z-10"
+          className="relative z-10 order-1 lg:order-2"
         >
           <div className="mb-4 flex items-center gap-4 text-xs font-bold tracking-[0.25em] text-[#913633] sm:text-sm">
             <span className="h-px w-7 bg-[#D23C4D]" />
@@ -80,7 +85,7 @@ export default function PehchaanVijayStory() {
           </div>
           <h2
             id="vijay-story-heading"
-            className="max-w-[640px] font-serif text-[clamp(2rem,3.8vw,3.5rem)] font-semibold leading-[1.04] tracking-tight text-[#30211F]"
+            className="max-w-[640px] font-serif text-[1.65rem] font-semibold leading-[1.04] tracking-tight text-[#30211F] sm:text-[clamp(2rem,3.8vw,3.5rem)]"
           >
             {story.titleLead}{" "}
             <span className="italic text-[#D23C4D]">
@@ -100,11 +105,11 @@ export default function PehchaanVijayStory() {
               strokeWidth="5"
             />
           </svg>
-          <p className="mt-4 max-w-[640px] text-sm leading-6 text-[#514944] sm:text-[15px] sm:leading-6">
+          <p className="mt-3 max-w-[640px] text-[13px] leading-5 text-[#514944] sm:mt-4 sm:text-[15px] sm:leading-6">
             {story.paragraphs[0]}
           </p>
 
-          <div className="relative mt-6 aspect-[2.4] min-h-[150px] overflow-hidden rounded-[18px] bg-[#171310] shadow-[0_14px_32px_rgba(42,27,19,0.18)]">
+          <div className="relative mt-4 aspect-[2.4] min-h-[132px] overflow-hidden rounded-[18px] bg-[#171310] shadow-[0_14px_32px_rgba(42,27,19,0.18)] sm:mt-6 sm:min-h-[150px]">
             <video
               controls
               preload="metadata"
