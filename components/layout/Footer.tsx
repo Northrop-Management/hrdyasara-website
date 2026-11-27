@@ -199,6 +199,8 @@ export default function Footer() {
                     key={name}
                     href={href}
                     aria-label={name}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#F0900B]"
                   >
                     <Icon size={16} />
