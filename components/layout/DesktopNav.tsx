@@ -24,12 +24,15 @@ export default function DesktopNav() {
           );
         }
 
+        const external = item.href?.startsWith("http");
         const active = pathname === item.href;
 
         return (
           <Link
             key={item.label}
             href={item.href ?? "/"}
+            target={external ? "_blank" : undefined}
+            rel={external ? "noopener noreferrer" : undefined}
             aria-current={active ? "page" : undefined}
             className={`group relative flex h-[84px] items-center whitespace-nowrap text-[13px] font-medium transition-colors duration-300 lg:text-[14px] xl:text-[15px] ${
               active

@@ -38,12 +38,11 @@ export default function HeaderActions() {
         </span>
       </Link>
 
-      {/* SHOP RASA Button */}
       <Link
-        href="/initiatives/rasa/shop"
+        href="/connect/contact-us"
         className="ml-2 hidden h-[42px] min-w-[128px] items-center justify-center rounded-[30px] bg-[#f0900b] px-5 text-[13px] font-semibold text-white transition-all duration-300 hover:brightness-95 hover:shadow-[0_6px_18px_rgba(240,144,11,0.25)] lg:flex xl:ml-3 xl:h-[48px] xl:min-w-[160px] xl:px-7 xl:text-[14px]"
       >
-        SHOP RASA
+        Donate Today
       </Link>
     </div>
   );

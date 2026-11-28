@@ -95,6 +95,8 @@ export default function InitiativeCard({
 
         <Link
           href={initiative.href}
+          target={initiative.href.startsWith("http") ? "_blank" : undefined}
+          rel={initiative.href.startsWith("http") ? "noopener noreferrer" : undefined}
           aria-label={`Explore ${initiative.title}`}
           className="absolute inset-0 z-10 md:hidden"
         />
@@ -119,6 +121,8 @@ export default function InitiativeCard({
 
           <Link
             href={initiative.href}
+            target={initiative.href.startsWith("http") ? "_blank" : undefined}
+            rel={initiative.href.startsWith("http") ? "noopener noreferrer" : undefined}
             className="
               inline-flex h-[44px] items-center gap-2
               rounded-full border border-white/40

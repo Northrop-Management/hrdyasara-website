@@ -18,11 +18,11 @@ export default function RasaPage() {
           fill
           preload
           sizes="100vw"
-          className="object-cover object-[68%_center] sm:object-center"
+          className="object-cover object-center"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#260408]/75 via-[#35070C]/45 to-[#260408]/20"
+          className="absolute inset-0 bg-gradient-to-r from-[#260408]/60 via-[#35070C]/25 to-transparent"
         />
 
         <div className="relative z-10 mx-auto w-full max-w-[1320px]">
@@ -92,7 +92,7 @@ export default function RasaPage() {
               className="relative mt-8 aspect-[2.05] max-w-[520px] overflow-hidden ]"
             >
               <Image
-                src="/initiatives/rasa-hero-background.png"
+                src="/initiatives/rasa-hero-backdrop.png"
                 alt=""
                 fill
                 sizes="(max-width: 1023px) 90vw, 40vw"

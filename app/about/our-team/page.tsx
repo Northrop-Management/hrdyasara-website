@@ -19,10 +19,20 @@ export default function OurTeamPage() {
       <OurTeamHero />
       <FounderProfile />
       <section
-        aria-label="HrdyaSara team"
+        aria-labelledby="team-backbone-heading"
         className="bg-white px-5 pb-6 pt-2 sm:px-8 lg:px-12 lg:pb-8"
       >
         <div className="mx-auto max-w-[1100px]">
+          <div className="mb-6 flex items-center justify-center gap-4 text-center">
+            <span className="hidden h-px w-14 bg-[#E0A052] sm:block" />
+            <h2
+              id="team-backbone-heading"
+              className="text-[clamp(1.6rem,3vw,2.3rem)] font-semibold tracking-[-0.03em] text-[#C56C39]"
+            >
+              A Backbone of HrdyaSara
+            </h2>
+            <span className="hidden h-px w-14 bg-[#E0A052] sm:block" />
+          </div>
           <figure className="overflow-hidden rounded-[22px] border border-[#F3E4D8] bg-[#FFF8F1] shadow-[0_10px_28px_rgba(89,35,27,0.08)]">
             <Image
               src="/about/hrdyasara-backbone.jpg"

@@ -9,16 +9,43 @@ import type { NavItem } from "@/types/navigation";
 type Props = {
   items: NavItem[];
   closeMenu: () => void;
+  open: boolean;
+  side?: "left" | "right";
 };
 
 export default function NestedDropdown({
   items,
   closeMenu,
+  open,
+  side = "left",
 }: Props) {
   const pathname = usePathname();
 
   return (
-    <div className="absolute right-full top-0 z-50 mr-1 hidden w-[250px] rounded-xl border border-gray-100 bg-white p-3 shadow-xl group-hover/nested:block group-focus-within/nested:block">
+    <div
+      style={{
+        left: side === "right" ? "calc(100% + 12px)" : undefined,
+        right: side === "left" ? "100%" : undefined,
+        top: "50%",
+        transform: "translateY(-50%)",
+      }}
+      className={`absolute ${
+        side === "right" ? "ml-1" : "mr-1"
+      } z-50 w-[250px] rounded-xl border border-gray-100 bg-white p-3 shadow-xl ${
+        open ? "block" : "hidden"
+      } group-hover/nested:block group-focus-within/nested:block`}
+    >
+      <span
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          top: 0,
+          bottom: 0,
+          width: 16,
+          left: side === "left" ? "100%" : undefined,
+          right: side === "right" ? "100%" : undefined,
+        }}
+      />
       {items.map((item) => (
         <Link
           key={item.label}

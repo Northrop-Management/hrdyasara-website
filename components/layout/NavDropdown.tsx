@@ -14,6 +14,7 @@ type Props = {
 
 export default function NavDropdown({ item }: Props) {
   const [open, setOpen] = useState(false);
+  const [openNestedLabel, setOpenNestedLabel] = useState<string | null>(null);
   const pathname = usePathname();
 
   const isActive = item.children?.some(
@@ -29,19 +30,22 @@ export default function NavDropdown({ item }: Props) {
       )
   );
 
-  const closeMenu = () => setOpen(false);
+  const closeMenu = () => {
+    setOpen(false);
+    setOpenNestedLabel(null);
+  };
 
   return (
     <div
       className="group relative"
       onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
+      onMouseLeave={closeMenu}
     >
       <button
         type="button"
         aria-expanded={open}
         aria-haspopup="true"
-        onClick={() => setOpen(!open)}
+        onClick={() => (open ? closeMenu() : setOpen(true))}
         onKeyDown={(event) => {
           if (event.key === "Escape") closeMenu();
         }}
@@ -74,35 +78,78 @@ export default function NavDropdown({ item }: Props) {
           open ? "block" : "hidden"
         }`}
       >
-        {item.children?.map((child) => (
-          <div
-            key={child.label}
-            className="group/nested relative"
-          >
-            <Link
-              href={child.href ?? "#"}
-              onClick={closeMenu}
-              className={`flex items-center justify-between rounded-lg px-4 py-3 text-[14px] font-medium transition-colors hover:bg-[#f0900b]/10 hover:text-[#f0900b] ${
-                pathname === child.href
-                  ? "text-[#f0900b]"
-                  : "text-[#252525]"
-              }`}
+        {item.children?.map((child) => {
+          const nestedOpen = openNestedLabel === child.label;
+
+          return (
+            <div
+              key={child.label}
+              className="group/nested relative"
+              onMouseEnter={() => {
+                if (child.children) setOpenNestedLabel(child.label);
+              }}
+              onMouseLeave={() => {
+                if (child.children) {
+                  setOpenNestedLabel((current) =>
+                    current === child.label ? null : current,
+                  );
+                }
+              }}
+              onFocus={() => {
+                if (child.children) setOpenNestedLabel(child.label);
+              }}
+              onBlur={(event) => {
+                if (
+                  child.children &&
+                  (!(event.relatedTarget instanceof Node) ||
+                    !event.currentTarget.contains(event.relatedTarget))
+                ) {
+                  setOpenNestedLabel((current) =>
+                    current === child.label ? null : current,
+                  );
+                }
+              }}
             >
-              {child.label}
+              <Link
+                href={child.href ?? "#"}
+                target={child.href?.startsWith("http") ? "_blank" : undefined}
+                rel={child.href?.startsWith("http") ? "noopener noreferrer" : undefined}
+                onClick={closeMenu}
+                className={`flex items-center justify-between rounded-lg px-4 py-3 text-[14px] font-medium transition-colors hover:bg-[#f0900b]/10 hover:text-[#f0900b] ${
+                  pathname === child.href
+                    ? "text-[#f0900b]"
+                    : "text-[#252525]"
+                }`}
+              >
+                {child.label}
+              </Link>
 
               {child.children && (
-                <ChevronRight size={16} />
+                <>
+                  <button
+                    type="button"
+                    aria-label={`Toggle ${child.label} submenu`}
+                    aria-expanded={nestedOpen}
+                    onClick={() => setOpenNestedLabel(child.label)}
+                    className={`absolute right-4 top-1/2 z-10 -translate-y-1/2 cursor-pointer transition-colors group-hover/nested:text-[#f0900b] ${
+                      pathname === child.href
+                        ? "text-[#f0900b]"
+                        : "text-[#252525]"
+                    }`}
+                  >
+                    <ChevronRight size={16} />
+                  </button>
+                  <NestedDropdown
+                    items={child.children}
+                    closeMenu={closeMenu}
+                    side={child.submenuSide}
+                    open={nestedOpen}
+                  />
+                </>
               )}
-            </Link>
-
-            {child.children && (
-              <NestedDropdown
-                items={child.children}
-                closeMenu={closeMenu}
-              />
-            )}
-          </div>
-        ))}
+            </div>
+          );
+        })}
       </div>
     </div>
   );

@@ -42,6 +42,8 @@ function FooterLinks({
           <li key={`${link.href}-${link.label}`}>
             <Link
               href={link.href}
+              target={link.href.startsWith("http") ? "_blank" : undefined}
+              rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
               className="group inline-flex items-center gap-1 text-[12px] leading-5 text-white/70 transition-colors duration-300 hover:text-[#F0900B] sm:text-[14px] sm:leading-6"
             >
               <span className="underline-offset-4 group-hover:underline">

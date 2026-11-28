@@ -28,7 +28,7 @@ export const coreObjectivesData = {
   },
 
   description:
-    "Our eight core objectives focus on improving lives through healthcare, education, nutrition, therapy, creativity, and community empowerment.",
+    "Our six core objectives focus on improving lives through healthcare, education, nutrition, therapy, and creativity.",
 
   labels: {
     carousel: "Foundation core objectives carousel",
@@ -99,26 +99,6 @@ export const coreObjectivesData = {
       icon: "palette",
       color: "orange",
       href: "/about/our-objectives",
-    },
-    {
-      id: "corporate-social-responsibility",
-      number: "07",
-      title: "Corporate Social Responsibility (CSR)",
-      description:
-        "Collaborate closely with corporates and other organizations on CSR activities to support and enhance the foundation’s initiatives and reach.",
-      icon: "handshake",
-      color: "red",
-      href: "/about/our-objectives",
-    },
-    {
-      id: "self-help-groups",
-      number: "08",
-      title: "Self-Help Groups",
-      description:
-        "Form self-help groups for mothers of special children in the Delhi/NCR region to provide mutual support, share resources, and empower them to address common challenges.",
-      icon: "users",
-      color: "orange",
-      href: "/initiatives/self-help-group",
     },
   ] satisfies Objective[],
 } as const;

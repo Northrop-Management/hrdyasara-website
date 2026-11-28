@@ -44,7 +44,7 @@ export const ourInitiativesData = {
       image: "/hero/Elegant RASA Floral Portrait.png",
       imageAlt: "RaSa initiative by HrdyaSara Foundation",
       icon: "masks",
-      href: "/initiatives/rasa",
+      href: "https://rasa-sampoorna.vercel.app/",
     },
     {
       id: "self-help-group",

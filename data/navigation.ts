@@ -24,6 +24,7 @@ export const navigation: NavItem[] = [
       {
         label: "Rasa",
         href: "/initiatives/rasa",
+        submenuSide: "right",
         children: [
           {
             label: "Shop",
@@ -36,6 +37,10 @@ export const navigation: NavItem[] = [
         href: "/initiatives/self-help-group",
       },
     ],
+  },
+  {
+    label: "Rasa",
+    href: "https://rasa-sampoorna.vercel.app/",
   },
   {
     label: "Events",
@@ -69,6 +74,10 @@ export const navigation: NavItem[] = [
       {
         label: "Gallery",
         href: "/resources/gallery",
+      },
+      {
+        label: "Awards",
+        href: "/resources/awards",
       },
     ],
   },

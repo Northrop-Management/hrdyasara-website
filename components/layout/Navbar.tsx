@@ -32,7 +32,7 @@ export default function Navbar() {
           <DesktopNav />
         </div>
 
-        {/* Profile, Cart, Shop RASA */}
+        {/* Profile, Cart, Donate Today */}
         <div className="flex shrink-0 items-center gap-2">
           <HeaderActions />
           <MobileNav />

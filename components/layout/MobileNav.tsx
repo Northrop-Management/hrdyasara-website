@@ -27,6 +27,8 @@ function MobileItem({
         {item.href ? (
           <Link
             href={item.href}
+            target={item.href.startsWith("http") ? "_blank" : undefined}
+            rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
             onClick={closeMenu}
             className="flex-1 py-3 text-sm font-medium"
           >
@@ -105,11 +107,11 @@ export default function MobileNav() {
           ))}
 
           <Link
-            href="/initiatives/rasa/shop"
+            href="/connect/contact-us"
             onClick={() => setOpen(false)}
             className="mt-5 block rounded-full bg-[#f0900b] px-6 py-3 text-center font-semibold text-white"
           >
-            SHOP RASA
+            Donate Today
           </Link>
         </nav>
       )}

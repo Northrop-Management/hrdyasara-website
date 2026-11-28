@@ -10,7 +10,7 @@ export const rasaPageData = {
       "Where creativity, expression and inclusion come together through hand-painted art and thoughtful fashion.",
     actionLabel: "EXPLORE RASA",
     actionHref: "#rasa-story",
-    backgroundImage: "/initiatives/rasa-hero-background.png",
+    backgroundImage: "/initiatives/rasa-hero-backdrop.png",
   },
   story: {
     eyebrow: "OUR STORY",

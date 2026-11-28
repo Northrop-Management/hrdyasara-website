@@ -52,7 +52,7 @@ export const footerData = {
     },
     {
       label: "RaSa",
-      href: "/initiatives/rasa",
+      href: "https://rasa-sampoorna.vercel.app/",
     },
     {
       label: "Annual Report 2022–23",
