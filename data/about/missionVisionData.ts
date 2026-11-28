@@ -21,7 +21,7 @@ export const missionVisionData = [
     title: "Our Vision",
     description:
       "We envision a world where every individual is embraced with empathy and respect regardless of their challenges.",
-    image: "/about/WhatsApp-Image-2024-08-12-at-4.56.47-PM.jpeg",
+    image: "/about/IMG_1298.JPG",
     imageAlt: "HrdyaSara Foundation community gathering",
     imageWidth: 1280,
     imageHeight: 853,
