@@ -85,7 +85,7 @@ function ObjectiveGallery({
             alt={main.imageAlt}
             fill
             sizes="(max-width: 640px) 60vw, 285px"
-            className="object-contain"
+            className="object-cover object-top"
           />
         </div>
 
@@ -103,7 +103,7 @@ function ObjectiveGallery({
                 alt=""
                 fill
                 sizes="58px"
-                className="object-contain"
+                className="object-cover object-top"
               />
             </button>
           ))}

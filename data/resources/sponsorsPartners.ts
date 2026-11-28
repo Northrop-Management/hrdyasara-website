@@ -51,6 +51,28 @@ export const sponsorsPartnersData = {
       icon: "collaboration",
       imageSide: "right",
     },
+     {
+      id: "evergreen-shipping-agency",
+      category: "TOWARDS A GREENER TOMORROW",
+      name: "Evergreen Shipping Agency India Pvt. Ltd.",
+      description:
+        "Hrdya Sara’s initiative to organize a plantation drive for Every Green Shipping Agency India Private Ltd. was nothing short of inspiring. Witnessing their unwavering dedication to conserving Mother Nature and addressing pollution was truly overwhelming. The commitment they displayed in planting trees in South Delhi, in collaboration with the MCD, showcased a profound understanding of the urgent need to protect our environment. What was particularly heartening was their emphasis on not just planting trees but also ensuring the ongoing care and protection of these plants post-plantation. Their holistic approach speaks volumes about their genuine concern for environmental sustainability. We eagerly anticipate the opportunity to engage in many more green drives with Hrdya Sara in the future, knowing that their passion for conservation aligns perfectly with our shared commitment to creating a greener, healthier world for generations to come.",
+      image: "/resources/Evergreen-2.png",
+      imageAlt: "HrdyaSara community members gathered outdoors among trees",
+      icon: "sustainability",
+      imageSide: "left",
+    },
+    {
+      id: "angavastram",
+      category: "A CREATIVE ALLIANCE",
+      name: "AngaVastram",
+      description:
+        "Hrdya Sara feels immensely blessed to have found a space in Angavastram, the venture run by Ms. Ritu Sharma. Earlier this year, during a casual conversation with Ritu, I expressed my dream of showcasing the beautiful artwork created by my special children on fabric. Ritu generously and unconditionally shared her expertise on fabrics and production, guiding me through every small step to turn this dream into reality. Not only did she support me with her valuable insights, but she has also graciously offered a space at Angavastram to display our sarees and fabrics, allowing interested individuals to see and purchase them personally. Our paths crossed on a divine journey years ago, but little did we know that we would be working together towards such a meaningful cause. This is just the beginning, and we have a long way to go. Visit at: 10, Karbala Road, Aliganj, Block C1, BK Dutt Colony, New Delhi, Delhi 110003",
+      image: "/resources/Angavastaram.jpg",
+      imageAlt: "An artist painting a colorful design on fabric",
+      icon: "creative",
+      imageSide: "right",
+    },
     {
       id: "sant-nirankari-charitable-foundation",
       category: "A PARTNERSHIP OF TRUST",
@@ -75,28 +97,7 @@ export const sponsorsPartnersData = {
       imageSide: "right",
     },
    
-    {
-      id: "evergreen-shipping-agency",
-      category: "TOWARDS A GREENER TOMORROW",
-      name: "Evergreen Shipping Agency India Pvt. Ltd.",
-      description:
-        "Hrdya Sara’s initiative to organize a plantation drive for Every Green Shipping Agency India Private Ltd. was nothing short of inspiring. Witnessing their unwavering dedication to conserving Mother Nature and addressing pollution was truly overwhelming. The commitment they displayed in planting trees in South Delhi, in collaboration with the MCD, showcased a profound understanding of the urgent need to protect our environment. What was particularly heartening was their emphasis on not just planting trees but also ensuring the ongoing care and protection of these plants post-plantation. Their holistic approach speaks volumes about their genuine concern for environmental sustainability. We eagerly anticipate the opportunity to engage in many more green drives with Hrdya Sara in the future, knowing that their passion for conservation aligns perfectly with our shared commitment to creating a greener, healthier world for generations to come.",
-      image: "/resources/Evergreen-2.png",
-      imageAlt: "HrdyaSara community members gathered outdoors among trees",
-      icon: "sustainability",
-      imageSide: "left",
-    },
-    {
-      id: "angavastram",
-      category: "A CREATIVE ALLIANCE",
-      name: "AngaVastram",
-      description:
-        "Hrdya Sara feels immensely blessed to have found a space in Angavastram, the venture run by Ms. Ritu Sharma. Earlier this year, during a casual conversation with Ritu, I expressed my dream of showcasing the beautiful artwork created by my special children on fabric. Ritu generously and unconditionally shared her expertise on fabrics and production, guiding me through every small step to turn this dream into reality. Not only did she support me with her valuable insights, but she has also graciously offered a space at Angavastram to display our sarees and fabrics, allowing interested individuals to see and purchase them personally. Our paths crossed on a divine journey years ago, but little did we know that we would be working together towards such a meaningful cause. This is just the beginning, and we have a long way to go. Visit at: 10, Karbala Road, Aliganj, Block C1, BK Dutt Colony, New Delhi, Delhi 110003",
-      image: "/resources/Angavastaram.jpg",
-      imageAlt: "An artist painting a colorful design on fabric",
-      icon: "creative",
-      imageSide: "right",
-    },
+   
   ] satisfies SponsorPartner[],
   visit: {
     heading: "Visit AngaVastram",

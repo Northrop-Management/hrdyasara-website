@@ -40,65 +40,76 @@ export const coreObjectivesData = {
   },
 
   objectives: [
-    {
-      id: "medical-support",
-      number: "01",
-      title: "Medical Support",
-      description:
-        "Offer essential medical support to special children, including the provision of medicines, vitamins, wheelchairs, and hygiene products to ensure their well-being.",
-      icon: "heart-pulse",
-      color: "red",
-      href: "/about/our-objectives",
-    },
-    {
-      id: "nutritional-support",
-      number: "02",
-      title: "Nutritional Support",
-      description:
-        "Supply nutritional supplements such as food and milk supplements to enhance the dietary intake and overall health of special children.",
-      icon: "apple",
-      color: "orange",
-      href: "/about/our-objectives",
-    },
-    {
-      id: "educational-support",
-      number: "03",
-      title: "Educational Support",
-      description:
-        "Promote academic excellence by awarding children who achieve outstanding performance in their studies, motivating them to strive for educational success.",
-      icon: "graduation-cap",
-      color: "red",
-      href: "/about/our-objectives",
-    },
-    {
-      id: "environmental-contribution",
-      number: "04",
-      title: "Environmental Contribution",
-      description:
-        "Plant trees in memory of loved ones in collaboration with the Municipal Corporation of Delhi (MCD), contributing to a greener environment.",
-      icon: "leaf",
-      color: "orange",
-      href: "/about/our-objectives",
-    },
-    {
-      id: "therapeutic-services",
-      number: "05",
-      title: "Therapeutic Services",
-      description:
-        "Provide physiotherapy, speech, AAC, occupational, and music therapy to support the holistic, emotional, and cognitive development of children with special needs.",
-      icon: "hand-heart",
-      color: "red",
-      href: "/about/our-objectives",
-    },
-    {
-      id: "artistic-development",
-      number: "06",
-      title: "Artistic Development",
-      description:
-        "Teach children the art of painting sarees and facilitate the sale of their creations, fostering creativity and providing a source of income.",
-      icon: "palette",
-      color: "orange",
-      href: "/about/our-objectives",
-    },
+  {
+  id: "therapeutic-services",
+  number: "01",
+  title: "Integrated Therapeutic Care",
+  description:
+    "Provide physiotherapy, speech therapy, AAC, occupational therapy, and music therapy to support physical, cognitive, and emotional development while promoting independence and overall well-being.",
+  icon: "hand-heart",
+  color: "red",
+  href: "/about/our-objectives",
+},
+{
+  id: "educational-support",
+  number: "02",
+  title: "Inclusive Education",
+  description:
+    "Create inclusive learning opportunities, recognize academic achievements, and nurture individual abilities, empowering every child to grow, learn, and reach their full potential regardless of circumstances.",
+  icon: "graduation-cap",
+  color: "orange",
+  href: "/about/our-objectives",
+},
+{
+  id: "emotional-nurturing",
+  number: "03",
+  title: "Emotional Nurturing",
+  description:
+    "Create a safe and compassionate environment where children feel valued, understood, and emotionally secure through empathy, patience, meaningful connections, and continuous support.",
+ icon: "hand-heart",
+  color: "red",
+  href: "/about/our-objectives",
+},
+{
+  id: "artistic-development",
+  number: "04",
+  title: "Creative Expression",
+  description:
+    "Encourage artistic expression through art, music, and fabric painting, helping individuals discover their talents, build confidence, and explore opportunities for financial empowerment.",
+  icon: "palette",
+  color: "orange",
+  href: "/about/our-objectives",
+},
+{
+  id: "community-inclusion",
+  number: "05",
+  title: "Family & Community Inclusion",
+  description:
+    "Build a continuous support system for children and families while promoting meaningful connections, community participation, equal opportunities, dignity, and long-term social inclusion.",
+  icon: "users",
+  color: "red",
+  href: "/about/our-objectives",
+},
+{
+  id: "medical-support",
+  number: "06",
+  title: "Medical Support",
+  description:
+    "Provide essential medicines, vitamins, wheelchairs, assistive devices, and hygiene products to support children's health, improve physical comfort, and ensure dignity through consistent care.",
+  icon: "heart-pulse",
+  color: "orange",
+  href: "/about/our-objectives",
+},
+
+{
+  id: "environmental-contribution",
+  number: "07",
+  title: "Environmental Contribution",
+  description:
+    "Honor the memories of loved ones through tree plantation initiatives in collaboration with the Municipal Corporation of Delhi, promoting environmental responsibility and a greener future.",
+  icon: "leaf",
+  color: "orange",
+  href: "/about/our-objectives",
+},
   ] satisfies Objective[],
 } as const;

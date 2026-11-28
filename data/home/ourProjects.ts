@@ -39,26 +39,6 @@ export const ourProjectsData = {
 
   projects: [
     {
-      id: "food-for-soul",
-      title: "Food For Soul",
-      description:
-        "Nourishing lives through food, compassion, and community support, because every individual deserves care and dignity.",
-      image: "/hero/Community Volunteers Preparing Meals Together.png",
-      imageAlt: "Community volunteers preparing food for distribution",
-      icon: "utensils",
-      href: "/hero/Community Volunteers Preparing Meals Together.png",
-    },
-    {
-      id: "awards-scholarships",
-      title: "HSF Awards & Scholarships",
-      description:
-        "Recognizing potential and encouraging educational growth through opportunities, appreciation, and support.",
-      image: "/hero/SARA J. GODWIN Award Trophy.png",
-      imageAlt: "Sara J. Godwin award trophy",
-      icon: "graduation-cap",
-      href: "/hero/SARA J. GODWIN Award Trophy.png",
-    },
-    {
       id: "care-giving",
       title: "Care Giving",
       description:
@@ -66,17 +46,17 @@ export const ourProjectsData = {
       image: "/hero/Family Learning Together with Tablet.png",
       imageAlt: "Caregiver supporting a child during a learning activity",
       icon: "hand-heart",
-      href: "/hero/Family Learning Together with Tablet.png",
+      href: "/about/our-projects",
     },
     {
-      id: "hearing-voiceless",
-      title: "Hearing the Voiceless",
+      id: "food-for-soul",
+      title: "Food For Soul",
       description:
-        "Creating space for unheard voices, encouraging expression, inclusion, and equal opportunities for every individual.",
-      image: "/hero/Gentle Cow Portrait by the Gate.png",
-      imageAlt: "A gentle cow standing by a gate",
-      icon: "ear",
-      href: "/hero/Gentle Cow Portrait by the Gate.png",
+        "Nourishing lives through food, compassion, and community support, because every individual deserves care and dignity.",
+      image: "/hero/Community Volunteers Preparing Meals Together.png",
+      imageAlt: "Community volunteers preparing food for distribution",
+      icon: "utensils",
+      href: "/about/our-projects",
     },
     {
       id: "music-arts",
@@ -86,17 +66,7 @@ export const ourProjectsData = {
       image: "/hero/Young Artist Painting Floral Cloth.png",
       imageAlt: "A young artist painting a colorful design",
       icon: "palette",
-      href: "/hero/Young Artist Painting Floral Cloth.png",
-    },
-    {
-      id: "hsf-nurture-hope",
-      title: "HSF Nurture Hope",
-      description:
-        "Nurturing hope through compassionate care, meaningful opportunities, and support for children and their families.",
-      image: "/hero/Community Foundation Gathering in the Garden.png",
-      imageAlt: "HrdyaSara community members gathered outdoors",
-      icon: "sprout",
-      href: "/hero/Community Foundation Gathering in the Garden.png",
+      href: "/about/our-projects",
     },
     {
       id: "wellbeing",
@@ -106,7 +76,39 @@ export const ourProjectsData = {
       image: "/hero/Four People in a Supply-Filled Room.png",
       imageAlt: "Community members supporting one another",
       icon: "heart-pulse",
-      href: "/hero/Four People in a Supply-Filled Room.png",
+      href: "/about/our-projects",
     },
+     {
+      id: "hearing-voiceless",
+      title: "Hearing the Voiceless",
+      description:
+        "Creating space for unheard voices, encouraging expression, inclusion, and equal opportunities for every individual.",
+      image: "/hero/Gentle Cow Portrait by the Gate.png",
+      imageAlt: "A gentle cow standing by a gate",
+      icon: "ear",
+      href: "/about/our-projects",
+    },
+    {
+      id: "awards-scholarships",
+      title: "HSF Awards & Scholarships",
+      description:
+        "Recognizing potential and encouraging educational growth through opportunities, appreciation, and support.",
+      image: "/hero/SARA J. GODWIN Award Trophy.png",
+      imageAlt: "Sara J. Godwin award trophy",
+      icon: "graduation-cap",
+      href: "/about/our-projects",
+    },
+    
+    {
+      id: "hsf-nurture-hope",
+      title: "HSF Nurture Hope",
+      description:
+        "Nurturing hope through compassionate care, meaningful opportunities, and support for children and their families.",
+      image: "/hero/Community Foundation Gathering in the Garden.png",
+      imageAlt: "HrdyaSara community members gathered outdoors",
+      icon: "sprout",
+      href: "/about/our-projects",
+    },
+    
   ] satisfies Project[],
 };

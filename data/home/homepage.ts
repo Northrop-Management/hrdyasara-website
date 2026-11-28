@@ -48,9 +48,11 @@ export const homepageContent = {
     heading: "Who We Are",
     tagline: "Understanding beyond what we can see.",
     paragraphs: [
-      "When people think of disability, a wheelchair is often the first thing that comes to mind. But disability and the challenges people experience can extend far beyond what is visible.",
-      "At different moments in life, we may struggle to think clearly, act or even breathe when anxiety takes over. Yet many hesitate to ask for help because of fear, judgment or barriers around them.",
-      "At HrdyaSara, we believe meaningful change begins with us. By choosing understanding over assumptions and compassion over judgment, we can build a more inclusive society.",
+      "Established in 2019, Hrdya Sara's Foundation (HSF) is a not-for-profit organization rooted in compassion, understanding, and lived experience.",
+
+"We believe disability support goes beyond clinical care. Every individual deserves emotional security, meaningful human connections, opportunities for creative expression, and a sense of belonging.",
+
+"At Hrdya Sara, we are committed to creating a supportive and inclusive environment where children and individuals with disabilities can grow, express themselves, and live with dignity.Through consistency, patience, and compassionate care, we strive to create meaningful and lasting change.",
     ],
     action: {
       label: "Discover Our Story",
