@@ -287,7 +287,8 @@ export default function RasaProductDetailPage({
                     alt={product.imageAlt}
                     className="object-cover"
                     fill
-                    priority
+                    loading="eager"
+                    fetchPriority="high"
                     sizes="(max-width: 767px) 92vw, (max-width: 1023px) 45vw, 40vw"
                     src={product.image}
                   />

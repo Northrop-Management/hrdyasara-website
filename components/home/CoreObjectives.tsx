@@ -154,17 +154,9 @@ export default function CoreObjectives() {
             viewport={{ once: true }}
             transition={{ duration: 0.65 }}
           >
-            <div className="mb-4 flex items-center gap-3">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#D23C4D]" />
-
-              <p className="text-xs font-bold tracking-[0.12em] text-[#D23C4D]">
-                {data.eyebrow}
-              </p>
-            </div>
-
             <h2
               id="core-objectives-heading"
-              className="font-serif text-[clamp(2.5rem,4vw,4rem)] leading-tight tracking-tight text-[#202025]"
+              className="font-serif text-[clamp(1.65rem,4.5vw,3.75rem)] leading-tight tracking-tight text-[#202025]"
             >
               {data.heading.normal}{" "}
               <span className="relative text-[#D23C4D]">
@@ -250,13 +242,13 @@ export default function CoreObjectives() {
           aria-roledescription="carousel"
           className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-1 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {data.objectives.map((objective) => (
+          {data.objectives.map((objective, index) => (
             <div
               key={objective.id}
               data-objective-card
               className="w-[calc(100%-4px)] shrink-0 snap-start sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-60px)/4)]"
             >
-              <ObjectiveCard objective={objective} />
+              <ObjectiveCard objective={objective} index={index} />
             </div>
           ))}
         </div>

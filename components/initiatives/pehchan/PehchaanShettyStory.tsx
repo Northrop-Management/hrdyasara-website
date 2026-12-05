@@ -32,11 +32,6 @@ export default function PehchaanShettyStory() {
           transition={{ duration: reduceMotion ? 0 : 0.7, ease }}
           className="relative z-10 lg:order-2"
         >
-          <div className="mb-4 flex items-center gap-4 text-xs font-bold tracking-[0.25em] text-[#913633] sm:text-sm">
-            <span className="h-px w-7 bg-[#D23C4D]" />
-            {pehchaanData.stories.eyebrow}
-            <span className="h-px w-7 bg-[#D23C4D]" />
-          </div>
           <h2
             id="shetty-story-heading"
             className="max-w-[660px] font-serif text-[1.65rem] font-semibold leading-[1.04] tracking-tight text-[#30211F] sm:text-[clamp(2rem,3.8vw,3.5rem)]"

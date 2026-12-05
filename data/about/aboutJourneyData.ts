@@ -1,7 +1,7 @@
 
 export const aboutJourneyData = {
   founder: {
-    image: "/hero/Women’s Self Help Group Banner.png",
+    image: "/initiatives/self-help-group/saras-masala-womens-self-help-group-banner.webp",
     imageAlt: "Jayashree S. Godwin, founder of HrdyaSara",
 
     quote:
@@ -14,11 +14,11 @@ export const aboutJourneyData = {
 
   images: [
     {
-      src: "/hero/ChatGPT Image Nov 26, 2026, 04_25_57 PM-1.png",
+      src: "/home/hero/inclusive-care-for-invisible-disabilities.webp",
       alt: "Child smiling during a HrdyaSara activity",
     },
     {
-      src: "/hero/ChatGPT Image Nov 26, 2026, 04_25_58 PM-2.png",
+      src: "/home/hero/early-intervention-developmental-support.webp",
       alt: "Child participating in a creative learning activity",
     },
   ],

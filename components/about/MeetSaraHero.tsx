@@ -80,7 +80,8 @@ export default function MeetSaraHero() {
             src={hero.image}
             alt={hero.imageAlt}
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="(max-width: 640px) 55vw, (max-width: 1024px) 48vw, 38vw"
             className="object-cover object-center"
           />
@@ -146,7 +147,7 @@ export default function MeetSaraHero() {
               ease,
             }}
           >
-            <h1 className="font-serif text-[clamp(3.5rem,7vw,6.3rem)] font-normal leading-[1.05] tracking-[-0.04em] text-white">
+            <h1 className="font-serif text-[clamp(2rem,7vw,6rem)] font-normal leading-[1.06] tracking-[-0.04em] text-white">
               {hero.title}{" "}
               <span className="italic">
                 {hero.highlightedTitle}

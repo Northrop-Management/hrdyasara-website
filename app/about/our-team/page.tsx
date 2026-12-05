@@ -1,21 +1,28 @@
-
-import type { Metadata } from "next";
 import Image from "next/image";
-
 import OurTeamHero from "@/components/about/OurTeamHero";
 import FounderProfile from "@/components/about/FounderProfile";
 import CoreMembers from "@/components/about/CoreMembers";
 import CommunityCarousel from "@/components/about/CommunityCarousel";
+import JsonLd from "@/components/seo/JsonLd";
+import { buildPageMetadata, getBreadcrumbJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Our Team | HrdyaSara Foundation",
+export const metadata = buildPageMetadata({
+  title: "Our Team",
   description:
-    "Meet the founder, core members and community of HrdyaSara Foundation.",
-};
+    "Meet the founder, core members, and community of HrdyaSara Foundation working for inclusive care and empowerment.",
+  path: "/about/our-team",
+});
 
 export default function OurTeamPage() {
   return (
-    <main>
+    <>
+      <JsonLd
+        data={getBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about/hrdyasara" },
+          { name: "Our Team", path: "/about/our-team" },
+        ])}
+      />
       <OurTeamHero />
       <FounderProfile />
       <section
@@ -35,7 +42,7 @@ export default function OurTeamPage() {
           </div>
           <figure className="overflow-hidden rounded-[22px] border border-[#F3E4D8] bg-[#FFF8F1] shadow-[0_10px_28px_rgba(89,35,27,0.08)]">
             <Image
-              src="/about/hrdyasara-backbone.jpg"
+              src="/about/our-team/hrdyasara-team-backbone-stage.webp"
               alt="HrdyaSara team members on stage at the Annual Day Celebration"
               width={1024}
               height={682}
@@ -47,6 +54,6 @@ export default function OurTeamPage() {
       </section>
       <CoreMembers />
       <CommunityCarousel />
-    </main>
+    </>
   );
 }

@@ -15,92 +15,92 @@ import { useEffect, useRef, useState } from "react";
 
 const childrenImages = [
   {
-    src: "/about/children-gallery/children-01.webp",
+    src: "/about/our-children/vicky-smiling-portrait.webp",
     alt: "Vicky in a portrait photograph",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
   {
-    src: "/about/children-gallery/children-02.webp",
+    src: "/about/our-children/adhyaan-birthday-cake-celebration.webp",
     alt: "Adhyaan smiling at home beside a birthday cake",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
   {
-    src: "/about/children-gallery/children-03.webp",
+    src: "/about/our-children/shreyan-keyboard-performance.webp",
     alt: "Shreyan performing at a keyboard",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
   {
-    src: "/about/children-gallery/children-04.webp",
+    src: "/about/our-children/hrdyasara-community-member-sofa-portrait.webp",
     alt: "A HrdyaSara community member seated on a sofa",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
   {
-    src: "/about/children-gallery/children-05.webp",
+    src: "/about/our-children/community-member-displaying-artwork.webp",
     alt: "A community member showing her artwork",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
   {
-    src: "/about/children-gallery/children-06.webp",
+    src: "/about/our-children/hrdyasara-community-member-outdoors.webp",
     alt: "A HrdyaSara community member outdoors",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
   {
-    src: "/about/children-gallery/children-07.webp",
+    src: "/about/our-children/child-learning-food-preparation.webp",
     alt: "A child learning to prepare food with support",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
   {
-    src: "/about/children-gallery/children-08.webp",
+    src: "/about/our-children/hrdyasara-community-member-smiling-indoors.webp",
     alt: "A HrdyaSara community member smiling indoors",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
   {
-    src: "/about/children-gallery/children-09.webp",
+    src: "/about/our-children/child-creative-table-activity.webp",
     alt: "A child seated at a table during an activity",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
   {
-    src: "/about/children-gallery/children-10.webp",
+    src: "/about/our-children/hrdyasara-community-member-at-home.webp",
     alt: "A HrdyaSara community member resting at home",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
   {
-    src: "/about/children-gallery/children-11.webp",
+    src: "/about/our-children/child-stage-performance-annual-day.webp",
     alt: "A child performing on stage at Annual Day",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
   {
-    src: "/about/children-gallery/children-12.webp",
+    src: "/about/our-children/child-speaking-at-annual-day.webp",
     alt: "A child speaking at an Annual Day event",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
   {
-    src: "/about/children-gallery/children-14.webp",
+    src: "/about/our-children/participant-speaking-on-stage-annual-day-2025-26.webp",
     alt: "A participant speaking on stage at Annual Day 2025–26",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
   {
-    src: "/about/children-gallery/children-16.webp",
+    src: "/about/our-children/child-costume-performance-annual-day-2025-26.webp",
     alt: "A child performing in costume at Annual Day 2025–26",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
   {
-    src: "/about/children-gallery/children-17.webp",
+    src: "/about/our-children/child-drawing-artwork-at-home.webp",
     alt: "A child drawing at home",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
   {
-    src: "/about/children-gallery/children-18.webp",
+    src: "/about/our-children/child-portrait-in-garden.webp",
     alt: "A child standing in a garden",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
   {
-    src: "/about/children-gallery/children-19.webp",
+    src: "/about/our-children/young-member-seated-in-auditorium.webp",
     alt: "A young community member seated in an auditorium",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
   {
-    src: "/about/children-gallery/children-20.webp",
+    src: "/about/our-children/community-members-annual-day-stage-performance.webp",
     alt: "Community members performing at an Annual Day event",
     layout: "col-span-1 sm:col-span-2 lg:col-span-3",
   },
@@ -338,7 +338,7 @@ export default function OurChildrenGallery() {
                 src={childrenImages[activeImageIndex].src}
                 alt={childrenImages[activeImageIndex].alt}
                 fill
-                priority
+                loading="eager"
                 sizes="100vw"
                 className={`object-contain transition-transform duration-300 ${
                   isZoomed ? "scale-150" : ""

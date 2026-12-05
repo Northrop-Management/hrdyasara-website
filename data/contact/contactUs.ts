@@ -37,7 +37,10 @@ export const contactUsData = {
       id: "visit",
       title: "Visit Us",
       icon: "location",
-      lines: ["Address: C-41, First Floor,", "Jangpura Extension, New Delhi - 110014"],
+      lines: [
+        "Address: 130-B, Ashirvad Apartments,",
+        "Gautam Nagar, New Delhi - 110049",
+      ],
     },
     {
       id: "mail",
@@ -105,17 +108,17 @@ export const contactUsData = {
     recipient: "contact@hrdyasara.org",
     subject: "Contact request from HrdyaSara Foundation website",
     submitLabel: "Submit",
-    submitNote: "Submitting opens your email app so you can send your message.",
+    submitNote: "You will receive a confirmation email shortly after submitting.",
   },
   image: {
-    src: "/contact/sahhi-img.jpg",
+    src: "/connect/contact-us/hrdyasara-community-event-banner.webp",
     alt: "HrdyaSara Foundation display banner at a community event",
   },
   location: {
     heading: "Our Location",
-    address: ["Jangpura Extension,", "New Delhi, Delhi - 110014"],
+    address: ["130-B, Ashirvad Apartments,", "Gautam Nagar, New Delhi - 110049"],
     mapHref:
-      "https://www.google.com/maps/search/?api=1&query=C-41%2C+First+Floor%2C+Jangpura+Extension%2C+New+Delhi+110014",
+      "https://www.google.com/maps/search/?api=1&query=130-B%2C+Ashirvad+Apartments%2C+Gautam+Nagar%2C+New+Delhi+110049",
     mapLabel: "Open HrdyaSara Foundation in Google Maps",
     mapButtonLabel: "Open in Maps",
   },
@@ -124,7 +127,7 @@ export const contactUsData = {
     description: "All donations are eligible for 80G deductions.",
     registrationLabel: "Our Unique Registration No.",
     registrationNumber: "ACTH30671E20219",
-    qrCodeImage: "",
+    qrCodeImage: "/donate/hrdyasara-upi-donation-qr.webp",
     qrCodeAlt: "HrdyaSara Foundation donation QR code",
     qrPlaceholder: "Contact us for donation details",
     contactLabel: "Email us",

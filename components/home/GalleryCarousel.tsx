@@ -16,14 +16,13 @@ import {
 } from "motion/react";
 
 import {
-  Camera,
   ChevronLeft,
   ChevronRight,
   ImageIcon,
 } from "lucide-react";
 
 import { galleryData } from "@/data/home/gallery";
-import GalleryLightbox from "./GalleryLightbox";
+import GalleryLightbox from "@/components/ui/GalleryLightbox";
 
 const images = galleryData.images;
 const total = images.length;
@@ -31,11 +30,11 @@ const total = images.length;
 function GalleryPhoto({
   src,
   alt,
-  priority = false,
+  eager = false,
 }: {
   src: string;
   alt: string;
-  priority?: boolean;
+  eager?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -46,7 +45,7 @@ function GalleryPhoto({
           src={src}
           alt={alt}
           fill
-          priority={priority}
+          loading={eager ? "eager" : "lazy"}
           sizes="(max-width: 640px) 85vw, 60vw"
           className="object-cover"
           onError={() => setFailed(true)}
@@ -168,9 +167,9 @@ export default function GalleryCarousel() {
                     reduceMotion
                       ? false
                       : {
-                          opacity: 0,
-                          scale: 0.75,
-                        }
+                        opacity: 0,
+                        scale: 0.75,
+                      }
                   }
                   animate={{
                     x: `${position * 82}%`,
@@ -181,9 +180,9 @@ export default function GalleryCarousel() {
                     reduceMotion
                       ? undefined
                       : {
-                          opacity: 0,
-                          scale: 0.65,
-                        }
+                        opacity: 0,
+                        scale: 0.65,
+                      }
                   }
                   transition={{
                     duration: reduceMotion ? 0 : 0.65,
@@ -192,16 +191,15 @@ export default function GalleryCarousel() {
                   style={{
                     zIndex: isCenter ? 20 : 10,
                   }}
-                  className={`absolute left-1/2 top-1/2 h-[88%] w-[78%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[24px] border-[3px] bg-white shadow-lg sm:w-[60%] lg:w-[52%] ${
-                    isCenter
+                  className={`absolute left-1/2 top-1/2 h-[88%] w-[78%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[24px] border-[3px] bg-white shadow-lg sm:w-[60%] lg:w-[52%] ${isCenter
                       ? "border-[#F0900B] shadow-[0_18px_45px_rgba(80,40,30,0.2)]"
                       : "border-transparent"
-                  }`}
+                    }`}
                 >
                   <GalleryPhoto
                     src={item.src}
                     alt={item.alt}
-                    priority={index === 0}
+                    eager={index === 0}
                   />
                 </motion.button>
               );
@@ -242,11 +240,10 @@ export default function GalleryCarousel() {
               aria-current={
                 index === activeIndex ? "true" : undefined
               }
-              className={`h-2.5 rounded-full transition-all duration-300 ${
-                index === activeIndex
+              className={`h-2.5 rounded-full transition-all duration-300 ${index === activeIndex
                   ? "w-8 bg-[#F0900B]"
                   : "w-2.5 bg-[#EACDBD] hover:bg-[#D23C4D]"
-              }`}
+                }`}
             />
           ))}
         </div>
@@ -254,10 +251,11 @@ export default function GalleryCarousel() {
 
       {/* Fullscreen popup */}
       <GalleryLightbox
-        images={images}
+        items={images}
         activeIndex={lightboxIndex}
         onClose={closeLightbox}
         onChange={changeLightbox}
+        labels={galleryData.labels.lightbox}
       />
     </>
   );

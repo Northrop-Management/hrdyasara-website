@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import NewsMediaArticlePage from "@/components/resources/news-media/NewsMediaArticlePage";
+import JsonLd from "@/components/seo/JsonLd";
 import { newsMediaData } from "@/data/resources/newsMedia";
+import { absoluteUrl, buildPageMetadata, getBreadcrumbJsonLd } from "@/lib/seo";
+import { siteConfig } from "@/lib/siteConfig";
 
 type NewsMediaRouteProps = {
   params: Promise<{ slug: string }>;
@@ -24,15 +27,13 @@ export async function generateMetadata({
   const story = findStory(slug);
   if (!story) notFound();
 
-  return {
+  return buildPageMetadata({
     title: story.title,
     description: story.description,
-    openGraph: {
-      title: story.title,
-      description: story.description,
-      images: [story.image],
-    },
-  };
+    path: `/resources/news-media/${story.id}`,
+    image: story.image,
+    type: "article",
+  });
 }
 
 export default async function NewsMediaStoryRoute({
@@ -42,5 +43,41 @@ export default async function NewsMediaStoryRoute({
   const story = findStory(slug);
   if (!story) notFound();
 
-  return <NewsMediaArticlePage story={story} />;
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: story.title,
+    description: story.description,
+    datePublished: story.dateTime,
+    image: [absoluteUrl(story.image)],
+    mainEntityOfPage: absoluteUrl(`/resources/news-media/${story.id}`),
+    author: {
+      "@type": "NGO",
+      "@id": `${siteConfig.url}/#organization`,
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+    publisher: {
+      "@type": "NGO",
+      "@id": `${siteConfig.url}/#organization`,
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+  };
+
+  return (
+    <>
+      <JsonLd
+        data={[
+          getBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "News & Media", path: "/resources/news-media" },
+            { name: story.title, path: `/resources/news-media/${story.id}` },
+          ]),
+          articleJsonLd,
+        ]}
+      />
+      <NewsMediaArticlePage story={story} />
+    </>
+  );
 }

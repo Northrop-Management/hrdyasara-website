@@ -21,7 +21,7 @@ export default function OurProjectsPage() {
   const { hero, projects } = ourProjectsPageData;
 
   return (
-    <main>
+    <>
       <section
         aria-labelledby="our-projects-page-heading"
         className="relative isolate overflow-hidden bg-[#D23C4D] px-5 pb-8 pt-10 sm:px-8 sm:pb-10 sm:pt-12"
@@ -62,7 +62,7 @@ export default function OurProjectsPage() {
           </p>
           <h1
             id="our-projects-page-heading"
-            className="font-sans text-[clamp(2.5rem,5vw,4.25rem)] font-bold leading-tight tracking-tight"
+            className="font-sans text-[clamp(1.75rem,5vw,4rem)] font-bold leading-tight tracking-tight"
           >
             <span className="text-[#252525]">{hero.heading.normal}</span>{" "}
             <span className="text-white">{hero.heading.highlighted}</span>
@@ -199,7 +199,8 @@ export default function OurProjectsPage() {
                     src={project.image}
                     alt={project.imageAlt}
                     fill
-                    priority={index === 0}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    fetchPriority={index === 0 ? "high" : undefined}
                     sizes="(max-width: 767px) 90vw, (max-width: 1023px) 75vw, 48vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                   />
@@ -295,6 +296,6 @@ export default function OurProjectsPage() {
           </section>
         );
       })}
-    </main>
+    </>
   );
 }

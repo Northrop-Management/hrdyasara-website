@@ -7,7 +7,7 @@ export const getInvolvedData = {
   description:
     "We welcome you to join us in any capacity you can, whether it’s through music, art, or compassion. Explore our campaigns, and reach out to us. Let’s find a way to work together.",
 
-  image: "/hero/Cheerful Girl in Red Embellished Top.png",
+  image: "/shared/footer/cheerful-girl-get-involved-campaign.webp",
 
   buttons: [
     {
@@ -33,10 +33,14 @@ const bottomLinks: { label: string; href: string }[] = [
     label: "Privacy Policy",
     href: "/privacy-policy",
   },
+  {
+    label: "Terms and Conditions",
+    href: "/terms-and-conditions",
+  },
 ];
 
 export const footerData = {
-  logo: "/logo/HRDYA SARA Heart Logo.png",
+  logo: "/shared/logo/hrdyasara-foundation-heart-logo.webp",
 
   description:
     "HrdyaSara Foundation is a non-profit dedicated to fostering inclusion, compassion, and opportunity for children and individuals with disabilities through care, education, therapy, and community support.",
@@ -50,21 +54,24 @@ export const footerData = {
       label: "Pehchaan",
       href: "/initiatives/pehchaan",
     },
+    /* RaSa temporarily hidden
     {
       label: "RaSa",
       href: "https://rasa-sampoorna.vercel.app/",
     },
+    */
     {
       label: "Annual Report 2022–23",
-      href: "/resources/annual-reports/2022-23",
+      href: "/resources/annual-reports/hrdyasara-annual-report-2022-23.pdf",
     },
     {
       label: "Annual Report 2023–24",
-      href: "/resources/annual-reports/2023-24",
+      href: "/resources/annual-reports/hrdyasara-annual-report-2023-24.pdf",
     },
   ],
 
   rasa: [
+    /* RaSa & Shop links temporarily hidden
     {
       label: "Shop",
       href: "/initiatives/rasa/shop",
@@ -85,11 +92,12 @@ export const footerData = {
       label: "Terms And Condition",
       href: "/terms-and-conditions",
     },
-  ],
+    */
+  ] as { label: string; href: string }[],
 
   contact: {
     address:
-      "C-41, First Floor, Jangpura Extension, New Delhi - 110014",
+      "130-B, Ashirvad Apartments, Gautam Nagar, New Delhi - 110049",
     phone: "+91 98732 04215",
     phoneHref: "tel:+919873204215",
     emails: [

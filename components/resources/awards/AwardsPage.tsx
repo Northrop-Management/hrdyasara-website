@@ -24,7 +24,7 @@ export default function AwardsPage() {
           </div>
           <h1
             id="awards-heading"
-            className="font-serif text-[clamp(2.4rem,5vw,3.8rem)] font-semibold leading-[1.02] tracking-[-0.035em]"
+            className="font-serif text-[clamp(1.75rem,5vw,3.8rem)] font-semibold leading-[1.05] tracking-[-0.035em]"
           >
             {awardsData.hero.heading}
           </h1>
@@ -54,7 +54,7 @@ export default function AwardsPage() {
         className="bg-white px-4 pb-16 pt-6 sm:px-6 sm:pb-20 sm:pt-8 lg:px-8"
       >
         <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
-          {awardsData.awards.map((award) => (
+          {awardsData.awards.map((award, index) => (
             <figure
               key={award.src}
               className="overflow-hidden rounded-[22px] border border-[#F3E4D8] bg-[#FFF8F1] shadow-[0_10px_28px_rgba(89,35,27,0.08)]"
@@ -64,6 +64,8 @@ export default function AwardsPage() {
                 alt={award.alt}
                 width={award.width}
                 height={award.height}
+                loading={index < 2 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : undefined}
                 sizes="(max-width: 640px) 100vw, 540px"
                 className="h-auto w-full object-contain"
               />

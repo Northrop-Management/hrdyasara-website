@@ -22,7 +22,7 @@ export const ourObjectivesPageData = {
   icon: "hand-heart",
   color: "red",
   href: "/about/our-objectives",
-  image: "/about/Therapeutic-Services-e1726818010680.jpeg",
+  image: "/about/our-objectives/therapeutic-services-and-special-care.webp",
   imageAlt: "A teacher supporting a child",
 },
 {
@@ -34,7 +34,7 @@ export const ourObjectivesPageData = {
   icon: "graduation-cap",
   color: "orange",
   href: "/about/our-objectives",
-  image: "/about/Educational-Support-2.jpg",
+  image: "/about/our-objectives/educational-support-for-children.webp",
   imageAlt: "A child learning with a caregiver",
 },
 {
@@ -46,7 +46,7 @@ export const ourObjectivesPageData = {
   icon: "hand-heart",
   color: "red",
   href: "/about/our-objectives",
-  image: "/about/Nutritional-Support-1.jpg",
+  image: "/about/our-objectives/nutritional-and-emotional-support.webp",
   imageAlt: "A caregiver providing emotional support to a child",
 },
 {
@@ -58,7 +58,7 @@ export const ourObjectivesPageData = {
   icon: "palette",
   color: "orange",
   href: "/about/our-objectives",
-  image: "/about/12.jpg",
+  image: "/about/our-objectives/inclusive-art-activity.webp",
   imageAlt: "Children taking part in an inclusive art activity",
 },
 {
@@ -70,7 +70,7 @@ export const ourObjectivesPageData = {
   icon: "hand-heart",
   color: "red",
   href: "/about/our-objectives",
-  image: "/about/Awards-1.jpg",
+  image: "/about/our-objectives/community-awards-and-activities.webp",
   imageAlt: "Children and families participating in community activities",
 },
 {
@@ -82,7 +82,7 @@ export const ourObjectivesPageData = {
   icon: "heart-pulse",
   color: "orange",
   href: "/about/our-objectives",
-  image: "/about/medical-support.jpeg",
+  image: "/about/our-objectives/medical-and-maternal-care-support.webp",
   imageAlt: "A mother caring for her newborn at a hospital",
 },
 
@@ -95,7 +95,7 @@ export const ourObjectivesPageData = {
   icon: "leaf",
   color: "orange",
   href: "/about/our-objectives",
-  image: "/about/2-1-qug49oa7s58cpanjy7jfh1dmcz5cfx7tv7kk61hqiw.jpg",
+  image: "/about/our-objectives/hrdyasara-community-outdoors.webp",
   imageAlt: "HrdyaSara community members gathered outdoors",
 },
   ],

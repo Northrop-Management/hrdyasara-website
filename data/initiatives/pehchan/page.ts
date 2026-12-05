@@ -12,7 +12,7 @@ export const pehchaanData = {
       { title: "Empower", subtitle: "With Opportunities", icon: "users" },
       { title: "Enable", subtitle: "Independence", icon: "leaf" },
     ],
-    image: "/hero/Colorful Artistic Splashes and Icons.png",
+    image: "/initiatives/pehchaan/pehchaan-creative-arts-and-talent-illustration.webp",
     imageAlt: "Colorful Pehchaan art representing music, dance, and performance",
     logo: {
       title: "pehchaan",
@@ -46,10 +46,10 @@ export const pehchaanData = {
     vijay: {
       badge: "Music Beyond Boundaries",
       image: {
-        src: "/initiatives/vijay-hiealing-of-arts.webp",
+        src: "/initiatives/pehchaan/pehchaan-musician-vijay-playing-harmonium.webp",
         alt: "Vijay playing a harmonium",
       },
-      videoSrc: "/initiatives/istockphoto-510639297-640_adpp_is.mp4",
+      videoSrc: "/initiatives/pehchaan/pehchaan-music-performance.mp4",
       titleLead: "Vijay —",
       titleHighlight: "The Healing Art of Music",
       paragraphs: [
@@ -62,7 +62,7 @@ export const pehchaanData = {
       titleLead: "Shubh —",
       titleHighlight: "A Powerhouse of Talent",
       image: {
-        src: "/initiatives/Shubh-a-powerhouse-of-talent.webp",
+        src: "/initiatives/pehchaan/pehchaan-artist-shubh-with-painting.webp",
         alt: "Shubh holding one of his paintings",
       },
       paragraphs: [
@@ -82,7 +82,7 @@ export const pehchaanData = {
       titleLead: "Shetty —",
       titleHighlight: "Choosing LIFE with a Purpose!",
       image: {
-        src: "/initiatives/Shetty.webp",
+        src: "/initiatives/pehchaan/pehchaan-achiever-sachin-shetty.webp",
         alt: "Sachin Shetty smiling in his wheelchair outdoors",
       },
       paragraphs: [
@@ -95,7 +95,7 @@ export const pehchaanData = {
       titleLead: "Dhrov, Aged 15 —",
       titleHighlight: "A Powerhouse of Talent",
       image: {
-        src: "/initiatives/Dhrov.webp",
+        src: "/initiatives/pehchaan/pehchaan-artist-dhrov-portrait.webp",
         alt: "Dhrov in a black-and-white portrait",
       },
       paragraphs: [
@@ -106,7 +106,7 @@ export const pehchaanData = {
     pradeep: {
       title: "Pradeep Kumar",
       image: {
-        src: "/initiatives/hrdysara-pehchaan.png",
+        src: "/initiatives/pehchaan/pehchaan-musician-pradeep-kumar.webp",
         alt: "Pradeep Kumar singing and playing guitar",
       },
       paragraphs: [
@@ -117,7 +117,7 @@ export const pehchaanData = {
     devansh: {
       title: "Devansh",
       image: {
-        src: "/initiatives/Devansh.png",
+        src: "/initiatives/pehchaan/pehchaan-singer-devansh-performing.webp",
         alt: "Devansh singing into a microphone",
       },
       paragraphs: [
@@ -129,7 +129,7 @@ export const pehchaanData = {
     bidhushi: {
       title: "Bidhushi",
       image: {
-        src: "/initiatives/annual-day-1.png",
+        src: "/initiatives/pehchaan/pehchaan-artist-bidhushi-at-annual-day.webp",
         alt: "Bidhushi seated in her wheelchair at an event",
       },
       paragraphs: [
@@ -141,7 +141,7 @@ export const pehchaanData = {
     vicky: {
       title: "Vicky",
       image: {
-        src: "/initiatives/Vicky.png",
+        src: "/initiatives/pehchaan/pehchaan-musician-vicky-at-keyboard.webp",
         alt: "Vicky playing a keyboard",
       },
       paragraphs: [
@@ -154,7 +154,7 @@ export const pehchaanData = {
       titleLead: "Sanjay and",
       titleHighlight: "Sanju",
       image: {
-        src: "/initiatives/Sanjaysanju.png",
+        src: "/initiatives/pehchaan/pehchaan-artists-sanjay-and-sanju.webp",
         alt: "Sanjay and Sanju seated together",
       },
       paragraphs: [
@@ -167,7 +167,7 @@ export const pehchaanData = {
     shreyan: {
       title: "Shreyan",
       image: {
-        src: "/initiatives/shreyan.jpeg",
+        src: "/initiatives/pehchaan/pehchaan-keyboardist-shreyan.webp",
         alt: "Shreyan performing at an electronic keyboard",
       },
       introduction:
@@ -184,7 +184,7 @@ export const pehchaanData = {
       titleLead: "Shibani",
       titleHighlight: "Ghosh",
       image: {
-        src: "/initiatives/shibani.png",
+        src: "/initiatives/pehchaan/pehchaan-achiever-shibani-ghosh.webp",
         alt: "Shibani Ghosh smiling in sunglasses",
       },
       paragraphs: [
@@ -209,7 +209,7 @@ export const pehchaanData = {
     sameeksha: {
       title: "Sameeksha",
       image: {
-        src: "/initiatives/Sameeksha.png",
+        src: "/initiatives/pehchaan/pehchaan-achiever-sameeksha-portrait.webp",
         alt: "Sameeksha seated and smiling",
       },
       paragraphs: [

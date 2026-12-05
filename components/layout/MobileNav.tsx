@@ -25,15 +25,28 @@ function MobileItem({
         style={{ paddingLeft: `${depth * 16}px` }}
       >
         {item.href ? (
-          <Link
-            href={item.href}
-            target={item.href.startsWith("http") ? "_blank" : undefined}
-            rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-            onClick={closeMenu}
-            className="flex-1 py-3 text-sm font-medium"
-          >
-            {item.label}
-          </Link>
+          item.openInNewTab ||
+            item.href.startsWith("http") ||
+            item.href.endsWith(".pdf") ? (
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+              className="flex-1 py-3 text-sm font-medium"
+            >
+              {item.label}
+              <span className="sr-only"> (opens in new tab)</span>
+            </a>
+          ) : (
+            <Link
+              href={item.href}
+              onClick={closeMenu}
+              className="flex-1 py-3 text-sm font-medium"
+            >
+              {item.label}
+            </Link>
+          )
         ) : (
           <button
             type="button"
@@ -54,9 +67,8 @@ function MobileItem({
           >
             <ChevronDown
               size={16}
-              className={`transition-transform ${
-                expanded ? "rotate-180" : ""
-              }`}
+              className={`transition-transform ${expanded ? "rotate-180" : ""
+                }`}
             />
           </button>
         )}
@@ -107,7 +119,7 @@ export default function MobileNav() {
           ))}
 
           <Link
-            href="/connect/contact-us"
+            href="/donate"
             onClick={() => setOpen(false)}
             className="mt-5 block rounded-full bg-[#f0900b] px-6 py-3 text-center font-semibold text-white"
           >

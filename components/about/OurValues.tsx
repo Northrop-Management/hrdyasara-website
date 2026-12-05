@@ -199,7 +199,7 @@ export default function OurValues() {
 
           <h2
             id="our-values-heading"
-            className="font-serif text-[clamp(2.6rem,12vw,3.25rem)] font-bold leading-[1.02] tracking-tight text-[#202124] sm:font-sans sm:text-[clamp(2.6rem,5vw,4.5rem)] sm:leading-tight"
+            className="font-serif text-[clamp(1.75rem,7vw,3.25rem)] font-bold leading-[1.06] tracking-tight text-[#202124] sm:font-sans sm:text-[clamp(2.6rem,5vw,4.5rem)] sm:leading-tight"
           >
             Our{" "}
             <span className="text-[#D23C4D]">

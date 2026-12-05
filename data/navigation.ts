@@ -20,7 +20,8 @@ export const navigation: NavItem[] = [
   {
     label: "Initiatives",
     children: [
-      { label: "Pehchan", href: "/initiatives/pehchan" },
+      { label: "Pehchaan", href: "/initiatives/pehchaan" },
+      /* RaSa & Shop temporarily hidden
       {
         label: "Rasa",
         href: "/initiatives/rasa",
@@ -32,16 +33,19 @@ export const navigation: NavItem[] = [
           },
         ],
       },
+      */
       {
         label: "Self Help Group",
         href: "/initiatives/self-help-group",
       },
     ],
   },
+  /* RaSa external link temporarily hidden
   {
     label: "Rasa",
     href: "https://rasa-sampoorna.vercel.app/",
   },
+  */
   {
     label: "Events",
     href: "/events",
@@ -55,15 +59,16 @@ export const navigation: NavItem[] = [
       },
       {
         label: "Annual Reports",
-        href: "/resources/annual-reports",
         children: [
           {
             label: "Annual Report 2022-23",
-            href: "/resources/annual-reports/2022-23",
+            href: "/resources/annual-reports/hrdyasara-annual-report-2022-23.pdf",
+            openInNewTab: true,
           },
           {
             label: "Annual Report 2023-24",
-            href: "/resources/annual-reports/2023-24",
+            href: "/resources/annual-reports/hrdyasara-annual-report-2023-24.pdf",
+            openInNewTab: true,
           },
         ],
       },

@@ -115,7 +115,7 @@ export const rasaProducts: RasaProductRecord[] = [
   createRasaProduct({
     id: "pema",
     name: "Pema",
-    image: "/initiatives/rasa/products/Pema-1-536x536.webp",
+    image: "/initiatives/rasa/products/rasa-saree-pema.webp",
     imageAlt: "Model wearing a blue saree with vibrant floral patterns",
     description:
       "Hand-painted saree featuring a vibrant multicolour floral design.",
@@ -132,7 +132,7 @@ export const rasaProducts: RasaProductRecord[] = [
   createRasaProduct({
     id: "neeljalam",
     name: "Neeljalam",
-    image: "/initiatives/rasa/products/Neeljalam-1-536x536.webp",
+    image: "/initiatives/rasa/products/rasa-saree-neeljalam.webp",
     imageAlt: "Model wearing a turquoise saree with white floral patterns",
     description: "Turquoise saree with blue and white floral motifs.",
     category: "Sarees",
@@ -148,7 +148,7 @@ export const rasaProducts: RasaProductRecord[] = [
   createRasaProduct({
     id: "malati",
     name: "Malati",
-    image: "/initiatives/rasa/products/Malati-1-536x536.webp",
+    image: "/initiatives/rasa/products/rasa-saree-malati.webp",
     imageAlt: "Model wearing a light neutral saree with detailed patterns",
     description: "Soft neutral saree with intricate traditional patterns.",
     category: "Sarees",
@@ -162,7 +162,7 @@ export const rasaProducts: RasaProductRecord[] = [
   createRasaProduct({
     id: "panna",
     name: "Panna",
-    image: "/initiatives/rasa/products/Panna-2-536x536.webp",
+    image: "/initiatives/rasa/products/rasa-saree-panna.webp",
     imageAlt: "Model wearing a blush-pink saree with a contrasting border",
     description:
       "Blush-pink saree with a detailed print and contrasting border.",
@@ -177,7 +177,7 @@ export const rasaProducts: RasaProductRecord[] = [
   createRasaProduct({
     id: "adwitiya",
     name: "Adwitiya",
-    image: "/initiatives/rasa/products/Adwitiya-2-536x536.webp",
+    image: "/initiatives/rasa/products/rasa-saree-adwitiya.webp",
     imageAlt: "Model wearing a light pink saree with a vibrant pallu",
     description: "Light pink saree with a vibrant patterned pallu.",
     category: "Sarees",
@@ -191,7 +191,7 @@ export const rasaProducts: RasaProductRecord[] = [
   createRasaProduct({
     id: "gangajamuna",
     name: "Gangajamuna",
-    image: "/initiatives/rasa/products/Gangajamuna-22-536x536.webp",
+    image: "/initiatives/rasa/products/rasa-saree-gangajamuna.webp",
     imageAlt: "Model wearing a white saree with an ornate multicolour border",
     description: "White saree with an ornate multicolour border.",
     category: "Sarees",
@@ -205,7 +205,7 @@ export const rasaProducts: RasaProductRecord[] = [
   createRasaProduct({
     id: "suvarana",
     name: "Suvarana",
-    image: "/initiatives/rasa/products/Suvarana-1-536x536.webp",
+    image: "/initiatives/rasa/products/rasa-saree-suvarana.webp",
     imageAlt: "Model wearing an orange and cream saree with floral accents",
     description: "Orange and cream saree with floral accents.",
     category: "Sarees",
@@ -219,7 +219,7 @@ export const rasaProducts: RasaProductRecord[] = [
   createRasaProduct({
     id: "mudita",
     name: "Mudita",
-    image: "/initiatives/rasa/products/Mudita-2-536x536.webp",
+    image: "/initiatives/rasa/products/rasa-saree-mudita.webp",
     imageAlt: "Model wearing a cream saree with bold floral motifs",
     description: "Cream saree featuring bold green and red floral motifs.",
     category: "Sarees",
@@ -233,7 +233,7 @@ export const rasaProducts: RasaProductRecord[] = [
   createRasaProduct({
     id: "davy-grey",
     name: "Davy Grey",
-    image: "/initiatives/rasa/products/Davy-Grey-6-e1739168981604-536x536.jpg",
+    image: "/initiatives/rasa/products/rasa-ensemble-davy-grey.webp",
     imageAlt: "Model wearing a grey outfit with subtle floral details",
     description: "Grey RaSa outfit with subtle floral details.",
     category: "Textiles & Outfits",
@@ -247,7 +247,7 @@ export const rasaProducts: RasaProductRecord[] = [
   createRasaProduct({
     id: "lino-roses",
     name: "Lino Roses",
-    image: "/initiatives/rasa/products/Lino-Roses-2-536x536.webp",
+    image: "/initiatives/rasa/products/rasa-saree-lino-roses.webp",
     imageAlt: "Model wearing a white saree with pink rose patterns",
     description: "White saree adorned with pink rose patterns.",
     category: "Sarees",
@@ -262,7 +262,7 @@ export const rasaProducts: RasaProductRecord[] = [
     id: "red-kaftan",
     name: "Red Kaftan",
     image:
-      "/initiatives/rasa/products/kaftan-redcolor-2-1-e1739165462554-536x536.jpeg",
+      "/initiatives/rasa/products/rasa-kaftan-crimson-floral.webp",
     imageAlt: "Model wearing a red kaftan with colourful floral details",
     description: "Red kaftan with colourful patterned detailing.",
     category: "Kaftans",
@@ -279,7 +279,7 @@ export const rasaProducts: RasaProductRecord[] = [
     id: "bright-turquoise-kaftan",
     name: "Bright Turquoise Kaftan",
     image:
-      "/initiatives/rasa/products/kaftan-Bright-Turquoise22-scaled-e1739167850676-536x536.jpeg",
+      "/initiatives/rasa/products/rasa-kaftan-bright-turquoise.webp",
     imageAlt: "Model wearing a turquoise kaftan with white detailing",
     description: "Turquoise kaftan featuring white ornamental detailing.",
     category: "Kaftans",

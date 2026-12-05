@@ -18,11 +18,11 @@ export default function Navbar() {
           className="flex shrink-0 items-center"
         >
           <Image
-            src="/logo/HRDYA SARA Heart Logo.png"
+            src="/shared/logo/hrdyasara-foundation-heart-logo.webp"
             alt="HrdyaSara Logo"
             width={2000}
             height={500}
-            priority
+            loading="eager"
             className="h-auto w-[clamp(128px,42vw,168px)] object-contain md:w-[132px] lg:w-[176px] xl:w-[250px] 2xl:w-[330px]"
           />
         </Link>

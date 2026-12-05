@@ -2,7 +2,6 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 import { usePathname } from "next/navigation";
 import type { NavItem } from "@/types/navigation";
 
@@ -46,23 +45,44 @@ export default function NestedDropdown({
           right: side === "right" ? "100%" : undefined,
         }}
       />
-      {items.map((item) => (
-        <Link
-          key={item.label}
-          href={item.href ?? "#"}
-          onClick={closeMenu}
-          aria-current={
-            pathname === item.href ? "page" : undefined
-          }
-          className={`block rounded-lg px-4 py-3 text-sm font-medium transition-colors hover:bg-[#f0900b]/10 hover:text-[#f0900b] ${
-            pathname === item.href
-              ? "text-[#f0900b]"
-              : "text-[#252525]"
-          }`}
-        >
-          {item.label}
-        </Link>
-      ))}
+      {items.map((item) => {
+        const href = item.href ?? "#";
+        const openInNewTab =
+          item.openInNewTab ||
+          href.startsWith("http") ||
+          href.endsWith(".pdf");
+        const className = `block rounded-lg px-4 py-3 text-sm font-medium transition-colors hover:bg-[#f0900b]/10 hover:text-[#f0900b] ${
+          pathname === item.href ? "text-[#f0900b]" : "text-[#252525]"
+        }`;
+
+        if (openInNewTab) {
+          return (
+            <a
+              key={item.label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+              className={className}
+            >
+              {item.label}
+              <span className="sr-only"> (opens in new tab)</span>
+            </a>
+          );
+        }
+
+        return (
+          <Link
+            key={item.label}
+            href={href}
+            onClick={closeMenu}
+            aria-current={pathname === item.href ? "page" : undefined}
+            className={className}
+          >
+            {item.label}
+          </Link>
+        );
+      })}
     </div>
   );
 }

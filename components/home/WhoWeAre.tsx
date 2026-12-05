@@ -64,7 +64,7 @@ export default function WhoWeAre() {
 
             <h2
               id="who-we-are-heading"
-              className="font-serif text-[clamp(2.5rem,4vw,4rem)] leading-tight tracking-tight text-[#252020]"
+              className="font-serif text-[clamp(1.65rem,4.5vw,3.75rem)] leading-tight tracking-tight text-[#252020]"
             >
               {about.heading}
             </h2>
@@ -141,7 +141,7 @@ export default function WhoWeAre() {
             </h3>
 
             {/* About content */}
-            <div className="mt-5 max-w-[600px] space-y-3 text-[15px] leading-7 text-[#655D58]">
+            <div className="mt-4 max-w-[600px] space-y-3 text-[13.5px] leading-6 text-[#655D58] sm:mt-5 sm:text-[15px] sm:leading-7">
               {about.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}

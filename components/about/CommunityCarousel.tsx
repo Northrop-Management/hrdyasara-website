@@ -22,7 +22,6 @@ import {
   type CommunityMember,
 } from "@/data/about/communityData";
 
-const RED = "#D23C4D";
 const ORANGE = "#F0900B";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -209,7 +208,7 @@ export default function CommunityCarousel() {
 
           <h2
             id="community-heading"
-            className="font-serif text-5xl font-semibold italic leading-tight text-[#B91C32] sm:text-[56px]"
+            className="font-serif text-2xl font-semibold italic leading-tight text-[#B91C32] sm:text-4xl lg:text-[56px]"
           >
             {communityData.heading}
           </h2>

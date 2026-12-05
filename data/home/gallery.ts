@@ -31,37 +31,37 @@ export const galleryData = {
   images: [
     {
       id: 1,
-      src: "/hero/IMG_1273.JPG",
+      src: "/home/gallery/hrdyasara-community-moments-of-togetherness.webp",
       alt: "HrdyaSara Foundation community activity",
       caption: "Moments of Togetherness",
     },
     {
       id: 2,
-      src: "/hero/IMG_1258.JPG",
+      src: "/home/gallery/self-help-group-empowering-communities.webp",
       alt: "HrdyaSara self-help group event",
       caption: "Empowering Communities",
     },
     {
       id: 3,
-      src: "/hero/IMG_1116 (1).JPG",
+      src: "/home/gallery/children-celebrating-happiness-at-hrdyasara.webp",
       alt: "Children celebrating at HrdyaSara",
       caption: "Celebrating Happiness",
     },
     {
       id: 4,
-      src: "/hero/IMG_1231.JPG",
+      src: "/home/gallery/children-learning-through-creativity.webp",
       alt: "Children participating in creative activities",
       caption: "Learning Through Creativity",
     },
     {
       id: 5,
-      src: "/hero/Vibrant Indian Family Group Portrait (1).png",
+      src: "/home/who-we-are/hrdyasara-children-and-families-portrait.webp",
       alt: "Foundation volunteers supporting children",
       caption: "Care and Compassion",
     },
     {
       id: 6,
-      src: "/hero/Women’s Self Help Group Banner.png",
+      src: "/initiatives/self-help-group/saras-masala-womens-self-help-group-banner.webp",
       alt: "HrdyaSara community celebration",
       caption: "Memories That Matter",
     },

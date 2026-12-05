@@ -77,7 +77,7 @@ export default function OurInitiatives() {
 
           <h2
             id="our-initiatives-heading"
-            className="font-serif text-[clamp(2.5rem,4vw,4rem)] font-bold leading-tight text-[#252525]"
+            className="font-serif text-[clamp(1.65rem,4.5vw,3.75rem)] font-bold leading-tight text-[#252525]"
           >
             {data.heading.normal}{" "}
             <span className="text-[#D23C4D]">

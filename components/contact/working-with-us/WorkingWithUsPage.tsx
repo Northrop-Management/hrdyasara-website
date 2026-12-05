@@ -33,24 +33,64 @@ const opportunityIcons: Record<WorkingWithUsOpportunityIcon, LucideIcon> = {
 
 export default function WorkingWithUsPage() {
   const [formStatus, setFormStatus] = useState("");
+  const [statusKind, setStatusKind] = useState<"success" | "error" | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const body = [
-      `Name: ${formData.get("firstName")} ${formData.get("lastName")}`,
-      `Email: ${formData.get("email")}`,
-      `Phone: ${formData.get("phone") || "Not provided"}`,
-      "",
-      "Message:",
-      formData.get("message") || "No message provided",
-    ].join("\n");
-    const mailto = `mailto:${workingWithUsData.form.recipient}?subject=${encodeURIComponent(
-      workingWithUsData.form.subject,
-    )}&body=${encodeURIComponent(body)}`;
+    if (submitting) return;
+    setSubmitting(true);
+    setFormStatus("");
+    setStatusKind(null);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const firstName = String(formData.get("firstName") ?? "");
+    const lastName = String(formData.get("lastName") ?? "");
+    const email = String(formData.get("email") ?? "");
+    const phone = String(formData.get("phone") ?? "");
+    const message = String(formData.get("message") ?? "");
 
-    setFormStatus(workingWithUsData.form.submitNote);
-    window.location.href = mailto;
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "work",
+          firstName,
+          lastName,
+          email,
+          phone,
+          message,
+          website: String(formData.get("website") ?? ""),
+        }),
+      });
+      const result = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        delivered?: boolean;
+        message?: string;
+        error?: string;
+      } | null;
+
+      if (!response.ok || !result?.ok) {
+        setStatusKind("error");
+        setFormStatus(
+          result?.error ?? "Unable to submit inquiry. Please try again.",
+        );
+        return;
+      }
+
+      setStatusKind("success");
+      setFormStatus(
+        result.message ??
+          "Thank you! Your inquiry has been received and a confirmation email has been sent to your inbox.",
+      );
+      form.reset();
+    } catch {
+      setStatusKind("error");
+      setFormStatus("Network error. Please email contact@hrdyasara.org directly.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -86,7 +126,7 @@ export default function WorkingWithUsPage() {
           </div>
           <h1
             id="working-with-us-heading"
-            className="text-[clamp(2.4rem,5vw,3.8rem)] font-bold leading-[1.02] tracking-[-0.035em]"
+            className="text-[clamp(1.75rem,5vw,3.8rem)] font-bold leading-[1.05] tracking-[-0.035em]"
           >
             {workingWithUsData.hero.heading}
           </h1>
@@ -163,6 +203,14 @@ export default function WorkingWithUsPage() {
               onSubmit={handleSubmit}
               className="rounded-[20px] border border-white bg-[linear-gradient(145deg,#FFF9F4_0%,#FFFDFB_100%)] p-4 shadow-[0_8px_24px_rgba(89,35,27,0.07)] sm:p-5"
             >
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+                aria-hidden="true"
+              />
               <h2 className="text-[20px] font-bold leading-tight tracking-[-0.02em] text-[#B71929] sm:text-[22px]">
                 {workingWithUsData.form.heading}
               </h2>
@@ -221,20 +269,34 @@ export default function WorkingWithUsPage() {
                 </div>
               </div>
 
-              <div className="mt-3">
+              <div className="mt-3 space-y-2">
                 <button
                   type="submit"
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(100deg,#C71931_0%,#F07826_100%)] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.06em] text-white shadow-[0_5px_13px_rgba(194,47,37,0.18)] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C51F2D]"
+                  disabled={submitting}
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(100deg,#C71931_0%,#F07826_100%)] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.06em] text-white shadow-[0_5px_13px_rgba(194,47,37,0.18)] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C51F2D] disabled:opacity-60"
                 >
-                  {workingWithUsData.form.submitLabel}
+                  {submitting
+                    ? "Submitting…"
+                    : workingWithUsData.form.submitLabel}
                   <ArrowRight aria-hidden="true" size={16} />
                 </button>
-                <p
-                  aria-live="polite"
-                  className="mt-2 text-center text-[10px] leading-4 text-[#766861]"
-                >
-                  {formStatus || workingWithUsData.form.submitNote}
-                </p>
+                {formStatus ? (
+                  <p
+                    role={statusKind === "error" ? "alert" : "status"}
+                    aria-live="polite"
+                    className={`rounded-xl border px-3.5 py-2.5 text-xs leading-5 ${
+                      statusKind === "error"
+                        ? "border-[#F3C5CA] bg-[#FFF2F3] text-[#A70F24]"
+                        : "border-[#BBF7D0] bg-[#F0FDF4] text-[#166534]"
+                    }`}
+                  >
+                    {formStatus}
+                  </p>
+                ) : (
+                  <p className="text-center text-[10px] leading-4 text-[#766861]">
+                    {workingWithUsData.form.submitNote}
+                  </p>
+                )}
               </div>
             </form>
 

@@ -84,6 +84,7 @@ function ObjectiveGallery({
             src={main.image}
             alt={main.imageAlt}
             fill
+            loading={index === 0 ? "eager" : "lazy"}
             sizes="(max-width: 640px) 60vw, 285px"
             className="object-cover object-top"
           />
@@ -118,7 +119,7 @@ export default function OurObjectivesPage() {
   const objectives = ourObjectivesPageData.objectives;
 
   return (
-    <main className="font-sans">
+    <div className="font-sans">
       <section
         aria-labelledby="objectives-heading"
         className="relative isolate overflow-hidden bg-[#D23C4D] px-5 pb-10 pt-12 sm:px-8 sm:pb-12 sm:pt-14"
@@ -160,7 +161,7 @@ export default function OurObjectivesPage() {
           </p>
           <h1
             id="objectives-heading"
-            className="font-sans text-[clamp(2.5rem,5vw,4.25rem)] font-bold leading-tight tracking-tight text-[#252525]"
+            className="font-sans text-[clamp(1.75rem,5vw,4rem)] font-bold leading-tight tracking-tight text-[#252525]"
           >
             {ourObjectivesPageData.heading.normal}{" "}
             <span className="text-[#ffffff]">
@@ -294,6 +295,6 @@ export default function OurObjectivesPage() {
         })}
       </div>
 
-    </main>
+    </div>
   );
 }

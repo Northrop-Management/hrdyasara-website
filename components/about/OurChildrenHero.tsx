@@ -50,7 +50,7 @@ export default function OurChildrenHero() {
           <span className="h-px w-14 bg-current/80 sm:w-24" />
         </div>
 
-        <h1 className="relative z-10 mt-2 font-serif text-[clamp(3.2rem,7vw,5.5rem)] leading-[1.05] tracking-[-0.035em] text-white">
+        <h1 className="relative z-10 mt-2 font-serif text-[clamp(1.95rem,7vw,5.25rem)] leading-[1.06] tracking-[-0.035em] text-white">
           Our Children
         </h1>
         <p className="relative z-10 mt-4 text-xs font-medium tracking-[0.32em] text-white/85 sm:text-sm sm:tracking-[0.4em]">
@@ -115,10 +115,11 @@ export default function OurChildrenHero() {
             />
             <div className="relative aspect-[1.28] overflow-hidden rounded-[48%_45%_38%_22%] border-[5px] border-white shadow-[0_18px_40px_rgba(90,41,31,0.16)] sm:border-[7px]">
               <Image
-                src="/hero/Vibrant Indian Family Group Portrait (1).png"
+                src="/home/who-we-are/hrdyasara-children-and-families-portrait.webp"
                 alt="A child sharing a joyful hug with a caregiver"
                 fill
-                priority
+                loading="eager"
+                fetchPriority="high"
                 sizes="(max-width: 1024px) 90vw, 560px"
                 className="object-cover object-center"
               />

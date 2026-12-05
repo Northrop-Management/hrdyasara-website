@@ -31,27 +31,29 @@ export const ourInitiativesData = {
       title: "Pehchaan",
       description:
         "Nurturing creativity, recognizing talent, and encouraging individual potential.",
-      image: "/hero/Colorful Artistic Splashes and Icons.png",
+      image: "/initiatives/pehchaan/pehchaan-creative-arts-and-talent-illustration.webp",
       imageAlt: "Pehchaan initiative by HrdyaSara Foundation",
       icon: "users",
       href: "/initiatives/pehchaan",
     },
+    /* RaSa temporarily hidden
     {
       id: "rasa",
       title: "RaSa",
       description:
         "Celebrating creativity and meaningful opportunities through the RaSa initiative.",
-      image: "/hero/Elegant RASA Floral Portrait.png",
+      image: "/initiatives/rasa/elegant-rasa-handcrafted-floral-portrait.webp",
       imageAlt: "RaSa initiative by HrdyaSara Foundation",
       icon: "masks",
       href: "https://rasa-sampoorna.vercel.app/",
     },
+    */
     {
       id: "self-help-group",
       title: "Self-Help Group",
       description:
         "Empowering individuals through community support, skill development, and independence.",
-      image: "/hero/Women’s Self Help Group Banner.png",
+      image: "/initiatives/self-help-group/saras-masala-womens-self-help-group-banner.webp",
       imageAlt: "Women participating in HrdyaSara self-help group",
       icon: "users",
       href: "/initiatives/self-help-group",

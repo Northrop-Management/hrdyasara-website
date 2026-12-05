@@ -328,22 +328,21 @@ export default function RasaCartPage() {
             <p className="mt-3 text-center text-[11px] leading-4 text-[#75635D]">
               {itemCount} {itemCount === 1 ? "item" : "items"} in your cart
             </p>
-            <button
-              type="button"
-              disabled={!isReady || items.length === 0}
-              onClick={() =>
-                setStatusMessage(
-                  "Checkout and payment are not connected yet. Your cart is saved in this browser.",
-                )
-              }
-              className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(100deg,#A92D25_0%,#B93427_100%)] px-4 text-base font-semibold text-white shadow-[0_5px_12px_rgba(169,45,37,0.18)] transition-all hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B83227] disabled:cursor-not-allowed disabled:opacity-50"
+            <Link
+              href={items.length > 0 ? "/checkout" : "/initiatives/rasa/shop"}
+              aria-disabled={!isReady || items.length === 0}
+              className={`mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(100deg,#A92D25_0%,#B93427_100%)] px-4 text-base font-semibold text-white shadow-[0_5px_12px_rgba(169,45,37,0.18)] transition-all hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B83227] ${
+                !isReady || items.length === 0
+                  ? "pointer-events-none opacity-50"
+                  : ""
+              }`}
             >
               <ShoppingBag aria-hidden="true" size={17} />
               Proceed to Checkout
               <ArrowRight aria-hidden="true" size={18} />
-            </button>
+            </Link>
             <p className="mt-3 text-center text-[11px] leading-4 text-[#75635D]">
-              Preview cart only — checkout is not connected yet.
+              Review your items and submit an order request at checkout.
             </p>
           </aside>
         </div>

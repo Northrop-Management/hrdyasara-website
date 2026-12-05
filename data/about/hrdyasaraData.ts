@@ -9,7 +9,7 @@ export const hrdyasaraData = {
     description:
       "The story of HrdyaSara is a journey of love, resilience, and inclusion, dedicated to empowering individuals with disabilities and their families.",
 
-    image: "/hero/Hrdya Sara’s Foundation Group Portrait.png",
+    image: "/home/who-we-are/hrdyasara-foundation-community-group-portrait.webp",
 
     imageAlt:
       "HrdyaSara Foundation team and community members",

@@ -1,11 +1,9 @@
-import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+/* Cart temporarily hidden while RaSa Shop is hidden
 import RasaCartPage from "@/components/initiatives/rasa/cart/RasaCartPage";
-
-export const metadata: Metadata = {
-  title: "Your Cart",
-  description: "Review your RaSa Collection cart.",
-};
+import { buildPageMetadata } from "@/lib/seo";
+*/
 
 export default function Page() {
-  return <RasaCartPage />;
+  redirect("/");
 }

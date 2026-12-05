@@ -1,3 +1,13 @@
+export type HeroSlide = {
+  id: string;
+  src: string;
+  alt: string;
+  badge: string;
+  caption: string;
+  width: number;
+  height: number;
+};
+
 // Update these values to change homepage hero and About content.
 export const homepageContent = {
   hero: {
@@ -7,41 +17,56 @@ export const homepageContent = {
       highlight: "Pride, Hope & Dignity.",
     },
     description:
-      "HrdyaSara Foundation brings inclusive developmental care, mindful learning, and essential support to children and families across underserved communities — helping every child reach their fullest potential.",
+      "HrdyaSara Foundation brings inclusive developmental care, creative expression, and community support to children and families — helping every individual thrive with confidence.",
     actions: {
       donate: {
         label: "Donate Today",
-        href: "/connect/contact-us",
+        href: "/donate",
       },
       explore: {
         label: "Explore Initiatives",
-        href: "/initiatives/pehchan",
+        href: "/initiatives/pehchaan",
       },
     },
-    image: {
-      src: "/hero/IMG_0924 (1).JPG",
-      alt: "Children participating in learning and community activities",
-    },
-    quote: {
-      text: "Every child deserves the opportunity to learn, grow and thrive.",
-      attribution: "HrdyaSara Foundation",
-    },
-    infoCards: [
+    slides: [
       {
-        title: "Disabilities are not always visible",
-        description:
-          "Every child deserves understanding, inclusive care and opportunities to grow with confidence.",
-        image: "/hero/ChatGPT Image Nov 26, 2026, 04_25_57 PM-1.png",
-        alt: "Child participating in an inclusive learning activity",
+        id: "annual-day-2025-26-honoured-guests-awards",
+        src: "/home/hero/annual-day-2025-26-honoured-guests-awards.webp",
+        alt: "HrdyaSara Foundation Annual Day Celebration 2025–26 hero banner showcasing our honoured guests receiving plaques of honour from Founder Jayashree S. Godwin",
+        badge: "Annual Day 2025–26",
+        caption:
+          "Honouring our esteemed guests and champions of inclusion at HrdyaSara Annual Day Celebration 2025–26.",
+        width: 1920,
+        height: 1080,
       },
       {
-        title: "Early Intervention is important",
-        description:
-          "Timely developmental support can help children and families overcome challenges and build a stronger future.",
-        image: "/hero/ChatGPT Image Nov 26, 2026, 04_25_58 PM-2.png",
-        alt: "Child receiving early learning and developmental support",
+        id: "annual-day-2025-26-speakers-panel",
+        src: "/home/hero/annual-day-2025-26-speakers-panel.webp",
+        alt: "Speakers addressing the audience from the podium during HrdyaSara Foundation Annual Day 2025–26",
+        badge: "Voices of Inclusion",
+        caption:
+          "Inspiring educators, advocates, and community leaders uniting to build an inclusive future.",
+        width: 1600,
+        height: 900,
       },
-    ],
+      {
+        id: "annual-day-2025-26-community-celebration-collage",
+        src: "/home/hero/annual-day-2025-26-community-celebration-collage.webp",
+        alt: "Founder Jayashree S. Godwin with RaSa saree showcase participants, women's community members, and award honourees at Annual Day 2025–26",
+        badge: "Celebration & Empowerment",
+        caption:
+          "Showcasing artistry, women's empowerment, and shared moments of pride at HrdyaSara Annual Day 2025–26.",
+        width: 1672,
+        height: 941,
+      },
+    ] satisfies HeroSlide[],
+    autoplayIntervalMs: 3000,
+    labels: {
+      carousel: "HrdyaSara Foundation highlights carousel",
+      previous: "Previous highlight slide",
+      next: "Next highlight slide",
+      goToSlide: "Go to slide",
+    },
   },
   about: {
     eyebrow: "About HrdyaSara",
@@ -50,9 +75,9 @@ export const homepageContent = {
     paragraphs: [
       "Established in 2019, Hrdya Sara's Foundation (HSF) is a not-for-profit organization rooted in compassion, understanding, and lived experience.",
 
-"We believe disability support goes beyond clinical care. Every individual deserves emotional security, meaningful human connections, opportunities for creative expression, and a sense of belonging.",
+      "We believe disability support goes beyond clinical care. Every individual deserves emotional security, meaningful human connections, opportunities for creative expression, and a sense of belonging.",
 
-"At Hrdya Sara, we are committed to creating a supportive and inclusive environment where children and individuals with disabilities can grow, express themselves, and live with dignity.Through consistency, patience, and compassionate care, we strive to create meaningful and lasting change.",
+      "At Hrdya Sara, we are committed to creating a supportive and inclusive environment where children and individuals with disabilities can grow, express themselves, and live with dignity.Through consistency, patience, and compassionate care, we strive to create meaningful and lasting change.",
     ],
     action: {
       label: "Discover Our Story",
@@ -61,15 +86,15 @@ export const homepageContent = {
     imageGrid: {
       images: [
         {
-          src: "/hero/Vibrant Indian Family Group Portrait (1).png",
+          src: "/home/who-we-are/hrdyasara-children-and-families-portrait.webp",
           alt: "Children participating in community activities",
         },
         {
-          src: "/hero/IMG_1257.JPG",
+          src: "/home/who-we-are/children-learning-together-at-hrdyasara.webp",
           alt: "Children learning together",
         },
         {
-          src: "/hero/Hrdya Sara’s Foundation Group Portrait.png",
+          src: "/home/who-we-are/hrdyasara-foundation-community-group-portrait.webp",
           alt: "Children receiving care and support",
         },
       ],

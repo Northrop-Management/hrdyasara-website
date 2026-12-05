@@ -50,7 +50,7 @@ export default function PehchaanPage() {
           <div className="relative mb-7 w-fit">
             <h1
               id="pehchaan-heading"
-              className="font-serif text-[clamp(3rem,8vw,7.25rem)] font-semibold leading-[0.92] tracking-[-0.055em] text-[#D23C4D] sm:text-[clamp(4rem,8vw,7.25rem)]"
+              className="font-serif text-[clamp(2rem,8vw,7.25rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[#D23C4D] sm:text-[clamp(4rem,8vw,7.25rem)]"
             >
               {hero.title}
             </h1>

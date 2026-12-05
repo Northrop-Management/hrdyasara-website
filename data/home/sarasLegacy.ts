@@ -10,8 +10,8 @@ export const sarasLegacyData = {
   description:
     "Sara, my first child, was born in 2006 with multiple disabilities. Her boundless smile, strength, and spirit taught me the true meaning of love, patience, and contentment, and inspired the creation of HrdyaSara Foundation.",
 
-  backgroundImage: "/hero/Joyful Mother-Daughter Laughter.png",
-  mobileBackgroundImage: "/hero/Tender Mother-Daughter Laughter.png",
+  backgroundImage: "/home/saras-legacy/sara-and-mother-joyful-legacy.webp",
+  mobileBackgroundImage: "/home/saras-legacy/sara-and-mother-tender-moment.webp",
 
   imageAlt:
     "Sara and her mother sharing a joyful moment",

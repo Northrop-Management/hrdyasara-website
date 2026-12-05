@@ -1,6 +1,12 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+} from "react";
 import {
   Bell,
   CalendarDays,
@@ -8,10 +14,13 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Clock,
   Heart,
   List,
+  MapPin,
   Search,
 } from "lucide-react";
+import { EVENT_CATEGORIES, type CalendarEvent } from "@/types/event";
 
 type EventView = "list" | "month" | "day";
 
@@ -24,6 +33,84 @@ const viewOptions: {
   { id: "month", label: "Month", Icon: CalendarRange },
   { id: "day", label: "Day", Icon: CalendarDays },
 ];
+
+function toDateKey(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function parseDateKey(dateKey: string): Date | null {
+  const [y, m, d] = dateKey.split("-").map(Number);
+  if (!y || !m || !d) return null;
+  return new Date(y, m - 1, d);
+}
+
+function subscribeToToday(onStoreChange: () => void) {
+  const interval = window.setInterval(onStoreChange, 60_000);
+  return () => window.clearInterval(interval);
+}
+
+function getTodayKeySnapshot(): string {
+  return toDateKey(new Date());
+}
+
+function getServerTodayKeySnapshot(): string {
+  return "";
+}
+
+function formatReadableDate(dateKey: string): string {
+  const [y, m, d] = dateKey.split("-").map(Number);
+  if (!y || !m || !d) return dateKey;
+  return new Intl.DateTimeFormat("en-US", {
+    weekday: "short",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  }).format(new Date(y, m - 1, d));
+}
+
+function EventCard({ item }: { item: CalendarEvent }) {
+  const categoryLabel =
+    EVENT_CATEGORIES.find((c) => c.id === item.category)?.label ?? item.category;
+
+  return (
+    <article className="rounded-[18px] border border-[#F5E0D9] bg-white p-5 shadow-[0_6px_18px_rgba(125,57,38,0.06)]">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="rounded-full bg-[#FBE4E5] px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#C72538]">
+          {categoryLabel}
+        </span>
+        <span className="text-xs font-semibold text-[#675E5D]">
+          {formatReadableDate(item.date)}
+        </span>
+      </div>
+      <h3 className="mt-2 text-[19px] font-bold leading-snug text-[#211A1B]">
+        {item.title}
+      </h3>
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#675E5D]">
+        {item.startTime && (
+          <span className="inline-flex items-center gap-1">
+            <Clock size={14} aria-hidden="true" className="text-[#D02339]" />
+            {item.startTime}
+            {item.endTime ? ` – ${item.endTime}` : ""}
+          </span>
+        )}
+        {item.location && (
+          <span className="inline-flex items-center gap-1">
+            <MapPin size={14} aria-hidden="true" className="text-[#D02339]" />
+            {item.location}
+          </span>
+        )}
+      </div>
+      {item.description && (
+        <p className="mt-2.5 text-sm leading-6 text-[#4D4544]">
+          {item.description}
+        </p>
+      )}
+    </article>
+  );
+}
 
 function CalendarIllustration({
   compact = false,
@@ -90,6 +177,59 @@ export default function EventsPage() {
   const [searchValue, setSearchValue] = useState("");
   const [submittedSearch, setSubmittedSearch] = useState("");
   const [activeDate, setActiveDate] = useState<Date | null>(null);
+  const todayKey = useSyncExternalStore(
+    subscribeToToday,
+    getTodayKeySnapshot,
+    getServerTodayKeySnapshot,
+  );
+  const [events, setEvents] = useState<CalendarEvent[]>([]);
+  const [loadingEvents, setLoadingEvents] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    async function fetchEvents() {
+      try {
+        const response = await fetch("/api/events", { cache: "no-store" });
+        const data = (await response.json()) as {
+          ok?: boolean;
+          events?: CalendarEvent[];
+        };
+        if (active && data.ok && Array.isArray(data.events)) {
+          setEvents(data.events);
+        }
+      } catch {
+        // graceful empty state
+      } finally {
+        if (active) setLoadingEvents(false);
+      }
+    }
+    void fetchEvents();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const filteredEvents = useMemo(() => {
+    const query = submittedSearch.trim().toLowerCase();
+    if (!query) return events;
+    return events.filter(
+      (item) =>
+        item.title.toLowerCase().includes(query) ||
+        item.description.toLowerCase().includes(query) ||
+        (item.location ?? "").toLowerCase().includes(query) ||
+        item.category.toLowerCase().includes(query),
+    );
+  }, [events, submittedSearch]);
+
+  const eventsByDate = useMemo(() => {
+    const map = new Map<string, CalendarEvent[]>();
+    for (const item of filteredEvents) {
+      const existing = map.get(item.date) ?? [];
+      existing.push(item);
+      map.set(item.date, existing);
+    }
+    return map;
+  }, [filteredEvents]);
 
   const handleSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -98,16 +238,12 @@ export default function EventsPage() {
 
   const moveDate = (amount: number) => {
     setActiveDate((currentDate) => {
-      const nextDate = currentDate
-        ? new Date(currentDate)
-        : new Date();
-
+      const nextDate = currentDate ? new Date(currentDate) : new Date();
       if (view === "day") {
         nextDate.setDate(nextDate.getDate() + amount);
       } else {
         nextDate.setMonth(nextDate.getMonth() + amount);
       }
-
       return nextDate;
     });
   };
@@ -117,23 +253,34 @@ export default function EventsPage() {
     setActiveDate((currentDate) => currentDate ?? new Date());
   };
 
+  const resolvedDate = useMemo(
+    () => activeDate ?? parseDateKey(todayKey),
+    [activeDate, todayKey],
+  );
+  const selectedDateKey = resolvedDate ? toDateKey(resolvedDate) : "";
+  const dayEvents = selectedDateKey
+    ? (eventsByDate.get(selectedDateKey) ?? [])
+    : [];
+
   const heading =
     view === "list"
       ? "Upcoming Events"
-      : view === "month"
-        ? new Intl.DateTimeFormat("en-US", {
-            month: "long",
-            year: "numeric",
-          }).format(activeDate ?? new Date())
-        : new Intl.DateTimeFormat("en-US", {
-            weekday: "long",
-            month: "long",
-            day: "numeric",
-            year: "numeric",
-          }).format(activeDate ?? new Date());
+      : !resolvedDate
+        ? "Calendar"
+        : view === "month"
+          ? new Intl.DateTimeFormat("en-US", {
+              month: "long",
+              year: "numeric",
+            }).format(resolvedDate)
+          : new Intl.DateTimeFormat("en-US", {
+              weekday: "long",
+              month: "long",
+              day: "numeric",
+              year: "numeric",
+            }).format(resolvedDate);
 
   return (
-    <main className="bg-[#FFFCF9]">
+    <div className="bg-[#FFFCF9]">
       <section
         aria-labelledby="events-heading"
         className="relative overflow-hidden bg-gradient-to-br from-[#C91F36] via-[#D5293F] to-[#A91F34] text-white"
@@ -156,7 +303,7 @@ export default function EventsPage() {
             </p>
             <h1
               id="events-heading"
-              className="font-serif text-[clamp(2.5rem,10vw,4.5rem)] leading-[0.98] tracking-tight"
+              className="font-serif text-[clamp(1.85rem,7vw,4.5rem)] leading-[1.02] tracking-tight"
             >
               Events
             </h1>
@@ -291,23 +438,183 @@ export default function EventsPage() {
           </a>
         </div>
 
-        <div
-          role="status"
-          aria-live="polite"
-          className="mt-6 flex min-h-[200px] flex-col items-center justify-center rounded-[20px] bg-gradient-to-br from-[#FFF4EE] to-[#FFF8F6] px-5 py-8 text-center sm:mt-7 sm:min-h-[200px] sm:rounded-[22px]"
-        >
-          <CalendarIllustration compact />
-          <h3 className="mt-3 text-[18px] font-bold text-[#292124] sm:mt-4 sm:text-[20px]">
-            {submittedSearch
-              ? `No events found for “${submittedSearch}”.`
-              : "There are no upcoming events."}
-          </h3>
-          <p className="mt-1 max-w-[580px] text-[13px] leading-5 text-[#675E5D] sm:text-[15px] sm:leading-6">
-            {submittedSearch
-              ? "Try another search or check back soon for new events and community activities."
-              : "Check back soon for new events, programs, and community activities."}
-          </p>
-        </div>
+        {view === "month" && resolvedDate ? (
+          <div className="mt-6 overflow-hidden rounded-[22px] border border-[#F5E0D9] bg-white p-4 shadow-[0_10px_28px_rgba(125,57,38,0.08)] sm:mt-7 sm:p-6">
+            {(() => {
+              const current = resolvedDate;
+              const year = current.getFullYear();
+              const month = current.getMonth();
+              const firstDayOfMonth = new Date(year, month, 1);
+              const startWeekday = firstDayOfMonth.getDay();
+              const daysInMonth = new Date(year, month + 1, 0).getDate();
+              const prevMonthDays = new Date(year, month, 0).getDate();
+              const totalCells = Math.ceil((startWeekday + daysInMonth) / 7) * 7;
+
+              const cells = Array.from({ length: totalCells }, (_, index) => {
+                const dayOffset = index - startWeekday + 1;
+                if (dayOffset <= 0) {
+                  return {
+                    date: new Date(year, month - 1, prevMonthDays + dayOffset),
+                    inCurrentMonth: false,
+                  };
+                }
+                if (dayOffset > daysInMonth) {
+                  return {
+                    date: new Date(year, month + 1, dayOffset - daysInMonth),
+                    inCurrentMonth: false,
+                  };
+                }
+                return {
+                  date: new Date(year, month, dayOffset),
+                  inCurrentMonth: true,
+                };
+              });
+
+              return (
+                <>
+                  <div className="grid grid-cols-7 gap-1 border-b border-[#F3E2DC] pb-2 text-center text-[11px] font-bold uppercase tracking-wider text-[#9A5054] sm:gap-2 sm:text-xs">
+                    {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(
+                      (dayName) => (
+                        <div key={dayName} className="py-1">
+                          {dayName}
+                        </div>
+                      ),
+                    )}
+                  </div>
+                  <div className="mt-2 grid grid-cols-7 gap-1 sm:gap-2">
+                    {cells.map(({ date, inCurrentMonth }) => {
+                      const key = toDateKey(date);
+                      const cellEvents = eventsByDate.get(key) ?? [];
+                      const isToday = key === todayKey;
+                      const isSelected = activeDate && key === selectedDateKey;
+
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => {
+                            setActiveDate(date);
+                            setView("day");
+                          }}
+                          className={`flex min-h-[68px] flex-col items-start justify-between rounded-xl border p-1.5 text-left transition sm:min-h-[92px] sm:p-2.5 ${
+                            isSelected
+                              ? "border-[#D02339] bg-[#FFF0F0]"
+                              : cellEvents.length > 0
+                                ? "border-[#F1B6B9] bg-[#FFF5F4] hover:border-[#D02339]"
+                                : inCurrentMonth
+                                  ? "border-[#F5E7E2] bg-[#FFFCFA] hover:border-[#E5989B] hover:bg-[#FFF5F2]"
+                                  : "border-transparent bg-[#FAF7F5] text-[#B6ACA9]"
+                          }`}
+                        >
+                          <span
+                            className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold sm:h-7 sm:w-7 sm:text-sm ${
+                              isToday
+                                ? "bg-[#D23C4D] text-white"
+                                : inCurrentMonth
+                                  ? "text-[#292124]"
+                                  : "text-[#B6ACA9]"
+                            }`}
+                          >
+                            {date.getDate()}
+                          </span>
+
+                          {cellEvents.length > 0 ? (
+                            <span className="mt-1 w-full truncate rounded-md bg-[#D23C4D] px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                              {cellEvents.length === 1
+                                ? cellEvents[0].title
+                                : `${cellEvents.length} events`}
+                            </span>
+                          ) : (
+                            inCurrentMonth && (
+                              <span className="hidden text-[10px] text-[#8D7F7B] sm:block">
+                                View day
+                              </span>
+                            )
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+              );
+            })()}
+          </div>
+        ) : view === "day" && resolvedDate ? (
+          <div className="mt-6 rounded-[22px] border border-[#F5E0D9] bg-white p-5 shadow-[0_10px_28px_rgba(125,57,38,0.08)] sm:mt-7 sm:p-7">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F3E2DC] pb-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#D02339]">
+                  Daily Event View
+                </p>
+                <h3 className="mt-1 font-serif text-xl font-bold text-[#211A1B] sm:text-2xl">
+                  {new Intl.DateTimeFormat("en-US", {
+                    weekday: "long",
+                    month: "long",
+                    day: "numeric",
+                    year: "numeric",
+                  }).format(resolvedDate)}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setView("month")}
+                className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#F2D5CC] bg-[#FFF8F5] px-4 text-xs font-semibold text-[#A91F34] transition hover:bg-[#FBE4E5]"
+              >
+                <CalendarRange size={15} />
+                Back to Month View
+              </button>
+            </div>
+
+            {dayEvents.length > 0 ? (
+              <div className="mt-5 space-y-4">
+                {dayEvents.map((item) => (
+                  <EventCard key={item.id} item={item} />
+                ))}
+              </div>
+            ) : (
+              <div className="mt-5 flex min-h-[170px] flex-col items-center justify-center rounded-2xl bg-[#FFF8F6] px-5 py-8 text-center">
+                <CalendarIllustration compact />
+                <p className="mt-3 text-base font-bold text-[#292124]">
+                  {submittedSearch
+                    ? `No events matching “${submittedSearch}” on this day.`
+                    : "No events scheduled for this day."}
+                </p>
+                <p className="mt-1 max-w-md text-xs leading-5 text-[#675E5D] sm:text-sm">
+                  Use the arrows above to browse other dates or subscribe to our
+                  calendar for upcoming community gatherings.
+                </p>
+              </div>
+            )}
+          </div>
+        ) : loadingEvents ? (
+          <div className="mt-6 rounded-[20px] bg-gradient-to-br from-[#FFF4EE] to-[#FFF8F6] px-5 py-12 text-center text-sm text-[#675E5D]">
+            Loading events…
+          </div>
+        ) : filteredEvents.length > 0 ? (
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {filteredEvents.map((item) => (
+              <EventCard key={item.id} item={item} />
+            ))}
+          </div>
+        ) : (
+          <div
+            role="status"
+            aria-live="polite"
+            className="mt-6 flex min-h-[200px] flex-col items-center justify-center rounded-[20px] bg-gradient-to-br from-[#FFF4EE] to-[#FFF8F6] px-5 py-8 text-center sm:mt-7 sm:min-h-[200px] sm:rounded-[22px]"
+          >
+            <CalendarIllustration compact />
+            <h3 className="mt-3 text-[18px] font-bold text-[#292124] sm:mt-4 sm:text-[20px]">
+              {submittedSearch
+                ? `No events found for “${submittedSearch}”.`
+                : "There are no upcoming events."}
+            </h3>
+            <p className="mt-1 max-w-[580px] text-[13px] leading-5 text-[#675E5D] sm:text-[15px] sm:leading-6">
+              {submittedSearch
+                ? "Try another search or check back soon for new events and community activities."
+                : "Check back soon for new events, programs, and community activities."}
+            </p>
+          </div>
+        )}
 
         <nav
           aria-label="Event pagination"
@@ -331,6 +638,6 @@ export default function EventsPage() {
           </button>
         </nav>
       </section>
-    </main>
+    </div>
   );
 }

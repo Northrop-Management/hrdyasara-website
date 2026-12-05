@@ -40,7 +40,7 @@ export default function MissionVision() {
 
           <h2
             id="mission-vision-heading"
-            className="font-serif text-4xl font-bold tracking-tight text-[#252525] sm:text-5xl"
+            className="font-serif text-2xl font-bold tracking-tight text-[#252525] sm:text-4xl lg:text-5xl"
           >
             Our Mission{" "}
             <span className="text-[#D23C4D]">&</span>{" "}

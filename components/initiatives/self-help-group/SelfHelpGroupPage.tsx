@@ -71,7 +71,7 @@ export default function SelfHelpGroupPage() {
 
         <h1
           id="self-help-group-heading"
-          className="font-sans text-[clamp(2.35rem,5vw,4.2rem)] font-semibold leading-[1.05] tracking-[-0.025em] text-white"
+          className="font-sans text-[clamp(1.75rem,5vw,4.2rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-white"
         >
           {hero.title}
         </h1>
@@ -189,7 +189,7 @@ export default function SelfHelpGroupPage() {
 
             <figure className="relative col-start-2 row-start-2 flex min-h-0 items-center justify-center overflow-hidden rounded-[16px] bg-white p-2 shadow-[0_5px_16px_rgba(106,45,24,0.1)] lg:col-start-2 lg:row-start-2">
               <Image
-                src="/initiatives/Sara_s.png"
+                src="/initiatives/self-help-group/saras-masala-brand-emblem.webp"
                 alt={story.logoAlt}
                 fill
                 sizes="(max-width: 639px) 96vw, (max-width: 1023px) 64vw, 31vw"

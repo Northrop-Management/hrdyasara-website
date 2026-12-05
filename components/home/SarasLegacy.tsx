@@ -27,7 +27,7 @@ export default function SarasLegacy() {
     >
       {/* FULL WIDTH BACKGROUND IMAGE */}
       <div className="absolute inset-0 -z-20">
-        <picture>
+        <picture className="relative block h-full w-full">
           <source
             media="(max-width: 767px)"
             srcSet={mobileBackgroundImage.srcSet}
@@ -82,7 +82,7 @@ export default function SarasLegacy() {
           {/* Main heading */}
           <h2
             id="saras-legacy-heading"
-            className="mt-6 font-serif text-[clamp(3.2rem,5.5vw,6rem)] leading-[1.05] tracking-tight"
+            className="mt-4 font-serif text-[clamp(1.9rem,5.5vw,5.25rem)] leading-[1.08] tracking-tight sm:mt-6 sm:leading-[1.05]"
           >
             {data.title}{" "}
             <span className="text-[#E8A052]">
@@ -91,7 +91,7 @@ export default function SarasLegacy() {
           </h2>
 
           {/* Subtitle */}
-          <h3 className="mt-5 max-w-[420px] font-serif text-2xl leading-snug sm:text-3xl">
+          <h3 className="mt-3 max-w-[420px] font-serif text-lg leading-snug sm:mt-5 sm:text-3xl">
             {data.subtitle}
           </h3>
 
@@ -140,7 +140,7 @@ export default function SarasLegacy() {
           transition={{ duration: 0.8, delay: 0.25 }}
           className="relative mt-12 w-full max-w-[440px] self-end rounded-[26px] bg-[#FFF7F0] p-6 text-[#d23c4d] shadow-[0_18px_45px_rgba(0,0,0,0.2)] sm:p-8 md:absolute md:bottom-8 md:right-8 md:mt-0 md:w-[38vw] md:p-4 lg:bottom-0 lg:right-12 lg:p-8"
         >
-          <span className="absolute left-5 top-3 font-serif text-6xl leading-none text-[#d23c4d]">
+          <span className="absolute left-4 top-2 font-serif text-4xl leading-none text-[#d23c4d] sm:left-5 sm:top-3 sm:text-6xl">
             “
           </span>
 

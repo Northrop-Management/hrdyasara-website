@@ -45,6 +45,8 @@ const interestIcons: Record<VolunteerInterestIcon, LucideIcon> = {
 
 export default function VolunteerWithUsPage() {
   const [formStatus, setFormStatus] = useState("");
+  const [statusKind, setStatusKind] = useState<"success" | "error" | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const [activeImage, setActiveImage] = useState(0);
   const images = volunteerWithUsData.images;
 
@@ -59,9 +61,14 @@ export default function VolunteerWithUsPage() {
     return () => window.clearInterval(interval);
   }, [images.length]);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+    if (submitting) return;
+    setSubmitting(true);
+    setFormStatus("");
+    setStatusKind(null);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     const firstName = String(formData.get("firstName") ?? "");
     const lastName = String(formData.get("lastName") ?? "");
     const email = String(formData.get("email") ?? "");
@@ -69,20 +76,48 @@ export default function VolunteerWithUsPage() {
     const interests = formData
       .getAll("interests")
       .map((interest) => String(interest));
-    const body = [
-      `Name: ${firstName} ${lastName}`,
-      `Email: ${email}`,
-      `Phone: ${phone || "Not provided"}`,
-      "",
-      "Ways to contribute:",
-      interests.length ? interests.join(", ") : "Not specified",
-    ].join("\n");
-    const mailto = `mailto:${volunteerWithUsData.form.recipient}?subject=${encodeURIComponent(
-      volunteerWithUsData.form.subject,
-    )}&body=${encodeURIComponent(body)}`;
 
-    setFormStatus(volunteerWithUsData.form.submitNote);
-    window.location.href = mailto;
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "volunteer",
+          firstName,
+          lastName,
+          email,
+          phone,
+          interests,
+          website: String(formData.get("website") ?? ""),
+        }),
+      });
+      const result = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        delivered?: boolean;
+        message?: string;
+        error?: string;
+      } | null;
+
+      if (!response.ok || !result?.ok) {
+        setStatusKind("error");
+        setFormStatus(
+          result?.error ?? "Unable to submit application. Please try again.",
+        );
+        return;
+      }
+
+      setStatusKind("success");
+      setFormStatus(
+        result.message ??
+          "Thank you for volunteering! A confirmation email has been sent to your inbox.",
+      );
+      form.reset();
+    } catch {
+      setStatusKind("error");
+      setFormStatus("Network error. Please email contact@hrdyasara.org directly.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -151,6 +186,14 @@ export default function VolunteerWithUsPage() {
               onSubmit={handleSubmit}
               className="rounded-[20px] border border-[#F6E8E1] bg-white p-4 shadow-[0_8px_24px_rgba(89,35,27,0.055)] sm:p-6"
             >
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+                aria-hidden="true"
+              />
               <div className="flex items-center gap-3">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[15px] bg-[#FFF0E8] text-[#E74A35]">
                   <UsersRound aria-hidden="true" size={27} strokeWidth={1.8} />
@@ -231,20 +274,37 @@ export default function VolunteerWithUsPage() {
                 </div>
               </fieldset>
 
-              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-                <button
-                  type="submit"
-                  className="inline-flex min-h-10 items-center justify-center gap-3 rounded-full bg-[linear-gradient(100deg,#D9273F_0%,#F58232_100%)] px-7 text-[13px] font-bold uppercase text-white shadow-[0_5px_13px_rgba(194,47,37,0.16)] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C51F2D]"
-                >
-                  {volunteerWithUsData.form.submitLabel}
-                  <ArrowRight aria-hidden="true" size={18} />
-                </button>
-                <p
-                  aria-live="polite"
-                  className="text-[10px] leading-4 text-[#766861]"
-                >
-                  {formStatus || volunteerWithUsData.form.submitNote}
-                </p>
+              <div className="mt-5 space-y-2.5">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="inline-flex min-h-10 items-center justify-center gap-3 rounded-full bg-[linear-gradient(100deg,#D9273F_0%,#F58232_100%)] px-7 text-[13px] font-bold uppercase text-white shadow-[0_5px_13px_rgba(194,47,37,0.16)] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C51F2D] disabled:opacity-60"
+                  >
+                    {submitting
+                      ? "Submitting…"
+                      : volunteerWithUsData.form.submitLabel}
+                    <ArrowRight aria-hidden="true" size={18} />
+                  </button>
+                  {!formStatus && (
+                    <p className="text-[10px] leading-4 text-[#766861]">
+                      {volunteerWithUsData.form.submitNote}
+                    </p>
+                  )}
+                </div>
+                {formStatus && (
+                  <p
+                    role={statusKind === "error" ? "alert" : "status"}
+                    aria-live="polite"
+                    className={`rounded-xl border px-3.5 py-2.5 text-xs leading-5 ${
+                      statusKind === "error"
+                        ? "border-[#F3C5CA] bg-[#FFF2F3] text-[#A70F24]"
+                        : "border-[#BBF7D0] bg-[#F0FDF4] text-[#166534]"
+                    }`}
+                  >
+                    {formStatus}
+                  </p>
+                )}
               </div>
             </form>
 
@@ -260,6 +320,7 @@ export default function VolunteerWithUsPage() {
                     src={image.src}
                     alt={image.alt}
                     fill
+                    loading={index === 0 ? "eager" : "lazy"}
                     sizes="(max-width: 1023px) 100vw, 40vw"
                     className={`object-cover object-center transition-opacity duration-700 ${
                       index === activeImage

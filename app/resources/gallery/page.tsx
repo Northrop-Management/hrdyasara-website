@@ -1,8 +1,24 @@
 import GalleryPage from "@/components/resources/gallery/GalleryPage";
+import JsonLd from "@/components/seo/JsonLd";
 import { galleryData } from "@/data/resources/gallery";
+import { buildPageMetadata, getBreadcrumbJsonLd } from "@/lib/seo";
 
-export const metadata = galleryData.metadata;
+export const metadata = buildPageMetadata({
+  title: galleryData.metadata.title,
+  description: galleryData.metadata.description,
+  path: "/resources/gallery",
+});
 
 export default function Page() {
-  return <GalleryPage />;
+  return (
+    <>
+      <JsonLd
+        data={getBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Gallery", path: "/resources/gallery" },
+        ])}
+      />
+      <GalleryPage />
+    </>
+  );
 }

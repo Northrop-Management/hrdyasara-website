@@ -11,6 +11,8 @@ import {
   FaTwitter,
 } from "react-icons/fa";
 
+import { siteConfig } from "@/lib/siteConfig";
+
 const dateFormatters = {
   day: new Intl.DateTimeFormat("en-IN", {
     day: "2-digit",
@@ -55,22 +57,22 @@ export default function TopInfoBar() {
   const socialLinks = [
     {
       name: "Facebook",
-      href: "https://www.facebook.com/",
+      href: siteConfig.socialLinks.facebook,
       icon: FaFacebookF,
     },
     {
       name: "Instagram",
-      href: "https://www.instagram.com/",
+      href: siteConfig.socialLinks.instagram,
       icon: FaInstagram,
     },
     {
       name: "LinkedIn",
-      href: "https://www.linkedin.com/",
+      href: siteConfig.socialLinks.linkedin,
       icon: FaLinkedinIn,
     },
     {
       name: "Twitter",
-      href: "https://x.com/",
+      href: siteConfig.socialLinks.twitter,
       icon: FaTwitter,
     },
   ];
@@ -101,10 +103,7 @@ export default function TopInfoBar() {
               className="shrink-0 text-[#f0900b]"
             />
 
-            <span>
-              C-41, First Floor, Jangpura Extension,
-              New Delhi -110014
-            </span>
+            <span>{siteConfig.contact.fullAddress}</span>
           </div>
 
           {/* Phone */}

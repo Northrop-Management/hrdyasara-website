@@ -43,7 +43,7 @@ export const ourProjectsData = {
       title: "Care Giving",
       description:
         "Providing compassionate support to children and families while encouraging understanding, comfort, and emotional wellbeing.",
-      image: "/hero/Family Learning Together with Tablet.png",
+      image: "/about/our-projects/family-counseling-and-inclusive-learning.webp",
       imageAlt: "Caregiver supporting a child during a learning activity",
       icon: "hand-heart",
       href: "/about/our-projects",
@@ -53,7 +53,7 @@ export const ourProjectsData = {
       title: "Food For Soul",
       description:
         "Nourishing lives through food, compassion, and community support, because every individual deserves care and dignity.",
-      image: "/hero/Community Volunteers Preparing Meals Together.png",
+      image: "/about/our-projects/food-for-soul-volunteers-preparing-meals.webp",
       imageAlt: "Community volunteers preparing food for distribution",
       icon: "utensils",
       href: "/about/our-projects",
@@ -63,7 +63,7 @@ export const ourProjectsData = {
       title: "Music & Arts Therapy",
       description:
         "Using creativity, music, and artistic expression to build confidence, encourage communication, and support emotional wellbeing.",
-      image: "/hero/Young Artist Painting Floral Cloth.png",
+      image: "/about/our-projects/young-artist-painting-floral-fabric.webp",
       imageAlt: "A young artist painting a colorful design",
       icon: "palette",
       href: "/about/our-projects",
@@ -73,7 +73,7 @@ export const ourProjectsData = {
       title: "Wellbeing",
       description:
         "Encouraging physical, mental, and emotional wellbeing through supportive activities and community connections.",
-      image: "/hero/Four People in a Supply-Filled Room.png",
+      image: "/about/our-projects/community-nutrition-and-supply-sponsorship.webp",
       imageAlt: "Community members supporting one another",
       icon: "heart-pulse",
       href: "/about/our-projects",
@@ -83,7 +83,7 @@ export const ourProjectsData = {
       title: "Hearing the Voiceless",
       description:
         "Creating space for unheard voices, encouraging expression, inclusion, and equal opportunities for every individual.",
-      image: "/hero/Gentle Cow Portrait by the Gate.png",
+      image: "/about/our-projects/animal-care-and-water-tanks-initiative.webp",
       imageAlt: "A gentle cow standing by a gate",
       icon: "ear",
       href: "/about/our-projects",
@@ -93,7 +93,7 @@ export const ourProjectsData = {
       title: "HSF Awards & Scholarships",
       description:
         "Recognizing potential and encouraging educational growth through opportunities, appreciation, and support.",
-      image: "/hero/SARA J. GODWIN Award Trophy.png",
+      image: "/about/our-projects/sara-j-godwin-memorial-award-trophy.webp",
       imageAlt: "Sara J. Godwin award trophy",
       icon: "graduation-cap",
       href: "/about/our-projects",
@@ -104,7 +104,7 @@ export const ourProjectsData = {
       title: "HSF Nurture Hope",
       description:
         "Nurturing hope through compassionate care, meaningful opportunities, and support for children and their families.",
-      image: "/hero/Community Foundation Gathering in the Garden.png",
+      image: "/about/our-projects/sara-memorial-tree-plantation-gathering.webp",
       imageAlt: "HrdyaSara community members gathered outdoors",
       icon: "sprout",
       href: "/about/our-projects",

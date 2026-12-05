@@ -24,11 +24,6 @@ export default function PehchaanDhrovStory() {
           transition={{ duration: reduceMotion ? 0 : 0.7, ease }}
           className="relative z-10"
         >
-          <div className="mb-4 flex items-center gap-4 text-xs font-bold tracking-[0.25em] text-[#913633] sm:text-sm">
-            <span className="h-px w-7 bg-[#D23C4D]" />
-            {pehchaanData.stories.eyebrow}
-            <span className="h-px w-7 bg-[#D23C4D]" />
-          </div>
           <div className="relative">
             <h2
               id="dhrov-story-heading"

@@ -55,7 +55,7 @@ export default function AboutHero() {
           </div>
 
           {/* Main heading */}
-          <h1 className="font-serif text-[clamp(3rem,6vw,5rem)] font-bold leading-[1.1] tracking-tight text-[#202027]">
+          <h1 className="font-serif text-[clamp(1.9rem,6vw,4.75rem)] font-bold leading-[1.1] tracking-tight text-[#202027]">
             {hero.title}{" "}
             <span className="text-[#D23C4D]">
               {hero.highlightedTitle}
@@ -138,7 +138,8 @@ export default function AboutHero() {
               src={hero.image}
               alt={hero.imageAlt}
               fill
-              priority
+              loading="eager"
+              fetchPriority="high"
               sizes="(max-width: 768px) 100vw, 90vw"
               className="object-cover object-center transition-transform duration-1000 group-hover:scale-[1.035] motion-reduce:transform-none"
             />

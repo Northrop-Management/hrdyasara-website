@@ -90,10 +90,10 @@ export const workingWithUsData = {
     recipient: "contact@hrdyasara.org",
     subject: "Working with HrdyaSara Foundation",
     submitLabel: "Submit",
-    submitNote: "Submitting opens your email app so you can send your message.",
+    submitNote: "You will receive a confirmation email shortly after submitting.",
   },
   community: {
-    image: "/hero/Hrdya Sara’s Foundation Group Portrait.png",
+    image: "/home/who-we-are/hrdyasara-foundation-community-group-portrait.webp",
     imageAlt: "HrdyaSara Foundation volunteers, families, and supporters together",
     description:
       "Volunteers, families, organisations, and well-wishers are always welcome to become part of our growing community.",

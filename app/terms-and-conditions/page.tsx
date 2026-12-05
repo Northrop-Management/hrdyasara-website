@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Terms and Conditions",
   description:
     "Terms of Service for using the Hrdya Sara Foundation website and services.",
-};
+  path: "/terms-and-conditions",
+});
 
 const linkClass =
   "font-medium text-[#A70F24] underline decoration-[#E7B7A8] underline-offset-4 hover:text-[#D23C4D]";
@@ -92,6 +93,12 @@ const sections: { title: string; paragraphs: string[] }[] = [
       "If, at our request, you send certain specific submissions (for example contest entries) or without a request from us you send creative ideas, suggestions, proposals, plans, or other materials, whether online, by email, by postal mail, or otherwise (collectively, ‘comments’), you agree that we may, at any time, without restriction, edit, copy, publish, distribute, translate and otherwise use in any medium any comments that you forward to us. We are and shall be under no obligation (1) to maintain any comments in confidence; (2) to pay compensation for any comments; or (3) to respond to any comments.",
       "We may, but have no obligation to, monitor, edit, or remove content that we determine in our sole discretion are unlawful, offensive, threatening, libelous, defamatory, pornographic, obscene, or otherwise objectionable or violates any party’s intellectual property or these Terms of Service.",
       "You agree that your comments will not violate any right of any third party, including copyright, trademark, privacy, personality, or other personal or proprietary right. You further agree that your comments will not contain libelous or otherwise unlawful, abusive, or obscene material, or contain any computer virus or other malware that could in any way affect the operation of the Service or any related website. You may not use a false e-mail address, pretend to be someone other than yourself, or otherwise mislead us or third parties as to the origin of any comments. You are solely responsible for any comments you make and their accuracy. We take no responsibility and assume no liability for any comments posted by you or any third party.",
+    ],
+  },
+  {
+    title: "Section 10 - Personal information",
+    paragraphs: [
+      "Your submission of personal information through the store or website is governed by our Privacy Policy.",
     ],
   },
   {
@@ -186,7 +193,7 @@ export default function TermsAndConditionsPage() {
           </div>
           <h1
             id="terms-heading"
-            className="font-serif text-[clamp(2.2rem,5vw,3.6rem)] font-semibold leading-[1.02] tracking-[-0.035em]"
+            className="font-serif text-[clamp(1.75rem,5vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.035em]"
           >
             Terms and Conditions
           </h1>

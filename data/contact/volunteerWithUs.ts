@@ -101,36 +101,32 @@ export const volunteerWithUsData = {
     recipient: "contact@hrdyasara.org",
     subject: "Volunteer with HrdyaSara Foundation",
     submitLabel: "Submit",
-    submitNote: "Submitting opens your email app so you can send your message.",
+    submitNote: "You will receive a confirmation email shortly after submitting.",
   },
   images: [
     {
-      src: "/contact/volunteer/01.png",
+      src: "/connect/volunteer-with-us/volunteer-portrait-sofa.webp",
       alt: "A volunteer sitting on a sofa",
     },
     {
-      src: "/contact/volunteer/02.png",
+      src: "/connect/volunteer-with-us/volunteer-wearing-pink-ribbon.webp",
       alt: "A volunteer wearing a pink ribbon",
     },
     {
-      src: "/contact/volunteer/03.png",
+      src: "/connect/volunteer-with-us/volunteer-smiling-red-top.webp",
       alt: "A volunteer smiling in a red top",
     },
     {
-      src: "/contact/volunteer/04.png",
+      src: "/connect/volunteer-with-us/volunteer-outdoors-sunglasses.webp",
       alt: "A volunteer outdoors in sunglasses",
     },
     {
-      src: "/contact/volunteer/05.png",
+      src: "/connect/volunteer-with-us/volunteer-formal-suit-portrait.webp",
       alt: "A volunteer in a suit",
     },
     {
-      src: "/contact/volunteer/06.png",
+      src: "/connect/volunteer-with-us/volunteer-portrait-wooden-wall.webp",
       alt: "A volunteer standing against a wooden wall",
-    },
-    {
-      src: "/contact/volunteer/07.png",
-      alt: "Two volunteers working together on laptops",
     },
   ],
 };

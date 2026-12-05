@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Refund & Exchange Policy",
   description:
     "RaSa refund and exchange policy for damaged deliveries, product exchanges, and quality complaints.",
-};
+  path: "/initiatives/rasa/refund-exchange-policy",
+});
 
 const exchangeDetails = [
   "Complaint Order Number",

@@ -13,17 +13,17 @@ export const ourPartnersData = {
     {
       id: "evergreen",
       name: "Evergreen",
-      logo: "/hero/Evergreen-logow.png",
+      logo: "/home/our-partners/partner-evergreen-shipping-logo.webp",
     },
     {
       id: "osttra",
       name: "OSTTRA",
-      logo: "/hero/osstra-2.png",
+      logo: "/home/our-partners/partner-osttra-logo.webp",
     },
     {
       id: "sant-nirankari",
       name: "Sant Nirankari Mission",
-      logo: "/hero/Logo-Sant-Nirankari.webp",
+      logo: "/home/our-partners/partner-sant-nirankari-mission-logo.webp",
     },
   ] satisfies Partner[],
 };

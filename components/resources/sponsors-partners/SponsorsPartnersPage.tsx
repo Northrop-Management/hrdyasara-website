@@ -51,7 +51,7 @@ export default function SponsorsPartnersPage() {
           </div>
           <h1
             id="sponsors-partners-heading"
-            className="text-[clamp(2.2rem,5vw,3.8rem)] font-semibold leading-[1.05] tracking-[-0.035em]"
+            className="text-[clamp(1.75rem,5vw,3.8rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
           >
             {sponsorsPartnersData.hero.heading}
           </h1>
@@ -82,7 +82,7 @@ export default function SponsorsPartnersPage() {
         className="bg-white px-4 py-8 sm:px-7 sm:py-12 lg:px-10 lg:py-14"
       >
         <div className="mx-auto max-w-[1180px] space-y-4 sm:space-y-5">
-          {sponsorsPartnersData.partners.map((partner) => {
+          {sponsorsPartnersData.partners.map((partner, index) => {
             const Icon = partnerIcons[partner.icon];
             const image = (
               <div className="relative min-h-[280px] overflow-hidden rounded-[24px] border-[5px] border-white bg-white shadow-[0_12px_28px_rgba(89,35,27,0.12)] sm:min-h-[320px] lg:min-h-[360px]">
@@ -90,6 +90,7 @@ export default function SponsorsPartnersPage() {
                   src={partner.image}
                   alt={partner.imageAlt}
                   fill
+                  loading={index === 0 ? "eager" : "lazy"}
                   sizes="(max-width: 1023px) 100vw, 48vw"
                   className="object-contain"
                 />

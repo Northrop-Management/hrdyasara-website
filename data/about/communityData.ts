@@ -19,47 +19,47 @@ export const communityData = {
     {
       id: 1,
       name: "Adv Amita V Joseph",
-      image: "/about/Adv-AMITA-V-JOSEPH-1.jpg",
+      image: "/about/our-team/community-members/community-member-adv-amita-v-joseph.webp",
     },
     {
       id: 2,
       name: "Gopal Krishna Rao",
-      image: "/about/GOPAL-KRISHNA-RAO-1.jpg",
+      image: "/about/our-team/community-members/community-member-gopal-krishna-rao.webp",
     },
     {
       id: 3,
       name: "Lakshmi S Mahesh",
-      image: "/about/LAKSHMI-S-MAHESH-1.jpg",
+      image: "/about/our-team/community-members/community-member-lakshmi-s-mahesh.webp",
     },
     {
       id: 4,
       name: "Nijo Johnson",
-      image: "/about/NIJO-JOHNSON-1.jpg",
+      image: "/about/our-team/community-members/community-member-nijo-johnson.webp",
     },
     {
       id: 5,
       name: "Pushpa Jena",
-      image: "/about/PUSHPA-JENA-1.jpg",
+      image: "/about/our-team/community-members/community-member-pushpa-jena.webp",
     },
     {
       id: 6,
       name: "Dr. R.K. Sabharwal",
-      image: "/about/Dr-RK-SABHARWAL-1.jpg",
+      image: "/about/our-team/community-members/community-member-dr-rk-sabharwal.webp",
     },
     {
       id: 7,
       name: "Dr. Paul",
-      image: "/about/Dr-PAUL-1.jpg",
+      image: "/about/our-team/community-members/community-member-dr-paul.webp",
     },
     {
       id: 8,
       name: "Dr. Sangeeta Subudhi",
-      image: "/about/Dr-SANGEETA-SUBUDHI-1.jpg",
+      image: "/about/our-team/community-members/community-member-dr-sangeeta-subudhi.webp",
     },
     {
       id: 9,
       name: "Dr. Shruthy Muralidharan",
-      image: "/about/Dr-SHRUTHY-MURALIDHARAN-1.jpg",
+      image: "/about/our-team/community-members/community-member-dr-shruthy-muralidharan.webp",
     },
   ] satisfies CommunityMember[],
 };

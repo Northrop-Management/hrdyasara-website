@@ -5,7 +5,7 @@ export const ourValuesData = {
   subtitle:
     "The principles that guide everything we do at HrdyaSara.",
 
-  centerImage: "/about/sara-baby-portrait.webp",
+  centerImage: "/about/meet-sara/sara-baby-portrait.webp",
 
   values: [
     {

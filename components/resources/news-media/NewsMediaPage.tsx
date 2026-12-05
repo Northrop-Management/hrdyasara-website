@@ -26,7 +26,7 @@ export default function NewsMediaPage() {
           </div>
           <h1
             id="news-media-heading"
-            className="text-[clamp(2.35rem,5vw,3.8rem)] font-semibold leading-[1.05] tracking-[-0.035em]"
+            className="text-[clamp(1.75rem,5vw,3.8rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
           >
             {newsMediaData.hero.heading}
           </h1>
@@ -59,7 +59,7 @@ export default function NewsMediaPage() {
         <div className="relative z-10 mx-auto max-w-[1240px]">
           {newsMediaData.stories.length > 0 ? (
             <div className="grid items-stretch gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-4">
-              {newsMediaData.stories.map((story) => (
+              {newsMediaData.stories.map((story, index) => (
                 <article
                   key={story.id}
                   aria-labelledby={`news-story-${story.id}`}
@@ -75,6 +75,7 @@ export default function NewsMediaPage() {
                         src={story.image}
                         alt={story.imageAlt}
                         fill
+                        loading={index < 2 ? "eager" : "lazy"}
                         sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 25vw"
                         className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                         style={{

@@ -10,8 +10,8 @@ export type NewsMediaStory = {
   title: string;
   description: string;
   article: string;
-  externalReadMoreUrl?: string;
-  videoUrl?: string;
+  externalReadMoreUrl?: string | null;
+  videoUrl?: string | null;
   image: string;
   imageAlt: string;
   imagePosition?: string;
@@ -54,13 +54,13 @@ export const newsMediaData = {
         "A conversation on our plantation initiative and its role in building a greener, healthier community.",
       article:
         "In this conversation, we reflect on how the plantation initiative encourages environmental awareness and brings people together around a greener, healthier community.",
-      externalReadMoreUrl:
-        "https://www.youtube.com/shorts/W3FT5XxZCr8?si=frq0APtTDaZ_0abH",
+      externalReadMoreUrl: null,
+      videoUrl: null,
       articleSections: [
         "After Sara’s departure in 2020, Hrdya Sara began a heartfelt plantation drive in her memory. In October 2022, we were fortunate to hold a formal plantation drive led by the Tree Man of India, Mr. Vishnu Lamba, President of Kalpavriksh Sansthan.",
         "This collaboration marked a significant milestone for us. Hrdya Sara was recognized for its plantation efforts at the organization’s annual event, and we gave our first media interview—sharing the impact of our work and our commitment to the environment in Sara’s honor.",
       ],
-      image: "/resources/HFS-MEDIA-1170x935.jpg",
+      image: "/resources/news-media/hrdyasara-plantation-media-interview.webp",
       imageAlt: "A Hrdya Sara Foundation representative speaking in an interview",
       imagePosition: "center 22%",
       galleryImages: [
@@ -70,7 +70,7 @@ export const newsMediaData = {
           orientation: "portrait",
         },
         {
-          src: "/resources/news-media/plantation-community.jpg",
+          src: "/resources/news-media/plantation-drive-community-gathering.webp",
           alt: "Community members gathered at the plantation drive",
           orientation: "landscape",
         },
@@ -97,26 +97,26 @@ export const newsMediaData = {
         "https://www.youtube.com/shorts/W3FT5XxZCr8?si=frq0APtTDaZ_0abH",
       videoUrl:
         "https://www.youtube.com/shorts/W3FT5XxZCr8?si=frq0APtTDaZ_0abH",
-      image: "/resources/Vidyanjali-img-1170x935.png",
+      image: "/resources/news-media/vidyanjali-programme-scert-ceremony.webp",
       imageAlt: "A Vidyanjali Programme representative speaking at an event",
       galleryImages: [
         {
-          src: "/resources/news-media/vidyanjali-interview.png",
+          src: "/resources/news-media/vidyanjali-educator-interview.webp",
           alt: "An educator speaking at a Vidyanjali Programme event",
           orientation: "landscape",
         },
         {
-          src: "/resources/news-media/vidyanjali-classroom.jpg",
+          src: "/resources/news-media/vidyanjali-school-classroom-visit.webp",
           alt: "Educators and students together during a school visit",
           orientation: "portrait",
         },
         {
-          src: "/resources/news-media/vidyanjali-award.jpg",
+          src: "/resources/news-media/vidyanjali-programme-award-recipient.webp",
           alt: "A Vidyanjali Programme representative holding an award",
           orientation: "portrait",
         },
         {
-          src: "/resources/news-media/vidyanjali-water-station.jpg",
+          src: "/resources/news-media/vidyanjali-school-water-station.webp",
           alt: "Educators and students beside a water station at school",
           orientation: "portrait",
         },

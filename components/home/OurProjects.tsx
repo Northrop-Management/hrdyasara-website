@@ -137,7 +137,7 @@ export default function OurProjects() {
 
             <h2
               id="our-projects-heading"
-              className="text-center font-serif text-[clamp(2.5rem,4vw,4rem)] font-bold leading-tight text-[#252525]"
+              className="text-center font-serif text-[clamp(1.65rem,4.5vw,3.75rem)] font-bold leading-tight text-[#252525]"
             >
               {data.heading.normal}{" "}
               <span className="text-[#D23C4D]">
@@ -180,7 +180,7 @@ export default function OurProjects() {
                 key={project.id}
                 project={project}
                 active={index === activeIndex}
-                priority={index === 0}
+                eager={index === 0}
               />
             ))}
 

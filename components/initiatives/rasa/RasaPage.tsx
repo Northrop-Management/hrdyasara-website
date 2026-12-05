@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowRight, Leaf } from "lucide-react";
-import RasaCollectionCarousel from "./RasaCollectionCarousel";
+// import RasaCollectionCarousel from "./RasaCollectionCarousel";
 import { rasaPageData } from "@/data/initiatives/rasa/page";
 
 export default function RasaPage() {
@@ -89,12 +89,13 @@ export default function RasaPage() {
 
             <div
               aria-hidden="true"
-              className="relative mt-8 aspect-[2.05] max-w-[520px] overflow-hidden ]"
+              className="relative mt-8 aspect-[2.05] max-w-[520px] overflow-hidden"
             >
               <Image
-                src="/initiatives/rasa-hero-backdrop.png"
+                src="/initiatives/rasa/rasa-handloom-hero-backdrop.webp"
                 alt=""
                 fill
+                loading="eager"
                 sizes="(max-width: 1023px) 90vw, 40vw"
                 className="object-cover object-[65%_center]"
               />
@@ -153,7 +154,9 @@ export default function RasaPage() {
           className="mx-auto block h-auto w-full max-w-[1098px] drop-shadow-[0_18px_40px_rgba(74,38,24,0.12)]"
         />
       </section>
+      {/* RaSa product showcase temporarily hidden
       <RasaCollectionCarousel />
+      */}
     </>
   );
 }

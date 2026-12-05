@@ -23,8 +23,9 @@ export default function GetInvolved() {
 
   return (
     <section
+      id="get-involved"
       aria-labelledby="get-involved-heading"
-      className={`relative z-10 ${homeMobileOffset} bg-[#ffffff] px-4 pt-10 sm:px-6 lg:px-10 lg:pt-12`}
+      className={`relative z-10 ${homeMobileOffset} scroll-mt-24 bg-[#ffffff] px-4 pt-10 sm:px-6 lg:px-10 lg:pt-12`}
     >
       <motion.div
         initial={

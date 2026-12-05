@@ -10,7 +10,7 @@ export const rasaPageData = {
       "Where creativity, expression and inclusion come together through hand-painted art and thoughtful fashion.",
     actionLabel: "EXPLORE RASA",
     actionHref: "#rasa-story",
-    backgroundImage: "/initiatives/rasa-hero-backdrop.png",
+    backgroundImage: "/initiatives/rasa/rasa-handloom-hero-backdrop.webp",
   },
   story: {
     eyebrow: "OUR STORY",
@@ -71,7 +71,7 @@ export const rasaPageData = {
   },
   tribute: {
     heading: "A tribute to RaSa’s legacy",
-    image: "/initiatives/rasa-legacy-note.png",
+    image: "/initiatives/rasa/rasa-founder-handwritten-legacy-tribute.webp",
     imageAlt:
       "Handwritten tribute from Jayashree S. Godwin about RaSa honoring her father’s fabric craftsmanship and Sara’s legacy, while creating opportunities through art and inclusion.",
   },

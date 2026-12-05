@@ -38,24 +38,46 @@ function FooterLinks({
       </h3>
 
       <ul className="space-y-3 sm:space-y-4">
-        {links.map((link) => (
-          <li key={`${link.href}-${link.label}`}>
-            <Link
-              href={link.href}
-              target={link.href.startsWith("http") ? "_blank" : undefined}
-              rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="group inline-flex items-center gap-1 text-[12px] leading-5 text-white/70 transition-colors duration-300 hover:text-[#F0900B] sm:text-[14px] sm:leading-6"
-            >
-              <span className="underline-offset-4 group-hover:underline">
-                {link.label}
-              </span>
-              <ArrowUpRight
-                size={13}
-                className="opacity-0 transition-opacity group-hover:opacity-100"
-              />
-            </Link>
-          </li>
-        ))}
+        {links.map((link) => {
+          const openInNewTab =
+            link.href.startsWith("http") || link.href.endsWith(".pdf");
+          const linkClass =
+            "group inline-flex items-center gap-1 text-[12px] leading-5 text-white/70 transition-colors duration-300 hover:text-[#F0900B] sm:text-[14px] sm:leading-6";
+
+          return (
+            <li key={`${link.href}-${link.label}`}>
+              {openInNewTab ? (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  <span className="underline-offset-4 group-hover:underline">
+                    {link.label}
+                  </span>
+                  <ArrowUpRight
+                    size={13}
+                    aria-hidden="true"
+                    className="opacity-0 transition-opacity group-hover:opacity-100"
+                  />
+                  <span className="sr-only"> (opens in new tab)</span>
+                </a>
+              ) : (
+                <Link href={link.href} className={linkClass}>
+                  <span className="underline-offset-4 group-hover:underline">
+                    {link.label}
+                  </span>
+                  <ArrowUpRight
+                    size={13}
+                    aria-hidden="true"
+                    className="opacity-0 transition-opacity group-hover:opacity-100"
+                  />
+                </Link>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
@@ -92,7 +114,7 @@ export default function Footer() {
       <div className="mx-auto max-w-[1500px] px-5 pb-8 pt-28 sm:px-8 lg:px-12 lg:pt-50">
 
         {/* Main footer grid */}
-        <div className="grid gap-8 md:grid-cols-2 md:gap-12 lg:grid-cols-[1.35fr_0.8fr_0.9fr_1.2fr] lg:gap-10">
+        <div className="grid gap-8 md:grid-cols-2 md:gap-12 lg:grid-cols-[1.45fr_0.9fr_1.25fr] lg:gap-10">
 
           {/* Column 1: Foundation */}
           <div>
@@ -124,16 +146,20 @@ export default function Footer() {
           </div>
 
           {/* Columns 2 and 3 */}
-          <div className="grid grid-cols-2 gap-4 md:contents">
+          <div className="grid grid-cols-1 gap-4 md:contents">
             <FooterLinks
               title="Our Initiatives"
               links={footerData.initiatives}
             />
 
-            <FooterLinks
-              title="RASA"
-              links={footerData.rasa}
-            />
+            {/* RaSa footer column temporarily hidden
+            {footerData.rasa.length > 0 && (
+              <FooterLinks
+                title="RASA"
+                links={footerData.rasa}
+              />
+            )}
+            */}
           </div>
 
           {/* Column 4: Contact */}

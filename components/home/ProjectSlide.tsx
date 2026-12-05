@@ -4,45 +4,25 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Utensils,
-  GraduationCap,
-  HandHeart,
-  Ear,
-  Palette,
-  Sprout,
-  HeartPulse,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import {
   ourProjectsData,
   type Project,
 } from "@/data/home/ourProjects";
 
-const iconMap = {
-  utensils: Utensils,
-  "graduation-cap": GraduationCap,
-  "hand-heart": HandHeart,
-  ear: Ear,
-  palette: Palette,
-  sprout: Sprout,
-  "heart-pulse": HeartPulse,
-};
-
 type Props = {
   project: Project;
   active: boolean;
-  priority?: boolean;
+  eager?: boolean;
 };
 
 export default function ProjectSlide({
   project,
   active,
-  priority = false,
+  eager = false,
 }: Props) {
   const [imageError, setImageError] = useState(false);
-  const Icon = iconMap[project.icon];
 
   return (
     <article
@@ -61,7 +41,7 @@ export default function ProjectSlide({
             src={project.image}
             alt={project.imageAlt}
             fill
-            priority={priority}
+            loading={eager ? "eager" : "lazy"}
             sizes="(max-width: 1440px) 100vw, 1350px"
             className="object-cover lg:object-[50%_38%]"
             onError={() => setImageError(true)}

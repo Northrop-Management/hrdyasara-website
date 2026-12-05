@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Shipping Policy",
   description:
     "RaSa shipping policy for dispatch location, delivery timelines, charges, and claims.",
-};
+  path: "/initiatives/rasa/shipping-policy",
+});
 
 const policyPoints = [
   {
     label: "Dispatch Location",
-    text: "Purchases are shipped from our warehouse in New Delhi – 110014 by courier.",
+    text: "Purchases are shipped from our warehouse in New Delhi – 110049 by courier.",
   },
   {
     label: "Dispatch Timeline",
@@ -74,7 +75,7 @@ export default function ShippingPolicyPage() {
           </div>
           <h1
             id="shipping-policy-heading"
-            className="font-serif text-[clamp(2.4rem,5vw,3.8rem)] font-semibold leading-[1.02] tracking-[-0.035em]"
+            className="font-serif text-[clamp(1.75rem,5vw,3.8rem)] font-semibold leading-[1.05] tracking-[-0.035em]"
           >
             Shipping Policy
           </h1>

@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
     "Learn how HrdyaSara Foundation collects, uses, shares, and protects personal information.",
-};
+  path: "/privacy-policy",
+});
 
 type PolicyPoint = {
   label: string;
@@ -160,7 +161,7 @@ export default function PrivacyPolicyPage() {
           </div>
           <h1
             id="privacy-policy-heading"
-            className="font-serif text-[clamp(2.4rem,5vw,3.8rem)] font-semibold leading-[1.02] tracking-[-0.035em]"
+            className="font-serif text-[clamp(1.75rem,5vw,3.8rem)] font-semibold leading-[1.05] tracking-[-0.035em]"
           >
             Privacy Policy
           </h1>
@@ -217,8 +218,8 @@ export default function PrivacyPolicyPage() {
           <p className="mt-4 text-[14px] leading-7 text-[#554A45] sm:text-[15px]">
             hrdyasara.org or hrdyasarafoundation.org is a property of Hrdyasara
             Foundation, an Indian Non-Profit Organisation registered under the
-            Companies Act, 2013 having its registered office at C-41, First
-            Floor, Jangpura Extension, New Delhi -110014.
+            Companies Act, 2013 having its registered office at 130-B, Ashirvad
+            Apartments, Gautam Nagar, New Delhi - 110049.
           </p>
 
           <div className="mt-7 space-y-7 sm:mt-9 sm:space-y-9">
@@ -276,7 +277,7 @@ export default function PrivacyPolicyPage() {
                   Mrs. Jayshree S Godwin
                 </strong>
                 <br />
-                C-41, First Floor, Jangpura Extension, New Delhi -110014
+                130-B, Ashirvad Apartments, Gautam Nagar, New Delhi - 110049
                 <br />
                 Phone: 80063 33031
                 <br />

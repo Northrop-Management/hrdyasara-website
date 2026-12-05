@@ -273,7 +273,7 @@ export default function SaraLifeTimeline() {
 
           <h2
             id="sara-timeline-heading"
-            className="font-serif text-[clamp(2.3rem,4vw,3.8rem)] font-semibold tracking-tight text-[#252525]"
+            className="font-serif text-[clamp(1.65rem,4.2vw,3.5rem)] font-semibold tracking-tight text-[#252525]"
           >
             Sara&apos;s{" "}
             <span className="text-[#D23C4D]">

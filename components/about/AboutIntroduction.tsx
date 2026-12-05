@@ -57,7 +57,7 @@ export default function AboutIntroduction() {
           </span>
 
           {/* Heading */}
-          <h2 className="mt-3 font-serif text-[clamp(2.2rem,4vw,3.5rem)] font-bold leading-tight text-[#252027]">
+          <h2 className="mt-3 font-serif text-[clamp(1.65rem,4.2vw,3.4rem)] font-bold leading-tight text-[#252027]">
             {introduction.title}{" "}
             <span className="text-[#D23C4D]">
               {introduction.highlightedTitle}

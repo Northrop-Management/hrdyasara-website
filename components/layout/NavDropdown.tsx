@@ -110,19 +110,49 @@ export default function NavDropdown({ item }: Props) {
                 }
               }}
             >
-              <Link
-                href={child.href ?? "#"}
-                target={child.href?.startsWith("http") ? "_blank" : undefined}
-                rel={child.href?.startsWith("http") ? "noopener noreferrer" : undefined}
-                onClick={closeMenu}
-                className={`flex items-center justify-between rounded-lg px-4 py-3 text-[14px] font-medium transition-colors hover:bg-[#f0900b]/10 hover:text-[#f0900b] ${
-                  pathname === child.href
-                    ? "text-[#f0900b]"
-                    : "text-[#252525]"
-                }`}
-              >
-                {child.label}
-              </Link>
+              {!child.href ? (
+                <button
+                  type="button"
+                  aria-expanded={nestedOpen}
+                  onClick={() =>
+                    setOpenNestedLabel((current) =>
+                      current === child.label ? null : child.label,
+                    )
+                  }
+                  className="flex w-full items-center justify-between rounded-lg px-4 py-3 text-left text-[14px] font-medium text-[#252525] transition-colors hover:bg-[#f0900b]/10 hover:text-[#f0900b]"
+                >
+                  {child.label}
+                </button>
+              ) : child.openInNewTab ||
+              child.href.startsWith("http") ||
+              child.href.endsWith(".pdf") ? (
+                <a
+                  href={child.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeMenu}
+                  className={`flex items-center justify-between rounded-lg px-4 py-3 text-[14px] font-medium transition-colors hover:bg-[#f0900b]/10 hover:text-[#f0900b] ${
+                    pathname === child.href
+                      ? "text-[#f0900b]"
+                      : "text-[#252525]"
+                  }`}
+                >
+                  {child.label}
+                  <span className="sr-only"> (opens in new tab)</span>
+                </a>
+              ) : (
+                <Link
+                  href={child.href}
+                  onClick={closeMenu}
+                  className={`flex items-center justify-between rounded-lg px-4 py-3 text-[14px] font-medium transition-colors hover:bg-[#f0900b]/10 hover:text-[#f0900b] ${
+                    pathname === child.href
+                      ? "text-[#f0900b]"
+                      : "text-[#252525]"
+                  }`}
+                >
+                  {child.label}
+                </Link>
+              )}
 
               {child.children && (
                 <>

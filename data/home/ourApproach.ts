@@ -51,7 +51,7 @@ export const ourApproachData: {
       description:
         "We create an inclusive space where everyone is seen, heard, and understood for who they are.",
       icon: "hand-heart",
-      image: "/hero/IMG_0980.JPG",
+      image: "/home/our-approach/child-enjoying-inclusive-learning-activity.webp",
       imageAlt: "Child enjoying an inclusive activity",
       color: "red",
     },
@@ -61,7 +61,7 @@ export const ourApproachData: {
       description:
         "We are driven by empathy, ensuring that everything we do comes from a place of compassion and respect.",
       icon: "heart-handshake",
-      image: "/hero/IMG_0941.JPG",
+      image: "/home/our-approach/compassionate-caregiver-supporting-child.webp",
       imageAlt: "Caregiver supporting a child with compassion",
       color: "orange",
     },
@@ -71,7 +71,7 @@ export const ourApproachData: {
       description:
         "We build meaningful relationships, empowering individuals and families through support, collaboration, and shared growth.",
       icon: "users",
-      image: "/hero/IMG_1021.JPG",
+      image: "/home/our-approach/children-and-volunteers-shared-growth.webp",
       imageAlt: "Children and volunteers engaging in an activity",
       color: "red",
     },

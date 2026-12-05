@@ -31,15 +31,15 @@ function ImpactCard({
 }: ImpactCardProps) {
   return (
     <motion.article
-     initial={
-  reduceMotion
-    ? false
-    : {
-        opacity: 0,
-        x: `var(--card-entry-x)`,
-        y: 25,
+      initial={
+        reduceMotion
+          ? false
+          : {
+            opacity: 0,
+            x: `var(--card-entry-x)`,
+            y: 25,
+          }
       }
-}
       whileInView={{
         opacity: 1,
         x: 0,
@@ -157,9 +157,9 @@ export default function CommunityImpact() {
               reduceMotion
                 ? false
                 : {
-                    opacity: 0,
-                    scale: 1.06,
-                  }
+                  opacity: 0,
+                  scale: 1.06,
+                }
             }
             whileInView={{
               opacity: 1,
@@ -189,7 +189,7 @@ export default function CommunityImpact() {
                 sizes="(max-width: 768px) 100vw, 95vw"
                 className="
                   object-cover
-                  object-center
+                  object-top
                 "
               />
             </motion.div>

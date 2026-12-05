@@ -70,7 +70,7 @@ export default function OurTeamHero() {
           </motion.div>
 
           {/* Heading */}
-          <h1 className="font-serif text-[clamp(3.5rem,7vw,6rem)] font-normal leading-[1.1] tracking-[-0.035em] text-white">
+          <h1 className="font-serif text-[clamp(2rem,7vw,5.75rem)] font-normal leading-[1.1] tracking-[-0.035em] text-white">
             {ourTeamHeroData.title}
           </h1>
         </motion.div>
