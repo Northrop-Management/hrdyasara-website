@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Heart, Sparkles } from "lucide-react";
+import { ArrowRight, Heart } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { hrdyasaraData } from "@/data/about/hrdyasaraData";
 
@@ -48,12 +48,6 @@ export default function AboutHero() {
           }}
           className="mx-auto max-w-[800px] text-center"
         >
-          {/* Eyebrow */}
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#F5DCC7] bg-[#FFF3E8] px-4 py-2 text-xs font-semibold tracking-widest text-[#C36A35]">
-            <Sparkles size={14} />
-            {hero.eyebrow}
-          </div>
-
           {/* Main heading */}
           <h1 className="font-serif text-[clamp(1.9rem,6vw,4.75rem)] font-bold leading-[1.1] tracking-tight text-[#202027]">
             {hero.title}{" "}

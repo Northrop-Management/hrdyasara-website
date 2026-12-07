@@ -57,9 +57,6 @@ export default function OurProjectsPage() {
           transition={{ duration: reduceMotion ? 0 : 0.7, ease }}
           className="relative mx-auto max-w-[1000px] text-center"
         >
-          <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[#D23C4D] sm:text-xs">
-            {hero.eyebrow}
-          </p>
           <h1
             id="our-projects-page-heading"
             className="font-sans text-[clamp(1.75rem,5vw,4rem)] font-bold leading-tight tracking-tight"
@@ -253,14 +250,6 @@ export default function OurProjectsPage() {
                   imageOnRight ? "lg:order-1" : ""
                 }`}
               >
-                <div className="mb-3 flex items-center gap-5">
-                  <p className="inline-flex rounded-full bg-[#F8EAE5] px-6 py-3 text-xs font-semibold tracking-[0.28em] text-[#9F3930] sm:text-sm">
-                    OUR PROJECTS
-                  </p>
-                  {(imageOnRight || isMusicProject) && (
-                    <span className="h-px w-24 bg-[#F4DED7]" />
-                  )}
-                </div>
                 <h2
                   id={`${project.id}-heading`}
                   className={`font-sans font-bold leading-[1.04] tracking-tight text-[#252525] ${

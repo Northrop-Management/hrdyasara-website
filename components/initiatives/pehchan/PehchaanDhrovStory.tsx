@@ -14,7 +14,7 @@ export default function PehchaanDhrovStory() {
   return (
     <section
       aria-labelledby="dhrov-story-heading"
-      className="relative isolate overflow-hidden bg-white px-4 py-8 sm:px-8 sm:py-14 lg:px-14 lg:py-16"
+      className="relative isolate overflow-hidden border-y border-[#F6EAE1]/80 bg-[#FFFBF8] px-4 py-8 sm:px-8 sm:py-14 lg:px-14 lg:py-16"
     >
       <div className="relative mx-auto grid w-full max-w-[1180px] items-center gap-6 sm:gap-10 lg:grid-cols-[1.1fr_0.9fr] xl:gap-12">
         <motion.div

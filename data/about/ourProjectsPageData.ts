@@ -101,7 +101,7 @@ export const ourProjectsPageData = {
     "Recognizing potential and encouraging educational growth through opportunities, appreciation, and support.",
   pageDescription:
     "At the HrdyaSara Foundation, we believe that appreciation does more than bring a smile—it changes lives. That's why we provide Hrdya Sara Awards & Scholarships to recognize and reward academic excellence for special children and any deserving student, in collaboration with both formal and special schools. By acknowledging their efforts and resilience despite various challenges, these awards and cash prizes serve as tokens of encouragement, supporting their journey and inspiring them to achieve even more in the future.",
-  image: "/about/our-objectives/community-awards-and-activities.webp",
+  image: "/about/our-projects/sara-j-godwin-memorial-award-trophy.webp",
   imageAlt: "Sara J. Godwin award trophy",
   icon: "graduation-cap",
   href: "/about/our-projects/sara-j-godwin-memorial-award-trophy.webp",

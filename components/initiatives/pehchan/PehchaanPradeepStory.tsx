@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, Music2, Play } from "lucide-react";
+import { Music2 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { pehchaanData } from "@/data/initiatives/pehchan/page";
+import PehchaanVideoButton from "./PehchaanVideoButton";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -82,18 +83,11 @@ export default function PehchaanPradeepStory() {
               {story.paragraphs[0]}
             </p>
           </div>
-          <a
-            href={pehchaanData.media.pradeepVideoHref}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-4 inline-flex min-h-10 items-center gap-3 rounded-full bg-[#B52E32] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_10px_20px_rgba(143,43,37,0.22)] transition hover:bg-[#98262A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D23C4D] sm:mt-7 sm:min-h-[68px] sm:px-8 sm:py-3 sm:text-base"
-          >
-            <span className="flex h-9 w-11 items-center justify-center rounded-lg bg-white text-[#B52E32]">
-              <Play aria-hidden="true" size={20} fill="currentColor" />
-            </span>
-            <span>{story.videoLabel}</span>
-            <ArrowRight aria-hidden="true" className="ml-1" size={22} />
-          </a>
+          <PehchaanVideoButton
+            href={story.videoHref}
+            label={story.videoLabel}
+            className="mt-4 sm:mt-7"
+          />
           <Music2
             aria-hidden="true"
             className="pointer-events-none absolute -bottom-6 right-0 hidden h-36 w-36 rotate-12 text-[#D8815D]/20 sm:block"

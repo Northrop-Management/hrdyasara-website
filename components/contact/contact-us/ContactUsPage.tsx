@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import {
   ArrowRight,
   HandHeart,
@@ -14,7 +14,6 @@ import {
   QrCode,
   Send,
   UserRound,
-  X,
   ZoomIn,
   type LucideIcon,
 } from "lucide-react";
@@ -23,6 +22,7 @@ import {
   type ContactFieldIcon,
   type ContactMethodIcon,
 } from "@/data/contact/contactUs";
+import DonationQrModal from "@/components/donate/DonationQrModal";
 
 const methodIcons: Record<ContactMethodIcon, LucideIcon> = {
   location: MapPin,
@@ -41,15 +41,6 @@ export default function ContactUsPage() {
   const [statusKind, setStatusKind] = useState<"success" | "error" | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [qrOpen, setQrOpen] = useState(false);
-
-  useEffect(() => {
-    if (!qrOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setQrOpen(false);
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [qrOpen]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -367,15 +358,30 @@ export default function ContactUsPage() {
             </div>
 
             <div className="flex flex-col gap-4">
-              <div className="relative min-h-[260px] flex-1 overflow-hidden rounded-[20px] border-[4px] border-white bg-[#F0E7DF] shadow-[0_8px_24px_rgba(89,35,27,0.1)] sm:min-h-[300px]">
-                <Image
-                  src={contactUsData.image.src}
-                  alt={contactUsData.image.alt}
-                  fill
-                  loading="eager"
-                  sizes="(max-width: 1023px) 100vw, 42vw"
-                  className="object-cover object-center"
-                />
+              <div className="flex flex-1 flex-col overflow-hidden rounded-[20px] border border-[#F2DDD0] bg-white shadow-[0_8px_24px_rgba(89,35,27,0.08)]">
+                <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-[#3B1713]">
+                  <Image
+                    src={contactUsData.image.src}
+                    alt={contactUsData.image.alt}
+                    fill
+                    loading="eager"
+                    sizes="(max-width: 1023px) 100vw, 42vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col justify-center bg-[linear-gradient(135deg,#FFFDFB_0%,#FFF3E8_100%)] px-5 py-4">
+                  <div className="flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.24em] text-[#C95C26]">
+                    <span className="h-px w-6 bg-[#F07826]" />
+                    HrdyaSara Foundation
+                  </div>
+                  <p className="mt-1.5 font-serif text-[18px] font-semibold leading-snug text-[#7D101A] sm:text-[20px]">
+                    Accept, <span className="italic text-[#D63A32]">Empathize</span>, Engage
+                  </p>
+                  <p className="mt-1 text-[11px] leading-[1.55] text-[#554A46] sm:text-xs">
+                    Every message helps us build a more compassionate, inclusive
+                    world for special children and their families.
+                  </p>
+                </div>
               </div>
 
               <section
@@ -393,9 +399,10 @@ export default function ContactUsPage() {
                       <Image
                         src={contactUsData.donation.qrCodeImage}
                         alt={contactUsData.donation.qrCodeAlt}
-                        width={150}
-                        height={150}
-                        className="h-[132px] w-[132px] object-contain"
+                        width={450}
+                        height={610}
+                        quality={95}
+                        className="h-auto w-[112px] object-contain sm:w-[122px]"
                       />
                       <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#A70F24] group-hover:underline">
                         <ZoomIn aria-hidden="true" size={12} />
@@ -447,82 +454,15 @@ export default function ContactUsPage() {
               </section>
             </div>
           </div>
-
-          <aside className="relative mt-5 overflow-hidden rounded-[18px] bg-[linear-gradient(100deg,#B8152B_0%,#D63A32_58%,#F07826_100%)] px-5 py-4 text-white shadow-[0_8px_22px_rgba(150,31,31,0.14)] sm:px-8 sm:py-5">
-            <Leaf
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-1 bottom-0 h-16 w-16 rotate-[-20deg] text-white/30 sm:h-20 sm:w-20"
-              strokeWidth={1}
-            />
-            <div className="relative flex items-start gap-4 sm:gap-5">
-              <span
-                aria-hidden="true"
-                className="font-serif text-[42px] font-bold leading-[0.8] text-white sm:text-[52px]"
-              >
-                “
-              </span>
-              <p className="border-l border-white/50 pl-4 font-serif text-[12px] leading-[1.65] text-white/95 sm:pl-5 sm:text-[14px]">
-                {contactUsData.quote.text}
-              </p>
-            </div>
-          </aside>
         </div>
       </section>
 
-      {qrOpen && contactUsData.donation.qrCodeImage && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="qr-modal-heading"
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setQrOpen(false);
-          }}
-        >
-          <div className="relative w-full max-w-[400px] rounded-[24px] border border-[#F2DDD0] bg-[#FFFDF9] p-6 text-center shadow-2xl">
-            <button
-              type="button"
-              onClick={() => setQrOpen(false)}
-              aria-label="Close donation QR popup"
-              className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#FFF0E5] text-[#8D111C] transition hover:bg-[#FBE2DB]"
-            >
-              <X size={18} />
-            </button>
-            <h3
-              id="qr-modal-heading"
-              className="font-serif text-2xl font-bold text-[#8D111C]"
-            >
-              Scan to Donate
-            </h3>
-            <p className="mt-1 text-xs text-[#554A46]">
-              {contactUsData.donation.description}
-            </p>
-            <div className="mx-auto mt-4 w-fit rounded-2xl border border-[#F2DDD0] bg-white p-4 shadow-sm">
-              <Image
-                src={contactUsData.donation.qrCodeImage}
-                alt={contactUsData.donation.qrCodeAlt}
-                width={260}
-                height={260}
-                className="h-[240px] w-[240px] object-contain sm:h-[260px] sm:w-[260px]"
-              />
-            </div>
-            <p className="mt-4 text-xs font-semibold text-[#C95C26]">
-              {contactUsData.donation.registrationLabel}{" "}
-              <span className="font-bold text-[#46362F]">
-                {contactUsData.donation.registrationNumber}
-              </span>
-            </p>
-            <Link
-              href="/donate"
-              onClick={() => setQrOpen(false)}
-              className="mt-4 inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[#B83227] px-5 text-xs font-semibold text-white transition hover:bg-[#9F2821]"
-            >
-              Open Full Donation Page
-              <ArrowRight aria-hidden="true" size={14} />
-            </Link>
-          </div>
-        </div>
-      )}
+      <DonationQrModal
+        open={qrOpen}
+        onClose={() => setQrOpen(false)}
+        qrSrc={contactUsData.donation.qrCodeImage}
+        qrAlt={contactUsData.donation.qrCodeAlt}
+      />
     </>
   );
 }

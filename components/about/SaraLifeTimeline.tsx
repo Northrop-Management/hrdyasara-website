@@ -19,7 +19,7 @@ import {
   UtensilsCrossed,
   Smile,
   Hand,
-  Sparkles,
+  Star,
   Church,
   RotateCcw,
 } from "lucide-react";
@@ -52,7 +52,7 @@ const icons = {
   gift: Gift,
   graduation: GraduationCap,
   flower: Flower2,
-  sparkles: Sparkles,
+  sparkles: Star,
   church: Church,
   resurrection: RotateCcw,
 };

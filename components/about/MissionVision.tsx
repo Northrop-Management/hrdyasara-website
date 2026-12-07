@@ -100,10 +100,6 @@ export default function MissionVision() {
                       : "object-contain"
                   }
                 />
-
-                <div className="absolute bottom-4 left-5 rounded-full border border-white/30 bg-white/90 px-4 py-2 text-[11px] font-semibold tracking-wide text-[#B94A3F] shadow-sm backdrop-blur-md">
-                  {item.keywords.join(" • ")}
-                </div>
               </div>
 
               {/* CONTENT */}

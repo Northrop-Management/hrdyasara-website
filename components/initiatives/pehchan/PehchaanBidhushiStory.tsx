@@ -2,15 +2,14 @@
 
 import Image from "next/image";
 import {
-  ArrowRight,
   GraduationCap,
   Keyboard,
   Mic,
   Music2,
-  Play,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { pehchaanData } from "@/data/initiatives/pehchan/page";
+import PehchaanVideoButton from "./PehchaanVideoButton";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const talentIcons = [Mic, Keyboard, GraduationCap] as const;
@@ -22,27 +21,31 @@ export default function PehchaanBidhushiStory() {
   return (
     <section
       aria-labelledby="bidhushi-story-heading"
-      className="relative isolate overflow-hidden bg-white px-4 py-8 sm:px-8 sm:py-14 lg:px-14 lg:py-16"
+      className="relative isolate overflow-hidden border-y border-[#F6EAE1]/80 bg-[#FFFBF8] px-4 py-8 sm:px-8 sm:py-14 lg:px-14 lg:py-16"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#D23C4D]/[0.07]"
       />
-      <div className="relative mx-auto grid w-full max-w-[1180px] items-center gap-6 sm:gap-10 lg:grid-cols-[0.9fr_1.1fr] xl:gap-12">
+      <div className="relative mx-auto grid w-full max-w-[1180px] items-center gap-6 sm:gap-10 lg:grid-cols-[1.1fr_0.9fr] xl:gap-12">
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, x: -32 }}
+          initial={reduceMotion ? false : { opacity: 0, x: 32 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: reduceMotion ? 0 : 0.7, ease }}
-          className="order-2 relative mx-auto w-full max-w-[340px] px-2 pb-3 pt-2 sm:max-w-[440px] sm:px-5 sm:pb-5 sm:pt-4 lg:order-1"
+          transition={{
+            duration: reduceMotion ? 0 : 0.7,
+            delay: reduceMotion ? 0 : 0.08,
+            ease,
+          }}
+          className="order-2 relative mx-auto w-full max-w-[340px] px-2 pb-3 pt-2 sm:max-w-[440px] sm:px-5 sm:pb-5 sm:pt-4 lg:order-2"
         >
           <div
             aria-hidden="true"
-            className="absolute left-0 top-0 h-[48%] w-[72%] -translate-x-2 -translate-y-2 rotate-[-8deg] rounded-[42%_28%_22%_36%] bg-[#D23C4D]"
+            className="absolute right-0 top-0 h-[48%] w-[72%] translate-x-2 -translate-y-2 rotate-[8deg] rounded-[30%_42%_36%_22%] bg-[#D23C4D]"
           />
           <div
             aria-hidden="true"
-            className="absolute bottom-0 right-0 h-[34%] w-[65%] translate-x-2 translate-y-1 rotate-[-7deg] rounded-[25%_30%_40%_22%] bg-[#EFA34D]"
+            className="absolute bottom-0 left-0 h-[34%] w-[65%] -translate-x-2 translate-y-1 rotate-[7deg] rounded-[30%_24%_22%_40%] bg-[#EFA34D]"
           />
           <div className="group relative aspect-[1.05] overflow-hidden rounded-[38px_30px_46px_34px] border-[5px] border-white bg-[#F3E6DC] shadow-[0_18px_44px_rgba(74,42,32,0.15)] sm:aspect-[0.9]">
             <Image
@@ -56,7 +59,7 @@ export default function PehchaanBidhushiStory() {
           <svg
             aria-hidden="true"
             viewBox="0 0 52 48"
-            className="absolute -right-1 top-0 h-12 w-12 text-[#EFA34D]"
+            className="absolute -left-1 top-0 h-12 w-12 -scale-x-100 text-[#EFA34D]"
             fill="none"
           >
             <path
@@ -72,15 +75,11 @@ export default function PehchaanBidhushiStory() {
         </motion.div>
 
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, x: 32 }}
+          initial={reduceMotion ? false : { opacity: 0, x: -32 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{
-            duration: reduceMotion ? 0 : 0.7,
-            delay: reduceMotion ? 0 : 0.08,
-            ease,
-          }}
-          className="relative z-10 order-1 lg:order-2"
+          transition={{ duration: reduceMotion ? 0 : 0.7, ease }}
+          className="relative z-10 order-1 lg:order-1"
         >
           <h2
             id="bidhushi-story-heading"
@@ -127,18 +126,11 @@ export default function PehchaanBidhushiStory() {
             })}
           </div>
 
-          <a
-            href={pehchaanData.media.defaultVideoHref}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full bg-[#B52E32] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_10px_20px_rgba(143,43,37,0.22)] transition hover:bg-[#98262A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D23C4D] sm:mt-7 sm:min-h-12 sm:gap-3 sm:px-7 sm:py-3 sm:text-sm"
-          >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#B52E32]">
-              <Play aria-hidden="true" size={14} fill="currentColor" />
-            </span>
-            <span>{story.videoLabel}</span>
-            <ArrowRight aria-hidden="true" size={20} />
-          </a>
+          <PehchaanVideoButton
+            href={story.videoHref}
+            label={story.videoLabel}
+            className="mt-4 sm:mt-7"
+          />
         </motion.div>
       </div>
     </section>

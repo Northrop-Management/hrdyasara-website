@@ -119,6 +119,7 @@ export function getOrganizationJsonLd() {
     sameAs: [
       siteConfig.socialLinks.facebook,
       siteConfig.socialLinks.instagram,
+      siteConfig.socialLinks.youtube,
       siteConfig.socialLinks.linkedin,
       siteConfig.socialLinks.twitter,
     ],

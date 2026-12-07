@@ -6,13 +6,9 @@ import PehchaanShubhStory from "./PehchaanShubhStory";
 import PehchaanShettyStory from "./PehchaanShettyStory";
 import PehchaanDhrovStory from "./PehchaanDhrovStory";
 import PehchaanPradeepStory from "./PehchaanPradeepStory";
-import PehchaanDevanshStory from "./PehchaanDevanshStory";
 import PehchaanBidhushiStory from "./PehchaanBidhushiStory";
 import PehchaanVickyStory from "./PehchaanVickyStory";
-import PehchaanSanjaySanjuStory from "./PehchaanSanjaySanjuStory";
 import PehchaanShreyanStory from "./PehchaanShreyanStory";
-import PehchaanShibaniGhoshStory from "./PehchaanShibaniGhoshStory";
-import PehchaanShibaniAchievements from "./PehchaanShibaniAchievements";
 import PehchaanSameekshaStory from "./PehchaanSameekshaStory";
 import { pehchaanData } from "@/data/initiatives/pehchan/page";
 
@@ -181,13 +177,9 @@ export default function PehchaanPage() {
       <PehchaanShettyStory />
       <PehchaanDhrovStory />
       <PehchaanPradeepStory />
-      <PehchaanDevanshStory />
       <PehchaanBidhushiStory />
       <PehchaanVickyStory />
-      <PehchaanSanjaySanjuStory />
       <PehchaanShreyanStory />
-      <PehchaanShibaniGhoshStory />
-      <PehchaanShibaniAchievements />
       <PehchaanSameekshaStory />
     </>
   );

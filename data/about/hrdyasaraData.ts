@@ -1,8 +1,6 @@
 
 export const hrdyasaraData = {
   hero: {
-    eyebrow: "WELCOME TO HRDYASARA",
-
     title: "About",
     highlightedTitle: "Us",
 

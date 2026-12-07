@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import AboutImageGrid from "./AboutImageGrid";
 import ImpactCounters from "./ImpactCounters";
@@ -57,11 +57,6 @@ export default function WhoWeAre() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7, delay: 0.15 }}
           >
-            <div className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#f0900b]">
-              <Sparkles size={15} />
-              {about.eyebrow}
-            </div>
-
             <h2
               id="who-we-are-heading"
               className="font-serif text-[clamp(1.65rem,4.5vw,3.75rem)] leading-tight tracking-tight text-[#252020]"

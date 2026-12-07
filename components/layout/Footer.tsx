@@ -15,6 +15,7 @@ import {
   FaInstagram,
   FaLinkedinIn,
   FaTwitter,
+  FaYoutube,
 } from "react-icons/fa";
 
 import { footerData } from "@/data/home/footer";
@@ -93,6 +94,11 @@ const socialItems = [
     name: "Instagram",
     href: footerData.socialLinks.instagram,
     Icon: FaInstagram,
+  },
+  {
+    name: "YouTube",
+    href: footerData.socialLinks.youtube,
+    Icon: FaYoutube,
   },
   {
     name: "LinkedIn",

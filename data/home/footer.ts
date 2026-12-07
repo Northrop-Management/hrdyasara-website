@@ -110,6 +110,7 @@ export const footerData = {
   socialLinks: {
     facebook: "https://www.facebook.com/hrdyasarango",
     instagram: "https://www.instagram.com/hrdyasara/",
+    youtube: "https://www.youtube.com/@hrdyasarafoundation",
     linkedin: "https://www.linkedin.com/in/hrdya-sara-foundation-aa4637207/",
     twitter: "https://x.com/hrdyasara",
   },

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Music2 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { pehchaanData } from "@/data/initiatives/pehchan/page";
+import PehchaanVideoButton from "./PehchaanVideoButton";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -109,20 +110,11 @@ export default function PehchaanVijayStory() {
             {story.paragraphs[0]}
           </p>
 
-          <div className="relative mt-4 aspect-[2.4] min-h-[132px] overflow-hidden rounded-[18px] bg-[#171310] shadow-[0_14px_32px_rgba(42,27,19,0.18)] sm:mt-6 sm:min-h-[150px]">
-            <video
-              controls
-              preload="metadata"
-              aria-label={story.videoLabel}
-              className="h-full w-full object-cover"
-            >
-              <source
-                src={story.videoSrc}
-                type="video/mp4"
-              />
-              {story.videoFallback}
-            </video>
-          </div>
+          <PehchaanVideoButton
+            href={story.videoHref}
+            label={story.videoLabel}
+            className="mt-4 sm:mt-6"
+          />
         </motion.div>
       </div>
 

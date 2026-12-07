@@ -111,8 +111,8 @@ export const contactUsData = {
     submitNote: "You will receive a confirmation email shortly after submitting.",
   },
   image: {
-    src: "/connect/contact-us/hrdyasara-community-event-banner.webp",
-    alt: "HrdyaSara Foundation display banner at a community event",
+    src: "/connect/contact-us/contact-us-banner.webp",
+    alt: "Sara and her mother smiling together — HrdyaSara Foundation",
   },
   location: {
     heading: "Our Location",
@@ -132,8 +132,5 @@ export const contactUsData = {
     qrPlaceholder: "Contact us for donation details",
     contactLabel: "Email us",
     contactHref: "mailto:contact@hrdyasara.org?subject=Donation%20enquiry",
-  },
-  quote: {
-    text: "In the near future, the HrdyaSara Foundation will launch an online portal on our website to showcase and sell products crafted by our community. Additionally, we will feature and promote the work of specially-abled weavers from across the country on this platform.",
   },
 };

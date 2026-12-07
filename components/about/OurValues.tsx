@@ -179,11 +179,6 @@ export default function OurValues() {
           transition={{ duration: reduceMotion ? 0 : 0.7 }}
           className="mb-6 text-center sm:mb-12 lg:mb-16"
         >
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-[#F7E9DE] px-4 py-1.5 text-[11px] font-bold tracking-[0.18em] text-[#A44440] sm:hidden">
-            <Heart size={14} fill="currentColor" />
-            OUR VALUES
-          </div>
-
           {/* Heart decoration */}
           <div className="mb-5 hidden items-center justify-center gap-5 sm:flex">
             <span className="h-[2px] w-20 bg-gradient-to-r from-transparent to-[#D23C4D]" />

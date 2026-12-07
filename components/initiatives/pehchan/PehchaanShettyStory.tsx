@@ -2,18 +2,17 @@
 
 import Image from "next/image";
 import {
-  ArrowRight,
+  Award,
   Palette,
-  Play,
   ShieldCheck,
-  Sparkles,
   Star,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { pehchaanData } from "@/data/initiatives/pehchan/page";
+import PehchaanVideoButton from "./PehchaanVideoButton";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const traitIcons = [Palette, Sparkles, Star, ShieldCheck] as const;
+const traitIcons = [Palette, Award, Star, ShieldCheck] as const;
 
 export default function PehchaanShettyStory() {
   const reduceMotion = useReducedMotion();
@@ -58,18 +57,11 @@ export default function PehchaanShettyStory() {
             {story.paragraphs[0]}
           </p>
 
-          <a
-            href={pehchaanData.media.defaultVideoHref}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full bg-[#D23C4D] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_10px_24px_rgba(151,45,48,0.2)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D23C4D] sm:mt-6 sm:gap-3 sm:px-8 sm:py-3 sm:text-base"
-          >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#D23C4D] sm:h-7 sm:w-7">
-              <Play aria-hidden="true" size={14} fill="currentColor" />
-            </span>
-            {story.videoLabel}
-            <ArrowRight aria-hidden="true" size={20} />
-          </a>
+          <PehchaanVideoButton
+            href={story.videoHref}
+            label={story.videoLabel}
+            className="mt-4 sm:mt-6"
+          />
 
           <div className="mt-4 flex flex-wrap gap-2 sm:mt-6 sm:gap-3">
             {story.traits.map((label, index) => {
@@ -122,7 +114,7 @@ export default function PehchaanShettyStory() {
             />
           </div>
           <div className="absolute -bottom-1 right-0 z-10 flex h-16 w-16 items-center justify-center rounded-full border-[5px] border-white bg-[#F9EFEB] text-[#D23C4D] shadow-[0_8px_24px_rgba(62,34,28,0.14)] sm:h-[72px] sm:w-[72px]">
-            <Sparkles aria-hidden="true" size={31} strokeWidth={1.8} />
+            <Award aria-hidden="true" size={31} strokeWidth={1.8} />
           </div>
           <span
             aria-hidden="true"

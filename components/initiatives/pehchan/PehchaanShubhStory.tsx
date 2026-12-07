@@ -2,17 +2,16 @@
 
 import Image from "next/image";
 import {
-  ArrowRight,
   Bike,
   ChefHat,
   Footprints,
   Music2,
   Palette,
-  Play,
   Star,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { pehchaanData } from "@/data/initiatives/pehchan/page";
+import PehchaanVideoButton from "./PehchaanVideoButton";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const activityIcons = [
@@ -31,7 +30,7 @@ export default function PehchaanShubhStory() {
   return (
     <section
       aria-labelledby="shubh-story-heading"
-      className="relative isolate overflow-hidden bg-white px-4 py-8 sm:px-8 sm:py-14 lg:px-14 lg:py-16"
+      className="relative isolate overflow-hidden border-y border-[#F6EAE1]/80 bg-[#FFFBF8] px-4 py-8 sm:px-8 sm:py-14 lg:px-14 lg:py-16"
     >
       <div className="relative mx-auto grid w-full max-w-[1180px] items-center gap-6 sm:gap-10 lg:grid-cols-[1.1fr_0.9fr] xl:gap-12">
         <motion.div
@@ -87,16 +86,11 @@ export default function PehchaanShubhStory() {
             })}
           </div>
 
-          <a
-            href={pehchaanData.media.defaultVideoHref}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full bg-[#D23C4D] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_10px_24px_rgba(151,45,48,0.2)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D23C4D] sm:mt-7 sm:gap-3 sm:px-8 sm:py-3 sm:text-base"
-          >
-            <Play aria-hidden="true" size={18} fill="currentColor" />
-            {story.videoLabel}
-            <ArrowRight aria-hidden="true" size={20} />
-          </a>
+          <PehchaanVideoButton
+            href={story.videoHref}
+            label={story.videoLabel}
+            className="mt-4 sm:mt-7"
+          />
         </motion.div>
 
         <motion.div
