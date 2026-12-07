@@ -11,17 +11,14 @@ import {
   type FormEvent,
 } from "react";
 import {
-  ArrowLeft,
+  CalendarCheck2,
+  CalendarClock,
   CalendarDays,
   CheckCircle2,
   Clock,
   ExternalLink,
-  Eye,
-  EyeOff,
   Globe,
-  LockKeyhole,
   LogOut,
-  Mail,
   MapPin,
   Menu,
   PanelLeftClose,
@@ -37,6 +34,7 @@ import {
   type CalendarEvent,
   type EventCategory,
 } from "@/types/event";
+import AdminSignIn from "./AdminSignIn";
 
 type AdminProfile = {
   email: string;
@@ -97,7 +95,6 @@ export default function AdminDashboard() {
   const [admin, setAdmin] = useState<AdminProfile | null>(null);
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState("");
   const [loggingIn, setLoggingIn] = useState(false);
 
@@ -364,221 +361,120 @@ export default function AdminDashboard() {
 
   if (checkingSession) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FAF7F4]">
-        <div className="flex items-center gap-3 text-sm text-[#6E625C]">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-[#A70F24]" />
-          Loading workspace…
+      <div className="flex min-h-screen items-center justify-center bg-[radial-gradient(ellipse_at_top_left,#FFF1E3_0%,#FFF9F5_50%,#FCECE8_100%)]">
+        <div className="flex items-center gap-3 text-sm font-medium text-[#6E625C]">
+          <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#C71931]" />
+          Loading…
         </div>
       </div>
     );
   }
 
-  /* ── UNAUTHENTICATED: REFINED ADMIN SIGN-IN WORKSPACE ── */
   if (!admin) {
     return (
-      <div className="grid min-h-screen bg-[#FAF7F4] lg:grid-cols-[420px_1fr]">
-        {/* Brand Rail */}
-        <aside className="hidden flex-col justify-between bg-[#1F1F23] p-10 text-white lg:flex">
-          <div>
-            <Link
-              href="/"
-              className="inline-flex items-center rounded-xl bg-white px-3.5 py-2"
-            >
-              <Image
-                src="/shared/logo/hrdyasara-foundation-heart-logo.webp"
-                alt="HrdyaSara Foundation"
-                width={150}
-                height={44}
-                loading="eager"
-                className="h-7 w-auto object-contain"
-              />
-            </Link>
-
-            <div className="mt-14">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F0900B]">
-                Internal Console
-              </p>
-              <h2 className="mt-3 font-serif text-3xl font-semibold leading-snug text-white">
-                HrdyaSara Foundation Administration
-              </h2>
-              <p className="mt-3 text-sm leading-6 text-white/65">
-                Centralized workspace for publishing foundation events and
-                managing schedules across the live website.
-              </p>
-            </div>
-          </div>
-
-          <div className="border-t border-white/10 pt-5 text-xs text-white/45">
-            HrdyaSara Foundation · New Delhi
-          </div>
-        </aside>
-
-        {/* Sign-In Panel */}
-        <div className="flex flex-col justify-between px-6 py-8 sm:px-12">
-          <div className="flex items-center justify-between">
-            <Link href="/" className="lg:hidden">
-              <Image
-                src="/shared/logo/hrdyasara-foundation-heart-logo.webp"
-                alt="HrdyaSara Foundation"
-                width={145}
-                height={42}
-                loading="eager"
-                className="h-8 w-auto object-contain"
-              />
-            </Link>
-            <Link
-              href="/"
-              className="ml-auto inline-flex items-center gap-1.5 text-xs font-semibold text-[#6A5E58] transition hover:text-[#A70F24]"
-            >
-              <ArrowLeft aria-hidden="true" size={14} />
-              Return to website
-            </Link>
-          </div>
-
-          <div className="mx-auto w-full max-w-[380px] py-12">
-            <h1 className="font-serif text-3xl font-semibold tracking-[-0.02em] text-[#1F1C1B]">
-              Sign in
-            </h1>
-            <p className="mt-1.5 text-sm text-[#6E625C]">
-              Enter your administrator credentials to continue.
-            </p>
-
-            <form onSubmit={handleLogin} className="mt-7 space-y-4">
-              <div>
-                <label
-                  htmlFor="admin-email"
-                  className="mb-1.5 block text-xs font-semibold text-[#3A322E]"
-                >
-                  Email address
-                </label>
-                <div className="relative">
-                  <Mail
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9B8F89]"
-                  />
-                  <input
-                    id="admin-email"
-                    type="email"
-                    autoComplete="username"
-                    required
-                    value={loginEmail}
-                    onChange={(e) => setLoginEmail(e.target.value)}
-                    placeholder="admin@hrdyasarafoundation.org"
-                    className="h-11 w-full rounded-lg border border-[#DDD3CC] bg-white pl-9 pr-3 text-sm text-[#1F1C1B] outline-none transition placeholder:text-[#A39892] focus:border-[#A70F24] focus:ring-2 focus:ring-[#A70F24]/12"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="admin-password"
-                  className="mb-1.5 block text-xs font-semibold text-[#3A322E]"
-                >
-                  Password
-                </label>
-                <div className="relative">
-                  <LockKeyhole
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9B8F89]"
-                  />
-                  <input
-                    id="admin-password"
-                    type={showPassword ? "text" : "password"}
-                    autoComplete="current-password"
-                    required
-                    value={loginPassword}
-                    onChange={(e) => setLoginPassword(e.target.value)}
-                    placeholder="••••••••"
-                    className="h-11 w-full rounded-lg border border-[#DDD3CC] bg-white pl-9 pr-10 text-sm text-[#1F1C1B] outline-none transition placeholder:text-[#A39892] focus:border-[#A70F24] focus:ring-2 focus:ring-[#A70F24]/12"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((prev) => !prev)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-[#7B6E68] transition hover:bg-[#F5ECE6] hover:text-[#1F1C1B]"
-                  >
-                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                  </button>
-                </div>
-              </div>
-
-              {loginError && (
-                <p
-                  role="alert"
-                  className="rounded-lg border border-[#F3C5CA] bg-[#FFF2F3] px-3.5 py-2.5 text-xs font-medium text-[#A70F24]"
-                >
-                  {loginError}
-                </p>
-              )}
-
-              <button
-                type="submit"
-                disabled={loggingIn}
-                className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-[#A70F24] px-4 text-sm font-semibold text-white shadow-xs transition hover:bg-[#8E0C1E] disabled:opacity-60"
-              >
-                {loggingIn ? "Signing in…" : "Sign in"}
-              </button>
-            </form>
-          </div>
-
-          <div className="text-center text-xs text-[#9A8E88] lg:text-left">
-            Protected administration area · Authorized staff only
-          </div>
-        </div>
-      </div>
+      <AdminSignIn
+        email={loginEmail}
+        password={loginPassword}
+        error={loginError}
+        loading={loggingIn}
+        onEmailChange={setLoginEmail}
+        onPasswordChange={setLoginPassword}
+        onSubmit={handleLogin}
+      />
     );
   }
 
-  /* ── AUTHENTICATED: PROFESSIONAL ADMIN CONSOLE WITH SIDEBAR & SLIDE-OVER ── */
+  /* ── AUTHENTICATED: HRDYASARA-THEMED ADMIN PORTAL ── */
   const initials = getInitials(admin.name, admin.email);
 
   return (
-    <div className="flex min-h-screen bg-[#FAF7F4] text-[#1F1C1B]">
+    <div className="relative flex min-h-screen bg-[radial-gradient(ellipse_at_top_right,#FFF1E3_0%,#FFF9F5_48%,#FCEFE9_100%)] text-[#1F1C1B]">
+      {/* Subtle ambient background glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed -right-24 -top-24 z-0 h-80 w-80 rounded-full bg-[#F0900B]/[0.09] blur-[100px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed -bottom-24 right-[18%] z-0 h-72 w-72 rounded-full bg-[#D23C4D]/[0.07] blur-[100px]"
+      />
+
       {/* Mobile Sidebar Backdrop */}
       {sidebarOpen && (
         <div
           aria-hidden="true"
           onClick={() => setSidebarOpen(false)}
-          className="fixed inset-0 z-40 bg-black/45 backdrop-blur-[1px] lg:hidden"
+          className="fixed inset-0 z-40 bg-[#2B0C10]/45 backdrop-blur-[1px] lg:hidden"
         />
       )}
 
-      {/* Collapsible Left Admin Sidebar */}
+      {/* Collapsible Left Admin Sidebar (Clean HrdyaSara Crimson Red) */}
       <aside
         aria-label="Admin sidebar"
-        className={`fixed inset-y-0 left-0 z-50 flex w-[256px] shrink-0 flex-col bg-[#1F1F23] text-white transition-[width,transform] duration-200 ease-out lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${sidebarOpen ? "translate-x-0" : "-translate-x-full"
-          } ${sidebarCollapsed ? "lg:w-[76px]" : "lg:w-[256px]"}`}
+        className={`fixed inset-y-0 left-0 z-50 flex w-[264px] shrink-0 flex-col overflow-hidden bg-gradient-to-b from-[#D22B42] via-[#C12036] to-[#A3162A] text-white shadow-[4px_0_28px_rgba(163,22,42,0.18)] transition-[width,transform] duration-200 ease-out lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
+          sidebarOpen ? "translate-x-0" : "-translate-x-full"
+        } ${sidebarCollapsed ? "lg:w-[80px]" : "lg:w-[264px]"}`}
       >
+        {/* Subtle decorative ring & botanical leaf inside sidebar */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-16 -right-16 h-48 w-48 rounded-full border-[18px] border-white/[0.07]"
+        />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 64 64"
+          fill="none"
+          className="pointer-events-none absolute bottom-24 right-3 h-16 w-16 -rotate-12 text-[#FFD49E]/[0.14]"
+        >
+          <path
+            d="M10 50C12 28 28 11 54 10C52 35 36 52 10 50Z"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M11 52C22 39 33 29 48 18M27 37l-1.5-11.5M34 32l11.5 1.5"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+
         {/* Brand Header */}
         <div
-          className={`flex h-16 items-center border-b border-white/10 ${sidebarCollapsed
-              ? "justify-between px-5 lg:justify-center lg:px-3"
-              : "justify-between px-5"
-            }`}
+          className={`relative z-10 flex h-[88px] items-center border-b border-white/15 ${
+            sidebarCollapsed
+              ? "justify-between px-4 lg:justify-center lg:px-3"
+              : "justify-between gap-2 px-4"
+          }`}
         >
           <Link
             href="/admin"
             title="HrdyaSara Foundation Admin"
-            className={`inline-flex items-center rounded-lg bg-white transition ${sidebarCollapsed
-                ? "px-2.5 py-1.5 lg:h-10 lg:w-10 lg:justify-center lg:p-0"
-                : "px-2.5 py-1.5"
-              }`}
+            className={`inline-flex items-center rounded-2xl bg-white shadow-sm transition hover:brightness-95 ${
+              sidebarCollapsed
+                ? "px-3 py-2 lg:h-11 lg:w-11 lg:justify-center lg:p-0"
+                : "w-full justify-center px-3.5 py-3"
+            }`}
           >
             <Image
-              src="/shared/logo/hrdyasara-foundation-heart-logo.webp"
+              src="/shared/logo/hrdyasara-logo-compact.webp"
               alt="HrdyaSara Foundation"
-              width={126}
-              height={38}
+              width={1086}
+              height={126}
               loading="eager"
-              className={`h-6 w-auto object-contain ${sidebarCollapsed ? "lg:hidden" : ""
-                }`}
+              className={`h-auto w-[198px] max-w-full object-contain ${
+                sidebarCollapsed ? "lg:hidden" : ""
+              }`}
             />
             {sidebarCollapsed && (
               <span
                 aria-hidden="true"
                 className="hidden font-serif text-base font-bold tracking-tight lg:inline-flex"
               >
-                <span className="text-[#A70F24]">H</span>
+                <span className="text-[#C91F36]">H</span>
                 <span className="text-[#F0900B]">S</span>
               </span>
             )}
@@ -587,7 +483,7 @@ export default function AdminDashboard() {
             type="button"
             onClick={() => setSidebarOpen(false)}
             aria-label="Close sidebar"
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-white/70 hover:bg-white/10 hover:text-white lg:hidden"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-white/80 hover:bg-white/15 hover:text-white lg:hidden"
           >
             <X size={18} />
           </button>
@@ -596,39 +492,48 @@ export default function AdminDashboard() {
         {/* Navigation Links */}
         <nav
           aria-label="Admin navigation"
-          className="flex-1 space-y-6 overflow-y-auto px-3 py-5"
+          className="relative z-10 flex-1 space-y-6 overflow-y-auto px-3 py-5"
         >
           <div>
             <p
-              className={`px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/40 ${sidebarCollapsed ? "lg:hidden" : ""
-                }`}
+              className={`px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FFE0B5]/70 ${
+                sidebarCollapsed ? "lg:hidden" : ""
+              }`}
             >
               Manage
             </p>
-            <div className={sidebarCollapsed ? "mt-2 space-y-1 lg:mt-0" : "mt-2 space-y-1"}>
+            <div
+              className={
+                sidebarCollapsed ? "mt-2 space-y-1 lg:mt-0" : "mt-2 space-y-1"
+              }
+            >
               <button
                 type="button"
                 onClick={() => setSidebarOpen(false)}
                 title={`Calendar Events (${counts.all})`}
                 aria-label={`Calendar Events (${counts.all})`}
-                className={`relative flex w-full items-center gap-3 rounded-lg bg-white/10 px-3 py-2.5 text-sm font-medium text-white transition ${sidebarCollapsed ? "lg:justify-center lg:px-0" : ""
-                  }`}
+                className={`relative flex w-full items-center gap-3 rounded-xl bg-white/15 px-3 py-2.5 text-sm font-semibold text-white shadow-xs backdrop-blur-xs transition hover:bg-white/20 ${
+                  sidebarCollapsed ? "lg:justify-center lg:px-0" : ""
+                }`}
               >
                 <span
                   aria-hidden="true"
-                  className="absolute inset-y-1.5 left-0 w-[3px] rounded-r-full bg-[#F0900B]"
+                  className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-[#FFD08A]"
                 />
                 <CalendarDays
                   size={17}
                   aria-hidden="true"
-                  className="shrink-0 text-[#F0900B]"
+                  className="shrink-0 text-[#FFD08A]"
                 />
-                <span className={sidebarCollapsed ? "truncate lg:hidden" : "truncate"}>
+                <span
+                  className={sidebarCollapsed ? "truncate lg:hidden" : "truncate"}
+                >
                   Calendar Events
                 </span>
                 <span
-                  className={`ml-auto rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-white/80 ${sidebarCollapsed ? "lg:hidden" : ""
-                    }`}
+                  className={`ml-auto rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-bold text-white ${
+                    sidebarCollapsed ? "lg:hidden" : ""
+                  }`}
                 >
                   {counts.all}
                 </span>
@@ -638,27 +543,37 @@ export default function AdminDashboard() {
 
           <div
             className={
-              sidebarCollapsed ? "lg:border-t lg:border-white/10 lg:pt-4" : ""
+              sidebarCollapsed ? "lg:border-t lg:border-white/15 lg:pt-4" : ""
             }
           >
             <p
-              className={`px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/40 ${sidebarCollapsed ? "lg:hidden" : ""
-                }`}
+              className={`px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FFE0B5]/70 ${
+                sidebarCollapsed ? "lg:hidden" : ""
+              }`}
             >
               Public Site
             </p>
-            <div className={sidebarCollapsed ? "mt-2 space-y-1 lg:mt-0" : "mt-2 space-y-1"}>
+            <div
+              className={
+                sidebarCollapsed ? "mt-2 space-y-1 lg:mt-0" : "mt-2 space-y-1"
+              }
+            >
               <Link
                 href="/events"
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Live Calendar"
                 aria-label="Live Calendar"
-                className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm text-white/70 transition hover:bg-white/8 hover:text-white ${sidebarCollapsed ? "lg:justify-center lg:px-0 lg:py-2.5" : ""
-                  }`}
+                className={`flex items-center justify-between rounded-xl px-3 py-2 text-sm text-[#FFF1E6]/85 transition hover:bg-white/12 hover:text-white ${
+                  sidebarCollapsed ? "lg:justify-center lg:px-0 lg:py-2.5" : ""
+                }`}
               >
                 <span className="inline-flex items-center gap-3">
-                  <CalendarDays size={16} aria-hidden="true" className="shrink-0" />
+                  <CalendarDays
+                    size={16}
+                    aria-hidden="true"
+                    className="shrink-0"
+                  />
                   <span className={sidebarCollapsed ? "lg:hidden" : ""}>
                     Live Calendar
                   </span>
@@ -666,7 +581,7 @@ export default function AdminDashboard() {
                 <ExternalLink
                   size={13}
                   aria-hidden="true"
-                  className={`opacity-60 ${sidebarCollapsed ? "lg:hidden" : ""}`}
+                  className={`opacity-70 ${sidebarCollapsed ? "lg:hidden" : ""}`}
                 />
               </Link>
               <Link
@@ -675,8 +590,9 @@ export default function AdminDashboard() {
                 rel="noopener noreferrer"
                 title="Main Website"
                 aria-label="Main Website"
-                className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm text-white/70 transition hover:bg-white/8 hover:text-white ${sidebarCollapsed ? "lg:justify-center lg:px-0 lg:py-2.5" : ""
-                  }`}
+                className={`flex items-center justify-between rounded-xl px-3 py-2 text-sm text-[#FFF1E6]/85 transition hover:bg-white/12 hover:text-white ${
+                  sidebarCollapsed ? "lg:justify-center lg:px-0 lg:py-2.5" : ""
+                }`}
               >
                 <span className="inline-flex items-center gap-3">
                   <Globe size={16} aria-hidden="true" className="shrink-0" />
@@ -687,7 +603,7 @@ export default function AdminDashboard() {
                 <ExternalLink
                   size={13}
                   aria-hidden="true"
-                  className={`opacity-60 ${sidebarCollapsed ? "lg:hidden" : ""}`}
+                  className={`opacity-70 ${sidebarCollapsed ? "lg:hidden" : ""}`}
                 />
               </Link>
             </div>
@@ -696,22 +612,30 @@ export default function AdminDashboard() {
 
         {/* Signed-in Admin Footer */}
         <div
-          className={`border-t border-white/10 ${sidebarCollapsed ? "p-4 lg:flex lg:flex-col lg:items-center lg:px-3" : "p-4"
-            }`}
+          className={`relative z-10 border-t border-white/15 bg-black/10 ${
+            sidebarCollapsed
+              ? "p-4 lg:flex lg:flex-col lg:items-center lg:px-3"
+              : "p-4"
+          }`}
         >
           <div
             title={`${admin.name} (${admin.email})`}
-            className={`flex items-center gap-3 ${sidebarCollapsed ? "lg:justify-center" : ""
-              }`}
+            className={`flex items-center gap-3 ${
+              sidebarCollapsed ? "lg:justify-center" : ""
+            }`}
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#A70F24] text-xs font-bold text-white">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/20 text-xs font-bold text-white ring-1 ring-white/25">
               {initials}
             </span>
-            <div className={`min-w-0 flex-1 ${sidebarCollapsed ? "lg:hidden" : ""}`}>
+            <div
+              className={`min-w-0 flex-1 ${sidebarCollapsed ? "lg:hidden" : ""}`}
+            >
               <p className="truncate text-xs font-semibold text-white">
                 {admin.name}
               </p>
-              <p className="truncate text-[11px] text-white/55">{admin.email}</p>
+              <p className="truncate text-[11px] text-[#FFE6D4]/75">
+                {admin.email}
+              </p>
             </div>
           </div>
           <button
@@ -719,8 +643,9 @@ export default function AdminDashboard() {
             onClick={handleLogout}
             title="Sign out"
             aria-label="Sign out"
-            className={`mt-3 flex items-center justify-center gap-2 rounded-lg border border-white/12 bg-white/5 px-3 py-2 text-xs font-medium text-white/80 transition hover:bg-white/12 hover:text-white ${sidebarCollapsed ? "w-full lg:h-9 lg:w-9 lg:p-0" : "w-full"
-              }`}
+            className={`mt-3 flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/20 ${
+              sidebarCollapsed ? "w-full lg:h-9 lg:w-9 lg:p-0" : "w-full"
+            }`}
           >
             <LogOut size={14} aria-hidden="true" className="shrink-0" />
             <span className={sidebarCollapsed ? "lg:hidden" : ""}>Sign out</span>
@@ -729,25 +654,27 @@ export default function AdminDashboard() {
       </aside>
 
       {/* Workspace Column */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
         {/* Top Workspace Header */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#EAE0D8] bg-white px-4 sm:px-7">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#F2DDD0] bg-white/85 px-4 shadow-[0_2px_12px_rgba(115,38,34,0.04)] backdrop-blur-md sm:px-7">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open menu"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5DAD2] text-[#3A322E] transition hover:bg-[#FAF7F4] lg:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#ECD8CB] bg-white text-[#5A3A34] transition hover:border-[#D23C4D]/40 hover:bg-[#FFF5EE] hover:text-[#A70F24] lg:hidden"
             >
               <Menu size={18} />
             </button>
             <button
               type="button"
               onClick={() => setSidebarCollapsed((prev) => !prev)}
-              aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+              aria-label={
+                sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"
+              }
               aria-expanded={!sidebarCollapsed}
               title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-              className="hidden h-9 w-9 items-center justify-center rounded-lg border border-[#E5DAD2] text-[#3A322E] transition hover:border-[#D5C6BC] hover:bg-[#FAF7F4] hover:text-[#A70F24] lg:flex"
+              className="hidden h-9 w-9 items-center justify-center rounded-xl border border-[#ECD8CB] bg-white text-[#5A3A34] transition hover:border-[#D23C4D]/40 hover:bg-[#FFF5EE] hover:text-[#A70F24] lg:flex"
             >
               {sidebarCollapsed ? (
                 <PanelLeftOpen size={18} />
@@ -755,8 +682,8 @@ export default function AdminDashboard() {
                 <PanelLeftClose size={18} />
               )}
             </button>
-            <div>
-              <h1 className="font-serif text-xl font-semibold leading-tight text-[#1F1C1B] sm:text-2xl">
+            <div className="flex items-center gap-2.5">
+              <h1 className="font-serif text-xl font-bold leading-tight text-[#7D101A] sm:text-2xl">
                 Calendar Events
               </h1>
             </div>
@@ -765,7 +692,7 @@ export default function AdminDashboard() {
           <button
             type="button"
             onClick={openCreateDrawer}
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#A70F24] px-4 text-xs font-semibold text-white shadow-xs transition hover:bg-[#8E0C1E] sm:text-sm"
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-gradient-to-r from-[#D92339] to-[#B7182D] px-4 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(201,31,54,0.24)] transition hover:-translate-y-0.5 hover:brightness-105 sm:px-5 sm:text-sm"
           >
             <Plus size={16} aria-hidden="true" />
             New Event
@@ -774,11 +701,68 @@ export default function AdminDashboard() {
 
         {/* Main Workspace Canvas */}
         <div className="mx-auto w-full max-w-[1160px] flex-1 px-4 py-6 sm:px-7 lg:py-8">
+          {/* Interactive Summary Cards */}
+          <div className="mb-6 grid grid-cols-3 gap-3 sm:gap-4">
+            {(
+              [
+                {
+                  id: "all",
+                  label: "Total Events",
+                  count: counts.all,
+                  Icon: CalendarDays,
+                  iconBg: "bg-[#FFF0E5] text-[#C74A24]",
+                },
+                {
+                  id: "upcoming",
+                  label: "Upcoming",
+                  count: counts.upcoming,
+                  Icon: CalendarClock,
+                  iconBg: "bg-[#FDECEF] text-[#B8152B]",
+                },
+                {
+                  id: "past",
+                  label: "Completed",
+                  count: counts.past,
+                  Icon: CalendarCheck2,
+                  iconBg: "bg-[#F5EFEA] text-[#7A5E54]",
+                },
+              ] as const
+            ).map(({ id, label, count, Icon, iconBg }) => {
+              const active = timeFilter === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setTimeFilter(id)}
+                  className={`group flex items-center gap-3 rounded-[20px] border bg-white/95 p-3.5 text-left transition-all duration-200 sm:gap-4 sm:p-4.5 ${
+                    active
+                      ? "border-[#D23C4D]/55 shadow-[0_10px_24px_rgba(184,21,43,0.1)] ring-2 ring-[#D23C4D]/12"
+                      : "border-[#F2DDD0] shadow-[0_4px_14px_rgba(115,38,34,0.04)] hover:-translate-y-0.5 hover:border-[#E6B8A2]"
+                  }`}
+                >
+                  <span
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 sm:h-11 sm:w-11 ${iconBg}`}
+                  >
+                    <Icon size={20} aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-[11px] font-semibold text-[#7A6860] sm:text-xs">
+                      {label}
+                    </p>
+                    <p className="mt-0.5 font-serif text-xl font-bold leading-none text-[#252020] sm:text-2xl">
+                      {count}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
           {/* Status Notifications */}
           {toast && (
             <div
               role="status"
-              className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-3 text-xs font-medium text-[#166534]"
+              className="mb-5 flex items-center justify-between gap-3 rounded-2xl border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-3 text-xs font-medium text-[#166534] shadow-xs"
             >
               <span className="inline-flex items-center gap-2">
                 <CheckCircle2 size={16} aria-hidden="true" />
@@ -797,7 +781,7 @@ export default function AdminDashboard() {
           {errorMessage && !drawerOpen && (
             <div
               role="alert"
-              className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-[#F3C5CA] bg-[#FFF2F3] px-4 py-3 text-xs font-medium text-[#A70F24]"
+              className="mb-5 flex items-center justify-between gap-3 rounded-2xl border border-[#F3C5CA] bg-[#FFF2F3] px-4 py-3 text-xs font-medium text-[#A70F24] shadow-xs"
             >
               <span>{errorMessage}</span>
               <button
@@ -812,11 +796,11 @@ export default function AdminDashboard() {
           )}
 
           {/* Filter & Search Toolbar */}
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-3 rounded-[20px] border border-[#F2DDD0] bg-white/90 p-3 shadow-[0_6px_20px_rgba(115,38,34,0.05)] backdrop-blur-sm sm:flex-row sm:items-center sm:px-4">
             <div
               role="tablist"
               aria-label="Filter events by time"
-              className="inline-flex w-fit rounded-lg border border-[#E6DCD4] bg-white p-1"
+              className="inline-flex w-fit rounded-xl border border-[#F2E2D7] bg-[#FFF8F3] p-1"
             >
               {(
                 [
@@ -831,17 +815,19 @@ export default function AdminDashboard() {
                   role="tab"
                   aria-selected={timeFilter === tab.id}
                   onClick={() => setTimeFilter(tab.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${timeFilter === tab.id
-                      ? "bg-[#242428] text-white"
-                      : "text-[#6A5E58] hover:text-[#1F1C1B]"
-                    }`}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                    timeFilter === tab.id
+                      ? "bg-gradient-to-r from-[#D92339] to-[#B7182D] text-white shadow-xs"
+                      : "text-[#6A5A52] hover:text-[#B7182D]"
+                  }`}
                 >
                   {tab.label}
                   <span
-                    className={`rounded px-1.5 py-0.5 text-[10px] ${timeFilter === tab.id
-                        ? "bg-white/15 text-[#F0900B]"
-                        : "bg-[#F4EDE8] text-[#7D706A]"
-                      }`}
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] ${
+                      timeFilter === tab.id
+                        ? "bg-white/20 text-white"
+                        : "bg-[#F4E4D8] text-[#7D665C]"
+                    }`}
                   >
                     {tab.count}
                   </span>
@@ -854,7 +840,7 @@ export default function AdminDashboard() {
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
                 aria-label="Filter by category"
-                className="h-10 rounded-lg border border-[#E6DCD4] bg-white px-3 text-xs font-medium text-[#3A322E] outline-none focus:border-[#A70F24]"
+                className="h-10 rounded-xl border border-[#E9D7CB] bg-[#FFFDFA] px-3 text-xs font-medium text-[#3A322E] outline-none transition focus:border-[#C71931] focus:bg-white focus:ring-4 focus:ring-[#D23C4D]/12"
               >
                 <option value="all">All categories</option>
                 {EVENT_CATEGORIES.map((cat) => (
@@ -864,8 +850,12 @@ export default function AdminDashboard() {
                 ))}
               </select>
 
-              <label className="flex h-10 items-center gap-2 rounded-lg border border-[#E6DCD4] bg-white px-3 text-xs focus-within:border-[#A70F24]">
-                <Search size={14} aria-hidden="true" className="text-[#9B8F89]" />
+              <label className="flex h-10 items-center gap-2 rounded-xl border border-[#E9D7CB] bg-[#FFFDFA] px-3 text-xs transition focus-within:border-[#C71931] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#D23C4D]/12">
+                <Search
+                  size={14}
+                  aria-hidden="true"
+                  className="text-[#9B8D86]"
+                />
                 <input
                   type="search"
                   value={searchQuery}
@@ -879,40 +869,47 @@ export default function AdminDashboard() {
           </div>
 
           {/* Structured Events Table */}
-          <div className="mt-5 overflow-hidden rounded-xl border border-[#EAE0D8] bg-white shadow-[0_2px_10px_rgba(31,28,27,0.03)]">
+          <div className="mt-5 overflow-hidden rounded-[22px] border border-[#F2DDD0] bg-white/95 shadow-[0_10px_30px_rgba(115,38,34,0.06)]">
             {loadingEvents ? (
-              <div className="py-16 text-center text-sm text-[#7A6E68]">
+              <div className="flex items-center justify-center gap-2.5 py-16 text-sm text-[#7A6E68]">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-[#C71931]" />
                 Loading events…
               </div>
             ) : filteredEvents.length === 0 ? (
               <div className="px-6 py-16 text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#FAF3EE] text-[#A70F24]">
-                  <CalendarDays size={22} aria-hidden="true" />
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FFF0E5] text-[#B8152B]">
+                  <CalendarDays size={24} aria-hidden="true" />
                 </div>
-                <h2 className="mt-4 text-sm font-bold text-[#1F1C1B]">
-                  {searchQuery || categoryFilter !== "all" || timeFilter !== "all"
+                <h2 className="mt-4 font-serif text-lg font-bold text-[#252020]">
+                  {searchQuery ||
+                  categoryFilter !== "all" ||
+                  timeFilter !== "all"
                     ? "No matching events"
                     : "No events scheduled yet"}
                 </h2>
                 <p className="mx-auto mt-1 max-w-sm text-xs leading-5 text-[#7A6E68]">
-                  {searchQuery || categoryFilter !== "all" || timeFilter !== "all"
-                    ? "Adjust your filters or search query to see other events."
-                    : "Create your first event to publish it immediately on the HrdyaSara public calendar."}
+                  {searchQuery ||
+                  categoryFilter !== "all" ||
+                  timeFilter !== "all"
+                    ? "Try clearing or adjusting your active filters."
+                    : "Add your first event to display it on the public calendar."}
                 </p>
-                {!searchQuery && categoryFilter === "all" && timeFilter === "all" && (
-                  <button
-                    type="button"
-                    onClick={openCreateDrawer}
-                    className="mt-5 inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#A70F24] px-4 text-xs font-semibold text-white transition hover:bg-[#8E0C1E]"
-                  >
-                    <Plus size={15} aria-hidden="true" />
-                    New Event
-                  </button>
-                )}
+                {!searchQuery &&
+                  categoryFilter === "all" &&
+                  timeFilter === "all" && (
+                    <button
+                      type="button"
+                      onClick={openCreateDrawer}
+                      className="mt-5 inline-flex h-10 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#D92339] to-[#B7182D] px-5 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(201,31,54,0.22)] transition hover:brightness-105"
+                    >
+                      <Plus size={15} aria-hidden="true" />
+                      New Event
+                    </button>
+                  )}
               </div>
             ) : (
               <>
-                <div className="hidden grid-cols-[120px_minmax(0,1.4fr)_minmax(0,1fr)_130px_110px] items-center gap-4 border-b border-[#EFE6DF] bg-[#FCF9F6] px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-[#857871] md:grid">
+                <div className="hidden grid-cols-[124px_minmax(0,1.4fr)_minmax(0,1fr)_136px_112px] items-center gap-4 border-b border-[#F2E2D7] bg-[#FFF8F2] px-5 py-3.5 text-[11px] font-bold uppercase tracking-wider text-[#9A5342] md:grid">
                   <span>Date</span>
                   <span>Event</span>
                   <span>Time &amp; Venue</span>
@@ -920,7 +917,7 @@ export default function AdminDashboard() {
                   <span className="text-right">Actions</span>
                 </div>
 
-                <ul className="divide-y divide-[#F1E8E2]">
+                <ul className="divide-y divide-[#F6EAE1]">
                   {filteredEvents.map((item) => {
                     const d = formatTableDate(item.date);
                     const categoryLabel =
@@ -931,32 +928,34 @@ export default function AdminDashboard() {
                     return (
                       <li
                         key={item.id}
-                        className="grid grid-cols-1 items-center gap-3 px-5 py-4 transition hover:bg-[#FDFBF9] md:grid-cols-[120px_minmax(0,1.4fr)_minmax(0,1fr)_130px_110px] md:gap-4"
+                        className="grid grid-cols-1 items-center gap-3 px-5 py-4 transition-colors hover:bg-[#FFFBF7] md:grid-cols-[124px_minmax(0,1.4fr)_minmax(0,1fr)_136px_112px] md:gap-4"
                       >
-                        {/* Date */}
+                        {/* Date Badge */}
                         <div className="flex items-center gap-2 md:block">
-                          <span className="text-sm font-bold text-[#1F1C1B]">
-                            {d.primary}
-                          </span>
-                          <span className="text-xs text-[#8A7E77] md:block">
-                            {d.year}
-                          </span>
+                          <div className="inline-flex items-baseline gap-1.5 rounded-xl border border-[#F2DDD0] bg-[#FFF8F2] px-3 py-1.5 md:flex md:w-[92px] md:flex-col md:items-center md:gap-0 md:px-2 md:py-2">
+                            <span className="text-xs font-bold text-[#8D111C] sm:text-[13px]">
+                              {d.primary}
+                            </span>
+                            <span className="text-[11px] font-medium text-[#8A756B]">
+                              {d.year}
+                            </span>
+                          </div>
                         </div>
 
                         {/* Event Title + Description */}
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <p className="truncate text-sm font-semibold text-[#1F1C1B]">
+                            <p className="truncate text-sm font-semibold text-[#252020]">
                               {item.title}
                             </p>
                             {isPast && (
-                              <span className="rounded bg-[#F2ECE8] px-1.5 py-0.5 text-[10px] font-medium text-[#7D706A]">
+                              <span className="rounded-full bg-[#F4ECE7] px-2 py-0.5 text-[10px] font-semibold text-[#7D6C64]">
                                 Past
                               </span>
                             )}
                           </div>
                           {item.description && (
-                            <p className="mt-0.5 line-clamp-1 text-xs text-[#756962]">
+                            <p className="mt-0.5 line-clamp-1 text-xs text-[#6E6059]">
                               {item.description}
                             </p>
                           )}
@@ -969,7 +968,7 @@ export default function AdminDashboard() {
                               <Clock
                                 size={13}
                                 aria-hidden="true"
-                                className="shrink-0 text-[#A3958E]"
+                                className="shrink-0 text-[#D77A3B]"
                               />
                               <span>
                                 {item.startTime}
@@ -977,14 +976,14 @@ export default function AdminDashboard() {
                               </span>
                             </p>
                           ) : (
-                            <p className="text-[#A3958E]">All day</p>
+                            <p className="text-[#9B8B83]">All day</p>
                           )}
                           {item.location && (
                             <p className="flex items-center gap-1.5">
                               <MapPin
                                 size={13}
                                 aria-hidden="true"
-                                className="shrink-0 text-[#A3958E]"
+                                className="shrink-0 text-[#D77A3B]"
                               />
                               <span className="truncate">{item.location}</span>
                             </p>
@@ -993,7 +992,7 @@ export default function AdminDashboard() {
 
                         {/* Category */}
                         <div>
-                          <span className="inline-flex items-center rounded-md border border-[#F0D9CE] bg-[#FFF5EF] px-2.5 py-1 text-[11px] font-semibold text-[#9C2B27]">
+                          <span className="inline-flex items-center rounded-full border border-[#F2D5C5] bg-[#FFF4EC] px-3 py-1 text-[11px] font-semibold text-[#9C2B27]">
                             {categoryLabel}
                           </span>
                         </div>
@@ -1005,14 +1004,14 @@ export default function AdminDashboard() {
                               <button
                                 type="button"
                                 onClick={() => void handleDelete(item.id)}
-                                className="rounded-md bg-[#A70F24] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#8E0C1E]"
+                                className="rounded-full bg-[#B8152B] px-3 py-1 text-[11px] font-semibold text-white transition hover:bg-[#931022]"
                               >
                                 Delete
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setConfirmDeleteId(null)}
-                                className="rounded-md border border-[#E0D6CE] bg-white px-2 py-1 text-[11px] font-medium text-[#5E534D] hover:bg-[#FAF7F4]"
+                                className="rounded-full border border-[#E5D7CE] bg-white px-2.5 py-1 text-[11px] font-medium text-[#5E534D] transition hover:bg-[#FFF8F3]"
                               >
                                 Cancel
                               </button>
@@ -1023,7 +1022,7 @@ export default function AdminDashboard() {
                                 type="button"
                                 onClick={() => openEditDrawer(item)}
                                 aria-label={`Edit ${item.title}`}
-                                className="flex h-8 w-8 items-center justify-center rounded-lg border border-transparent text-[#5E534D] transition hover:border-[#E5DAD2] hover:bg-white hover:text-[#1F1C1B]"
+                                className="flex h-8 w-8 items-center justify-center rounded-xl border border-transparent text-[#6A5A52] transition hover:border-[#ECD8CB] hover:bg-[#FFF5EE] hover:text-[#8D111C]"
                               >
                                 <Pencil size={15} />
                               </button>
@@ -1031,7 +1030,7 @@ export default function AdminDashboard() {
                                 type="button"
                                 onClick={() => setConfirmDeleteId(item.id)}
                                 aria-label={`Delete ${item.title}`}
-                                className="flex h-8 w-8 items-center justify-center rounded-lg border border-transparent text-[#8B6F6A] transition hover:border-[#F3C5CA] hover:bg-[#FFF2F3] hover:text-[#A70F24]"
+                                className="flex h-8 w-8 items-center justify-center rounded-xl border border-transparent text-[#8B6F6A] transition hover:border-[#F3C5CA] hover:bg-[#FFF2F3] hover:text-[#B8152B]"
                               >
                                 <Trash2 size={15} />
                               </button>
@@ -1054,32 +1053,32 @@ export default function AdminDashboard() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="event-drawer-title"
-          className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-[1px]"
+          className="fixed inset-0 z-50 flex justify-end bg-[#2B0C10]/45 backdrop-blur-[2px]"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setDrawerOpen(false);
           }}
         >
           <form
             onSubmit={handleSaveEvent}
-            className="flex h-full w-full max-w-[460px] flex-col bg-white shadow-2xl"
+            className="flex h-full w-full max-w-[460px] flex-col bg-[#FFFDFB] shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-[#EFE6DF] px-6 py-4">
+            <div className="flex items-center justify-between bg-gradient-to-r from-[#C91F36] via-[#D5293F] to-[#B7182D] px-6 py-4.5 text-white">
               <div>
                 <h2
                   id="event-drawer-title"
-                  className="font-serif text-xl font-semibold text-[#1F1C1B]"
+                  className="font-serif text-xl font-bold text-white"
                 >
                   {editingId ? "Edit Event" : "New Calendar Event"}
                 </h2>
-                <p className="text-xs text-[#7A6E68]">
-                  Changes go live immediately on /events.
+                <p className="mt-0.5 text-xs text-[#FFF1E6]/85">
+                  Updates publish directly to the live calendar.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Close panel"
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#6A5E58] transition hover:bg-[#FAF7F4] hover:text-[#1F1C1B]"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25"
               >
                 <X size={18} />
               </button>
@@ -1089,7 +1088,7 @@ export default function AdminDashboard() {
               <div>
                 <label
                   htmlFor="event-title"
-                  className="mb-1.5 block text-xs font-semibold text-[#3A322E]"
+                  className="mb-1.5 block text-xs font-semibold text-[#3B312C]"
                 >
                   Event title *
                 </label>
@@ -1103,7 +1102,7 @@ export default function AdminDashboard() {
                     setFormState((s) => ({ ...s, title: e.target.value }))
                   }
                   placeholder="e.g., HrdyaSara Annual Day Celebration"
-                  className="h-10 w-full rounded-lg border border-[#DDD3CC] bg-white px-3 text-sm text-[#1F1C1B] outline-none placeholder:text-[#A39892] focus:border-[#A70F24] focus:ring-2 focus:ring-[#A70F24]/12"
+                  className="h-11 w-full rounded-xl border border-[#E5D7CE] bg-white px-3.5 text-sm text-[#1F1C1B] outline-none transition placeholder:text-[#A39892] focus:border-[#C71931] focus:ring-4 focus:ring-[#D23C4D]/12"
                 />
               </div>
 
@@ -1111,7 +1110,7 @@ export default function AdminDashboard() {
                 <div>
                   <label
                     htmlFor="event-date"
-                    className="mb-1.5 block text-xs font-semibold text-[#3A322E]"
+                    className="mb-1.5 block text-xs font-semibold text-[#3B312C]"
                   >
                     Date *
                   </label>
@@ -1123,14 +1122,14 @@ export default function AdminDashboard() {
                     onChange={(e) =>
                       setFormState((s) => ({ ...s, date: e.target.value }))
                     }
-                    className="h-10 w-full rounded-lg border border-[#DDD3CC] bg-white px-3 text-sm text-[#1F1C1B] outline-none focus:border-[#A70F24] focus:ring-2 focus:ring-[#A70F24]/12"
+                    className="h-11 w-full rounded-xl border border-[#E5D7CE] bg-white px-3.5 text-sm text-[#1F1C1B] outline-none transition focus:border-[#C71931] focus:ring-4 focus:ring-[#D23C4D]/12"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="event-category"
-                    className="mb-1.5 block text-xs font-semibold text-[#3A322E]"
+                    className="mb-1.5 block text-xs font-semibold text-[#3B312C]"
                   >
                     Category
                   </label>
@@ -1143,7 +1142,7 @@ export default function AdminDashboard() {
                         category: e.target.value as EventCategory,
                       }))
                     }
-                    className="h-10 w-full rounded-lg border border-[#DDD3CC] bg-white px-3 text-sm text-[#1F1C1B] outline-none focus:border-[#A70F24] focus:ring-2 focus:ring-[#A70F24]/12"
+                    className="h-11 w-full rounded-xl border border-[#E5D7CE] bg-white px-3.5 text-sm text-[#1F1C1B] outline-none transition focus:border-[#C71931] focus:ring-4 focus:ring-[#D23C4D]/12"
                   >
                     {EVENT_CATEGORIES.map((cat) => (
                       <option key={cat.id} value={cat.id}>
@@ -1158,7 +1157,7 @@ export default function AdminDashboard() {
                 <div>
                   <label
                     htmlFor="event-start"
-                    className="mb-1.5 block text-xs font-semibold text-[#3A322E]"
+                    className="mb-1.5 block text-xs font-semibold text-[#3B312C]"
                   >
                     Start time
                   </label>
@@ -1169,14 +1168,14 @@ export default function AdminDashboard() {
                     onChange={(e) =>
                       setFormState((s) => ({ ...s, startTime: e.target.value }))
                     }
-                    className="h-10 w-full rounded-lg border border-[#DDD3CC] bg-white px-3 text-sm text-[#1F1C1B] outline-none focus:border-[#A70F24] focus:ring-2 focus:ring-[#A70F24]/12"
+                    className="h-11 w-full rounded-xl border border-[#E5D7CE] bg-white px-3.5 text-sm text-[#1F1C1B] outline-none transition focus:border-[#C71931] focus:ring-4 focus:ring-[#D23C4D]/12"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="event-end"
-                    className="mb-1.5 block text-xs font-semibold text-[#3A322E]"
+                    className="mb-1.5 block text-xs font-semibold text-[#3B312C]"
                   >
                     End time
                   </label>
@@ -1187,7 +1186,7 @@ export default function AdminDashboard() {
                     onChange={(e) =>
                       setFormState((s) => ({ ...s, endTime: e.target.value }))
                     }
-                    className="h-10 w-full rounded-lg border border-[#DDD3CC] bg-white px-3 text-sm text-[#1F1C1B] outline-none focus:border-[#A70F24] focus:ring-2 focus:ring-[#A70F24]/12"
+                    className="h-11 w-full rounded-xl border border-[#E5D7CE] bg-white px-3.5 text-sm text-[#1F1C1B] outline-none transition focus:border-[#C71931] focus:ring-4 focus:ring-[#D23C4D]/12"
                   />
                 </div>
               </div>
@@ -1195,7 +1194,7 @@ export default function AdminDashboard() {
               <div>
                 <label
                   htmlFor="event-location"
-                  className="mb-1.5 block text-xs font-semibold text-[#3A322E]"
+                  className="mb-1.5 block text-xs font-semibold text-[#3B312C]"
                 >
                   Location / Venue
                 </label>
@@ -1208,14 +1207,14 @@ export default function AdminDashboard() {
                     setFormState((s) => ({ ...s, location: e.target.value }))
                   }
                   placeholder="e.g., Gautam Nagar, New Delhi"
-                  className="h-10 w-full rounded-lg border border-[#DDD3CC] bg-white px-3 text-sm text-[#1F1C1B] outline-none placeholder:text-[#A39892] focus:border-[#A70F24] focus:ring-2 focus:ring-[#A70F24]/12"
+                  className="h-11 w-full rounded-xl border border-[#E5D7CE] bg-white px-3.5 text-sm text-[#1F1C1B] outline-none transition placeholder:text-[#A39892] focus:border-[#C71931] focus:ring-4 focus:ring-[#D23C4D]/12"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="event-description"
-                  className="mb-1.5 block text-xs font-semibold text-[#3A322E]"
+                  className="mb-1.5 block text-xs font-semibold text-[#3B312C]"
                 >
                   Description
                 </label>
@@ -1231,32 +1230,32 @@ export default function AdminDashboard() {
                     }))
                   }
                   placeholder="Add agenda details, highlights, or visitor instructions…"
-                  className="w-full resize-y rounded-lg border border-[#DDD3CC] bg-white p-3 text-sm text-[#1F1C1B] outline-none placeholder:text-[#A39892] focus:border-[#A70F24] focus:ring-2 focus:ring-[#A70F24]/12"
+                  className="w-full resize-y rounded-xl border border-[#E5D7CE] bg-white p-3.5 text-sm text-[#1F1C1B] outline-none transition placeholder:text-[#A39892] focus:border-[#C71931] focus:ring-4 focus:ring-[#D23C4D]/12"
                 />
               </div>
 
               {errorMessage && (
                 <p
                   role="alert"
-                  className="rounded-lg border border-[#F3C5CA] bg-[#FFF2F3] px-3.5 py-2.5 text-xs font-medium text-[#A70F24]"
+                  className="rounded-xl border border-[#F3C5CA] bg-[#FFF2F3] px-3.5 py-2.5 text-xs font-medium text-[#A70F24]"
                 >
                   {errorMessage}
                 </p>
               )}
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 border-t border-[#EFE6DF] bg-[#FCF9F6] px-6 py-4">
+            <div className="flex items-center justify-end gap-2.5 border-t border-[#F2E2D7] bg-[#FFF8F3] px-6 py-4">
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
-                className="inline-flex h-10 items-center justify-center rounded-lg border border-[#DDD3CC] bg-white px-4 text-xs font-semibold text-[#4F4540] transition hover:bg-[#FAF7F4]"
+                className="inline-flex h-10 items-center justify-center rounded-full border border-[#E5D7CE] bg-white px-5 text-xs font-semibold text-[#5A4C45] transition hover:bg-[#FFF5EE]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex h-10 items-center justify-center rounded-lg bg-[#A70F24] px-5 text-xs font-semibold text-white transition hover:bg-[#8E0C1E] disabled:opacity-60"
+                className="inline-flex h-10 items-center justify-center rounded-full bg-gradient-to-r from-[#D92339] to-[#B7182D] px-6 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(201,31,54,0.24)] transition hover:brightness-105 disabled:opacity-60"
               >
                 {saving
                   ? "Saving…"
